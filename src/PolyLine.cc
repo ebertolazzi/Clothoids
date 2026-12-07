@@ -43,6 +43,18 @@ namespace G2lib
 
   using LS_dist_type = vector<LineSegment>::difference_type;
 
+  //
+  // Put the abscissa s in [0,L] using fmod (a subtraction loop never ends for
+  // huge s). A value already in [0,L] is left untouched, so that s == L is kept.
+  //
+  static void reduce_abscissa( real_type & s, real_type const L )
+  {
+    Utils::Check( Utils::is_finite( s ), "PolyLine: non finite abscissa s = {}\n", s );
+    if ( s >= 0 && s <= L ) return;
+    s = L > 0 ? fmod( s, L ) : real_type( 0 );
+    if ( s < 0 ) s += L;
+  }
+
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::setup( GenericContainer const & gc )
@@ -199,7 +211,10 @@ namespace G2lib
 
   void PolyLine::copy( PolyLine const & PL )
   {
+    if ( &PL == this ) return;  // self copy: init() would destroy the data
     this->init();
+    m_xe = PL.m_xe;
+    m_ye = PL.m_ye;
     m_polyline_list.reserve( PL.m_polyline_list.size() );
     std::copy( PL.m_polyline_list.begin(), PL.m_polyline_list.end(), back_inserter( m_polyline_list ) );
     m_s0.reserve( PL.m_s0.size() );
@@ -365,6 +380,8 @@ namespace G2lib
 
   void PolyLine::scale( real_type sfactor )
   {
+    m_aabb_done = false;
+    if ( m_polyline_list.empty() ) return;
     auto      ic    = m_polyline_list.begin();
     real_type newx0 = ic->x_begin();
     real_type newy0 = ic->y_begin();
@@ -377,12 +394,15 @@ namespace G2lib
       newy0       = ic->y_end();
       m_s0[k + 1] = m_s0[k] + ic->length();
     }
+    this->sync_end();
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::reverse()
   {
+    m_aabb_done = false;
+    if ( m_polyline_list.empty() ) return;
     std::reverse( m_polyline_list.begin(), m_polyline_list.end() );
     auto ic = m_polyline_list.begin();
     ic->reverse();
@@ -399,24 +419,34 @@ namespace G2lib
       newy0       = ic->y_end();
       m_s0[k + 1] = m_s0[k] + ic->length();
     }
+    this->sync_end();
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::change_origin( real_type newx0, real_type newy0 )
   {
+    m_aabb_done = false;
+    if ( m_polyline_list.empty() )
+    {
+      m_xe = newx0;
+      m_ye = newy0;
+      return;
+    }
     for ( auto & L : m_polyline_list )
     {
       L.change_origin( newx0, newy0 );
       newx0 = L.x_end();
       newy0 = L.y_end();
     }
+    this->sync_end();
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::trim( real_type s_begin, real_type s_end )
   {
+    Utils::Check( !m_polyline_list.empty(), "PolyLine::trim, empty list\n" );
     Utils::Check(
       s_begin >= m_s0.front() && s_end <= m_s0.back() && s_end > s_begin,
       "void::trim( s_begin={}, s_end={} ) bad range, must be in [{},{}]\n",
@@ -427,14 +457,23 @@ namespace G2lib
 
     auto const i_begin = find_at_s( s_begin );
     auto const i_end   = find_at_s( s_end );
-    m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], m_s0[i_begin + 1] );
-    m_polyline_list[i_end].trim( m_s0[i_end], s_end - m_s0[i_end] );
+    // LineSegment::trim( a, b ) wants abscissa LOCAL to the segment
+    if ( i_begin == i_end )
+    {
+      m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], s_end - m_s0[i_begin] );
+    }
+    else
+    {
+      m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], m_s0[i_begin + 1] - m_s0[i_begin] );
+      m_polyline_list[i_end].trim( 0, s_end - m_s0[i_end] );
+    }
     m_polyline_list.erase( m_polyline_list.begin() + static_cast<LS_dist_type>( i_end + 1 ), m_polyline_list.end() );
     m_polyline_list.erase( m_polyline_list.begin(), m_polyline_list.begin() + static_cast<LS_dist_type>( i_begin ) );
-    auto ic = m_polyline_list.begin();
-    m_s0[0] = 0;
-    size_t k{ 0 };
-    for ( ; ic != m_polyline_list.end(); ++ic, ++k ) m_s0[k + 1] = m_s0[k] + ic->length();
+    // recompute all the nodes (the number of segments changed)
+    m_s0.assign( m_polyline_list.size() + 1, real_type( 0 ) );
+    for ( size_t k{ 0 }; k < m_polyline_list.size(); ++k ) m_s0[k + 1] = m_s0[k] + m_polyline_list[k].length();
+    this->sync_end();
+    m_aabb_done = false;
     this->reset_last_interval();
   }
 
@@ -447,11 +486,9 @@ namespace G2lib
     if ( m_polyline_list.empty() ) return;
 
     // put in range
-    real_type L = this->length();
-    while ( s_begin > L ) s_begin -= L;
-    while ( s_begin < 0 ) s_begin += L;
-    while ( s_end > L ) s_end -= L;
-    while ( s_end < 0 ) s_end += L;
+    real_type const L = this->length();
+    reduce_abscissa( s_begin, L );
+    reduce_abscissa( s_end, L );
 
     integer const n_seg{ static_cast<integer>( m_polyline_list.size() ) };
     integer       i_begin{ find_at_s( s_begin ) };
@@ -465,12 +502,14 @@ namespace G2lib
         real_type   ss0{ m_s0[i_begin] };
         LineSegment LL{ m_polyline_list[i_begin] };
         LL.trim( s_begin - ss0, s_end - ss0 );
+        newPL.init( LL.x_begin(), LL.y_begin() );  // push_back( LineSegment ) moves the segment to the end point
         newPL.push_back( LL );
       }
       else
       {
         LineSegment L0{ m_polyline_list[i_begin] };
         L0.trim( s_begin - m_s0[i_begin], L0.length() );
+        newPL.init( L0.x_begin(), L0.y_begin() );
         newPL.push_back( L0 );
 
         for ( ++i_begin; i_begin < i_end; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
@@ -484,6 +523,7 @@ namespace G2lib
     {
       LineSegment L0{ m_polyline_list[i_begin] };
       L0.trim( s_begin - m_s0[i_begin], L0.length() );
+      newPL.init( L0.x_begin(), L0.y_begin() );
       newPL.push_back( L0 );
 
       for ( ++i_begin; i_begin < n_seg; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
@@ -832,7 +872,7 @@ namespace G2lib
           DST  = DST1;
           X    = X1;
           Y    = Y1;
-          S    = m_s0[ipos] + S1;
+          S    = m_s0[i] + S1;
           T    = T1;
           ipos = i;
         }
@@ -919,6 +959,8 @@ namespace G2lib
   {
     Utils::Check( !m_polyline_list.empty(), "PolyLine::intersect, empty list\n" );
     Utils::Check( !PL.m_polyline_list.empty(), "PolyLine::intersect, empty secondary list\n" );
+    ss0.clear();
+    ss1.clear();
     if ( intersect_with_AABBtree )
     {
       build_AABBtree();
@@ -952,8 +994,6 @@ namespace G2lib
     }
     else
     {
-      ss0.clear();
-      ss1.clear();
       integer ipos0{ 0 };
       for ( auto const & LS0 : m_polyline_list )
       {

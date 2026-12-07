@@ -154,6 +154,8 @@ namespace G2lib
       m_x0     = x0;
       m_y0     = y0;
       m_theta0 = theta0;
+      m_c0     = cos( theta0 );  // keep the cached cos/sin of theta0 in sync
+      m_s0     = sin( theta0 );
       m_k      = k;
       m_L      = L;
     }
@@ -429,7 +431,9 @@ namespace G2lib
     // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
     [[nodiscard]] real_type length() const override { return m_L; }
-    [[nodiscard]] real_type length_ISO( real_type const offs ) const override { return m_L * ( 1 + m_k * offs ); }
+    // the offset curve P + offs*n is an arc of radius R - offs: length = L * |1 - k*offs|
+    [[nodiscard]] real_type length_ISO( real_type const offs ) const override
+    { return m_L * std::abs( 1 - m_k * offs ); }
 
     [[nodiscard]] real_type theta_begin() const override { return m_theta0; }
     [[nodiscard]] real_type kappa_begin() const override { return m_k; }
@@ -438,8 +442,9 @@ namespace G2lib
     [[nodiscard]] real_type y_begin() const override { return m_y0; }
     [[nodiscard]] real_type tx_begin() const override { return m_c0; }
     [[nodiscard]] real_type ty_begin() const override { return m_s0; }
-    [[nodiscard]] real_type nx_begin_ISO() const override { return m_s0; }
-    [[nodiscard]] real_type ny_begin_ISO() const override { return -m_c0; }
+    // ISO normal n = (-sin(theta), cos(theta)) (the signs were swapped: that is the SAE normal)
+    [[nodiscard]] real_type nx_begin_ISO() const override { return -m_s0; }
+    [[nodiscard]] real_type ny_begin_ISO() const override { return m_c0; }
 
     // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 

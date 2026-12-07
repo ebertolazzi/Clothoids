@@ -125,6 +125,40 @@ namespace G2lib
       real_type const dy{ cyF - cyI };
       real_type const th{ atan2( dy, dx ) };
       real_type const l{ hypot( dx, dy ) };
+
+      // Degenerate configuration: the two circles are concentric (same centre,
+      // e.g. start and end point lie on the same circle with the same orientation).
+      // The normalisation that maps the centres to (-1,0), (1,0) does not exist
+      // (l = 0, the factors 2/l and 2/l^2 below are infinite and the quartic
+      // coefficients become NaN), so this circle pair is NOT processed by the
+      // quartic; the best solution is searched among the remaining circle pairs.
+      // The test is relative to the size of the data.
+      // Only if the middle point lies on the common circle, the two tangent
+      // directions there (counter clockwise / clockwise) are added as candidates
+      // for thetam (this is what the optimal path of this configuration does).
+      // Every candidate is evaluated with the same eval3p, so it is always a valid path.
+      real_type const scale{ std::max( { RR, std::abs( cxI ), std::abs( cyI ), std::abs( cxF ), std::abs( cyF ) } ) };
+      if ( l <= 1e-10 * scale )
+      {
+        real_type const rx{ xm - cxI };
+        real_type const ry{ ym - cyI };
+        if ( std::abs( hypot( rx, ry ) - RR ) <= 1e-9 * scale )
+        {
+          for ( real_type const thetam : { atan2( rx, -ry ), atan2( -rx, ry ) } )
+          {
+            D3P.thetam = thetam;
+            eval3p( D3P );
+            if ( D3P.len < min_len )
+            {
+              min_len = D3P.len;
+              m_Dubins0.copy( D3P.D0 );
+              m_Dubins1.copy( D3P.D1 );
+            }
+          }
+        }
+        continue;
+      }
+
       real_type const l2{ l * l };
 
       real_type const X{ xm - cxI };

@@ -795,7 +795,7 @@ void test_dubins3p_method_completeness()
   fmt::print( "\n📐 Range Angles Test:\n" );
   try
   {
-    real_type angles[10];
+    real_type angles[G2lib::Dubins3p::RANGE_ANGLES_MAX];
     integer   n_angles = dubins3p.get_range_angles( xi, yi, thi, xm, ym, xf, yf, thetaf, k_max, angles );
 
     fmt::print( "├─ Found {} range angles:\n", n_angles );

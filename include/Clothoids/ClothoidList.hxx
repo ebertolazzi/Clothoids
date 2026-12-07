@@ -115,6 +115,9 @@ namespace G2lib
       last_interval = 0;
     }
 
+    //! invalidate the cached AABB tree (call from every mutator)
+    void reset_aabb() { m_aabb_done = false; }
+
     integer closest_point_internal(
       real_type const qx,
       real_type const qy,

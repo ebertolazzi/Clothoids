@@ -23,6 +23,11 @@
 
 #include <cfloat>
 #include <limits>
+#include <array>
+#include <charconv>
+#include <optional>
+#include <string>
+#include <string_view>
 
 #ifdef __GNUC__
 #pragma GCC diagnostic push
@@ -50,6 +55,18 @@ namespace G2lib
   using std::lower_bound;
   using std::swap;
   using std::vector;
+
+  //
+  // Put the abscissa s in [0,L] using fmod (a subtraction loop never ends for
+  // huge s). A value already in [0,L] is left untouched, so that s == L is kept.
+  //
+  static void reduce_abscissa( real_type & s, real_type const L )
+  {
+    Utils::Check( Utils::is_finite( s ), "ClothoidList: non finite abscissa s = {}\n", s );
+    if ( s >= 0 && s <= L ) return;
+    s = L > 0 ? fmod( s, L ) : real_type( 0 );
+    if ( s < 0 ) s += L;
+  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -143,6 +160,7 @@ namespace G2lib
 
   void ClothoidList::build( ClothoidList const & pl )
   {
+    if ( &pl == this ) return;  // init() would destroy the source
     this->reset_last_interval();
     this->init();
     this->push_back( pl );
@@ -318,7 +336,9 @@ namespace G2lib
 
   void ClothoidList::copy( ClothoidList const & L )
   {
+    if ( &L == this ) return;  // self copy: init() would destroy the data
     this->init();
+    m_curve_is_closed = L.m_curve_is_closed;
     m_clothoid_list.reserve( L.m_clothoid_list.size() );
     std::copy( L.m_clothoid_list.begin(), L.m_clothoid_list.end(), back_inserter( m_clothoid_list ) );
     m_s0.reserve( L.m_s0.size() );
@@ -337,15 +357,9 @@ namespace G2lib
 
   void ClothoidList::push_back( LineSegment const & LS )
   {
-    if ( m_clothoid_list.empty() )
-    {
-      m_s0.emplace_back( 0 );
-      m_s0.emplace_back( LS.length() );
-    }
-    else
-    {
-      m_s0.emplace_back( m_s0.back() + LS.length() );
-    }
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
+    m_s0.emplace_back( m_s0.back() + LS.length() );
     m_clothoid_list.emplace_back( LS );
   }
 
@@ -368,15 +382,9 @@ namespace G2lib
 
   void ClothoidList::push_back( CircleArc const & c )
   {
-    if ( m_clothoid_list.empty() )
-    {
-      m_s0.emplace_back( 0 );
-      m_s0.emplace_back( c.length() );
-    }
-    else
-    {
-      m_s0.emplace_back( m_s0.back() + c.length() );
-    }
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
+    m_s0.emplace_back( m_s0.back() + c.length() );
     m_clothoid_list.emplace_back( c );
   }
 
@@ -384,7 +392,8 @@ namespace G2lib
 
   void ClothoidList::push_back( Biarc const & c )
   {
-    if ( m_clothoid_list.empty() ) m_s0.emplace_back( 0 );
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
     CircleArc const & C0 = c.C0();
     CircleArc const & C1 = c.C1();
     m_s0.emplace_back( m_s0.back() + C0.length() );
@@ -397,15 +406,9 @@ namespace G2lib
 
   void ClothoidList::push_back( ClothoidCurve const & c )
   {
-    if ( m_clothoid_list.empty() )
-    {
-      m_s0.emplace_back( 0 );
-      m_s0.emplace_back( c.length() );
-    }
-    else
-    {
-      m_s0.emplace_back( m_s0.back() + c.length() );
-    }
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
+    m_s0.emplace_back( m_s0.back() + c.length() );
     m_clothoid_list.emplace_back( c );
   }
 
@@ -413,15 +416,20 @@ namespace G2lib
 
   void ClothoidList::push_back( BiarcList const & c )
   {
-    m_s0.reserve( m_s0.size() + c.m_biarc_list.size() + 1 );
+    this->reset_aabb();
+    if ( c.m_biarc_list.empty() ) return;
+
+    m_s0.reserve( m_s0.size() + 2 * c.m_biarc_list.size() + 1 );
     m_clothoid_list.reserve( m_clothoid_list.size() + 2 * c.m_biarc_list.size() );
 
     if ( m_s0.empty() ) m_s0.emplace_back( 0 );
 
+    // each biarc contributes TWO clothoids, hence two abscissa nodes
     for ( auto const & b : c.m_biarc_list )
     {
-      m_s0.emplace_back( m_s0.back() + b.length() );
+      m_s0.emplace_back( m_s0.back() + b.C0().length() );
       m_clothoid_list.emplace_back( b.C0() );
+      m_s0.emplace_back( m_s0.back() + b.C1().length() );
       m_clothoid_list.emplace_back( b.C1() );
     }
   }
@@ -430,6 +438,8 @@ namespace G2lib
 
   void ClothoidList::push_back( PolyLine const & c )
   {
+    this->reset_aabb();
+    if ( c.m_polyline_list.empty() ) return;
     m_s0.reserve( m_s0.size() + c.m_polyline_list.size() + 1 );
     m_clothoid_list.reserve( m_clothoid_list.size() + c.m_polyline_list.size() );
 
@@ -447,6 +457,15 @@ namespace G2lib
 
   void ClothoidList::push_back( ClothoidList const & c )
   {
+    if ( &c == this )
+    {
+      // appending a list to itself: work on a copy (iterators would be invalidated)
+      ClothoidList const tmp( c );
+      this->push_back( tmp );
+      return;
+    }
+    this->reset_aabb();
+    if ( c.m_clothoid_list.empty() ) return;
     m_s0.reserve( m_s0.size() + c.m_clothoid_list.size() + 1 );
     m_clothoid_list.reserve( m_clothoid_list.size() + c.m_clothoid_list.size() );
 
@@ -463,6 +482,7 @@ namespace G2lib
 
   void ClothoidList::push_back( G2solve2arc const & c )
   {
+    this->reset_aabb();
     m_s0.reserve( m_s0.size() + 2 );
     m_clothoid_list.reserve( m_clothoid_list.size() + 2 );
 
@@ -479,6 +499,7 @@ namespace G2lib
 
   void ClothoidList::push_back( G2solve3arc const & c )
   {
+    this->reset_aabb();
     m_s0.reserve( m_s0.size() + 3 );
     m_clothoid_list.reserve( m_clothoid_list.size() + 3 );
 
@@ -498,6 +519,7 @@ namespace G2lib
 
   void ClothoidList::push_back( G2solveCLC const & c )
   {
+    this->reset_aabb();
     m_s0.reserve( m_s0.size() + 3 );
     m_clothoid_list.reserve( m_clothoid_list.size() + 3 );
 
@@ -517,7 +539,8 @@ namespace G2lib
 
   void ClothoidList::push_back( Dubins const & c )
   {
-    if ( m_clothoid_list.empty() ) m_s0.emplace_back( 0 );
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
     CircleArc const & C0 = c.C0();
     CircleArc const & C1 = c.C1();
     CircleArc const & C2 = c.C2();
@@ -533,7 +556,8 @@ namespace G2lib
 
   void ClothoidList::push_back( Dubins3p const & c )
   {
-    if ( m_clothoid_list.empty() ) m_s0.emplace_back( 0 );
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
     CircleArc const & C0 = c.C0();
     CircleArc const & C1 = c.C1();
     CircleArc const & C2 = c.C2();
@@ -558,6 +582,7 @@ namespace G2lib
 
   void ClothoidList::push_back( real_type const kappa0, real_type const dkappa, real_type const L )
   {
+    this->reset_aabb();
     Utils::Check( !m_clothoid_list.empty(), "ClothoidList::push_back_G1(...) empty list!\n" );
     ClothoidCurve   c{ "ClothoidList::push_back temporary c" };
     real_type const x0     = m_clothoid_list.back().x_end();
@@ -577,6 +602,7 @@ namespace G2lib
     real_type const dkappa,
     real_type const L )
   {
+    this->reset_aabb();
     ClothoidCurve c{ "ClothoidList::push_back temporary c" };
     c.build( x0, y0, theta0, kappa0, dkappa, L );
     push_back( c );
@@ -705,7 +731,9 @@ namespace G2lib
     G2solve3arc      G2_3arc;
 
     Vector theta( n );
-    G2_list.build_P1( n, x, y, theta.data(), theta_init, theta_end );
+    // the list is built anyway (callers that ignore the result keep a valid list),
+    // but the failure of the angle solver is reported in the returned value
+    bool const ok_theta = G2_list.build_P1( n, x, y, theta.data(), theta_init, theta_end );
 
     ClothoidCurve c{ "ClothoidList::build_G2 temporary c" };
 
@@ -741,7 +769,7 @@ namespace G2lib
 
     this->adjust_angles();
 
-    return true;
+    return ok_theta;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -761,7 +789,9 @@ namespace G2lib
     ClothoidSplineG2 G2_list;
 
     Vector theta( n );
-    G2_list.build_P1( n, x, y, theta.data(), theta_init, theta_end );
+    // the list is built anyway (callers that ignore the result keep a valid list),
+    // but the failure of the angle solver is reported in the returned value
+    bool const ok_theta = G2_list.build_P1( n, x, y, theta.data(), theta_init, theta_end );
 
     ClothoidCurve c{ "ClothoidList::build_G2 temporary c" };
 
@@ -776,7 +806,7 @@ namespace G2lib
 
     this->adjust_angles();
 
-    return true;
+    return ok_theta;
   }
 
 
@@ -793,7 +823,9 @@ namespace G2lib
     G2solve3arc      G2_3arc;
 
     Vector theta( n );
-    G2_list.build_P2( n, x, y, theta.data() );
+    // the list is built anyway (callers that ignore the result keep a valid list),
+    // but the failure of the angle solver is reported in the returned value
+    bool const ok_theta = G2_list.build_P2( n, x, y, theta.data() );
 
     ClothoidCurve c{ "ClothoidList::build_G2_cyclic temporary c" };
 
@@ -810,7 +842,7 @@ namespace G2lib
 
     make_closed();
 
-    return true;
+    return ok_theta;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -848,25 +880,49 @@ namespace G2lib
       return std::abs( dK );
     };
 
+    max_dK = 0;
+    if ( n < 2 ) return true;  // nothing to smooth
+
     for ( integer iter = 0; iter < max_iter; ++iter )
     {
-      max_dK = 0;
+      real_type dK_before = 0;
       for ( integer i = 1; i < n; i += 2 )
       {
         real_type const dK = do_smooth( &m_clothoid_list[i - 1], &m_clothoid_list[i] );
-        if ( dK > max_dK ) max_dK = dK;
+        if ( dK > dK_before ) dK_before = dK;
       }
       for ( integer i = 2; i < n; i += 2 )
       {
         real_type const dK = do_smooth( &m_clothoid_list[i - 1], &m_clothoid_list[i] );
-        if ( dK > max_dK ) max_dK = dK;
+        if ( dK > dK_before ) dK_before = dK;
       }
       if ( m_curve_is_closed )
       {
-        real_type const dK = do_smooth( &m_clothoid_list.front(), &m_clothoid_list.back() );
-        if ( dK > max_dK ) max_dK = dK;
+        // the junction is (last curve) -> (first curve)
+        real_type const dK = do_smooth( &m_clothoid_list.back(), &m_clothoid_list.front() );
+        if ( dK > dK_before ) dK_before = dK;
       }
-      if ( max_dK < epsi ) break;
+      if ( dK_before < epsi ) break;
+    }
+
+    // the lengths of the curves changed: recompute the abscissa of the nodes
+    {
+      real_type s0 = m_s0.empty() ? real_type( 0 ) : m_s0.front();
+      m_s0.assign( 1, s0 );
+      for ( auto const & C : m_clothoid_list ) m_s0.emplace_back( m_s0.back() + C.length() );
+    }
+    this->reset_aabb();
+
+    // report the curvature jump measured AFTER the smoothing
+    for ( integer i = 1; i < n; ++i )
+    {
+      real_type const dK = std::abs( m_clothoid_list[i - 1].kappa_end() - m_clothoid_list[i].kappa_begin() );
+      if ( dK > max_dK ) max_dK = dK;
+    }
+    if ( m_curve_is_closed )
+    {
+      real_type const dK = std::abs( m_clothoid_list.back().kappa_end() - m_clothoid_list.front().kappa_begin() );
+      if ( dK > max_dK ) max_dK = dK;
     }
     return max_dK < epsi;
   }
@@ -1063,32 +1119,10 @@ namespace G2lib
     xmax = ymax = -xmin;
     for ( auto const & T : tvec )
     {
-      // - - - - - - - - - - - - - - - - - - - -
-      if ( T.x1() < xmin )
-        xmin = T.x1();
-      else if ( T.x1() > xmax )
-        xmax = T.x1();
-      if ( T.x2() < xmin )
-        xmin = T.x2();
-      else if ( T.x2() > xmax )
-        xmax = T.x2();
-      if ( T.x3() < xmin )
-        xmin = T.x3();
-      else if ( T.x3() > xmax )
-        xmax = T.x3();
-      // - - - - - - - - - - - - - - - - - - - -
-      if ( T.y1() < ymin )
-        ymin = T.y1();
-      else if ( T.y1() > ymax )
-        ymax = T.y1();
-      if ( T.y2() < ymin )
-        ymin = T.y2();
-      else if ( T.y2() > ymax )
-        ymax = T.y2();
-      if ( T.y3() < ymin )
-        ymin = T.y3();
-      else if ( T.y3() > ymax )
-        ymax = T.y3();
+      xmin = std::min( { xmin, T.x1(), T.x2(), T.x3() } );
+      xmax = std::max( { xmax, T.x1(), T.x2(), T.x3() } );
+      ymin = std::min( { ymin, T.y1(), T.y2(), T.y3() } );
+      ymax = std::max( { ymax, T.y1(), T.y2(), T.y3() } );
     }
   }
 
@@ -1504,20 +1538,32 @@ namespace G2lib
 
   void ClothoidList::translate( real_type const tx, real_type const ty )
   {
-    for ( ClothoidCurve & C : m_clothoid_list ) C.translate( tx, ty );
+    this->reset_aabb();
+    for ( ClothoidCurve & C : m_clothoid_list )
+    {
+      C.translate( tx, ty );
+      C.m_aabb_done = false;  // the curve keeps its own AABB cache (ClothoidList is a friend)
+    }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void ClothoidList::rotate( real_type const angle, real_type const cx, real_type const cy )
   {
-    for ( ClothoidCurve & C : m_clothoid_list ) C.rotate( angle, cx, cy );
+    this->reset_aabb();
+    for ( ClothoidCurve & C : m_clothoid_list )
+    {
+      C.rotate( angle, cx, cy );
+      C.m_aabb_done = false;  // the curve keeps its own AABB cache (ClothoidList is a friend)
+    }
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void ClothoidList::scale( real_type const sfactor )
   {
+    this->reset_aabb();
+    if ( m_clothoid_list.empty() ) return;
     auto      ic    = m_clothoid_list.begin();
     real_type newx0 = ic->x_begin();
     real_type newy0 = ic->y_begin();
@@ -1526,9 +1572,10 @@ namespace G2lib
     {
       ic->scale( sfactor );
       ic->change_origin( newx0, newy0 );
-      newx0       = ic->x_end();
-      newy0       = ic->y_end();
-      m_s0[k + 1] = m_s0[k] + ic->length();
+      ic->m_aabb_done = false;  // the curve keeps its own AABB cache (ClothoidList is a friend)
+      newx0           = ic->x_end();
+      newy0           = ic->y_end();
+      m_s0[k + 1]     = m_s0[k] + ic->length();
     }
   }
 
@@ -1536,9 +1583,12 @@ namespace G2lib
 
   void ClothoidList::reverse()
   {
+    this->reset_aabb();
+    if ( m_clothoid_list.empty() ) return;
     std::reverse( m_clothoid_list.begin(), m_clothoid_list.end() );
     auto ic = m_clothoid_list.begin();
     ic->reverse();
+    ic->m_aabb_done = false;  // the curve keeps its own AABB cache (ClothoidList is a friend)
     real_type newx0 = ic->x_end();
     real_type newy0 = ic->y_end();
     m_s0[0]         = 0;
@@ -1548,6 +1598,7 @@ namespace G2lib
     {
       ic->reverse();
       ic->change_origin( newx0, newy0 );
+      ic->m_aabb_done = false;  // the curve keeps its own AABB cache (ClothoidList is a friend)
       newx0       = ic->x_end();
       newy0       = ic->y_end();
       m_s0[k + 1] = m_s0[k] + ic->length();
@@ -1558,11 +1609,13 @@ namespace G2lib
 
   void ClothoidList::change_origin( real_type newx0, real_type newy0 )
   {
+    this->reset_aabb();
     for ( ClothoidCurve & C : m_clothoid_list )
     {
       C.change_origin( newx0, newy0 );
-      newx0 = C.x_end();
-      newy0 = C.y_end();
+      C.m_aabb_done = false;  // the curve keeps its own AABB cache (ClothoidList is a friend)
+      newx0         = C.x_end();
+      newy0         = C.y_end();
     }
   }
 
@@ -1610,12 +1663,10 @@ namespace G2lib
 
     if ( m_clothoid_list.empty() ) return;
 
-    // put in range
+    // put in range [0,L] (fmod, as in wrap_in_range: a loop never ends for huge s)
     real_type const L = this->length();
-    while ( s_begin > L ) s_begin -= L;
-    while ( s_begin < 0 ) s_begin += L;
-    while ( s_end > L ) s_end -= L;
-    while ( s_end < 0 ) s_end += L;
+    reduce_abscissa( s_begin, L );
+    reduce_abscissa( s_end, L );
 
     integer const n_seg   = static_cast<integer>( m_clothoid_list.size() );
     integer       i_begin = find_at_s( s_begin );
@@ -1680,6 +1731,8 @@ namespace G2lib
       Utils::is_zero( max_size - m_aabb_max_size ) )
       return;
 
+    m_aabb_done = false;
+    m_aabb_triangles.clear();  // bb_triangles_ISO only appends
     bb_triangles_ISO( offs, m_aabb_triangles, max_angle, max_size );
 
     integer       ipos = 0;
@@ -1882,12 +1935,15 @@ namespace G2lib
     else
     {
       G2LIB_DEBUG_TIC;
-      bb_triangles_ISO( offs, m_aabb_triangles, Utils::m_pi / 18, 1e100 );
-      CL.bb_triangles_ISO( offs_CL, CL.m_aabb_triangles, Utils::m_pi / 18, 1e100 );
+      // local triangle vectors: bb_triangles_ISO only appends, and the cached
+      // m_aabb_triangles must stay consistent with m_aabb_tree
+      vector<Triangle2D> tvec1, tvec2;
+      bb_triangles_ISO( offs, tvec1, Utils::m_pi / 18, 1e100 );
+      CL.bb_triangles_ISO( offs_CL, tvec2, Utils::m_pi / 18, 1e100 );
 
-      for ( Triangle2D const & T1 : m_aabb_triangles )
+      for ( Triangle2D const & T1 : tvec1 )
       {
-        for ( Triangle2D const & T2 : CL.m_aabb_triangles )
+        for ( Triangle2D const & T2 : tvec2 )
         {
           ClothoidCurve const & C1 = m_clothoid_list.at( T1.Icurve() );
           ClothoidCurve const & C2 = CL.m_clothoid_list.at( T2.Icurve() );
@@ -2063,7 +2119,7 @@ namespace G2lib
     m_clothoid_list.at( icurve ).nor_ISO( s - m_s0.at( icurve ), nx, ny );
     real_type const qxx = qx - x;
     real_type const qyy = qy - y;
-    t                   = qxx * nx + qyy * ny - offs;  // signed distance
+    t                   = qxx * nx + qyy * ny + offs;  // signed distance from the base curve (P = C(s)+N(s)t)
     real_type const pt  = abs( qxx * ny - qyy * nx );
     G2LIB_DEBUG_MESSAGE(
       "ClothoidList::closest_point_ISO\n"
@@ -2251,16 +2307,15 @@ namespace G2lib
   {
     Utils::Check( !m_clothoid_list.empty(), "ClothoidList::closest_point_in_s_range_ISO, empty list\n" );
     // put in range
-    while ( s_begin < 0 ) s_begin += this->length();
-    while ( s_begin > this->length() ) s_begin -= this->length();
-    while ( s_end < 0 ) s_end += this->length();
-    while ( s_end > this->length() ) s_end -= this->length();
+    reduce_abscissa( s_begin, this->length() );
+    reduce_abscissa( s_end, this->length() );
 
     // get initial and final segment
-    integer i_begin = find_at_s( s_begin );
-    integer i_end   = find_at_s( s_end );
-    integer res     = 0;
-    if ( i_begin == i_end )
+    integer       i_begin = find_at_s( s_begin );
+    integer       i_end   = find_at_s( s_end );
+    integer const nsegs   = static_cast<integer>( m_clothoid_list.size() );
+    integer       res     = 0;
+    if ( i_begin == i_end && s_begin <= s_end )
     {
       // stesso segmento
       real_type const ss0 = m_s0[i_begin];
@@ -2268,10 +2323,12 @@ namespace G2lib
       C.trim( s_begin - ss0, s_end - ss0 );
       res = C.closest_point_ISO( qx, qy, x, y, s, t, dst );
       s += s_begin;
+      icurve = i_begin;
     }
     else
     {
-      // segmenti consecutivi
+      // first segment (trimmed), last segment (trimmed) and, in between, the full segments
+      // (when s_end < s_begin the range wraps around the end of the list)
       real_type x1, y1, s1, t1, dst1;
 
       real_type const ss0 = m_s0[i_begin];
@@ -2314,17 +2371,18 @@ namespace G2lib
         icurve = i_end;
       }
 
-      // ci sono altri segmenti?
-      if ( i_end < i_begin ) i_end += static_cast<integer>( m_clothoid_list.size() );
-      ++i_begin;
-      if ( i_begin < i_end )
+      // ci sono altri segmenti completi? (strictly between first and last one)
+      if ( i_end <= i_begin ) i_end += nsegs;
+      integer const i_first = i_begin + 1;
+      integer const i_last  = i_end - 1;
+      if ( i_first <= i_last )
       {
         integer icurve1;
-        res1 = this->closest_point_in_range_ISO( qx, qy, i_begin, i_end, x1, y1, s1, t1, dst1, icurve1 );
+        res1 = this->closest_point_in_range_ISO( qx, qy, i_first, i_last, x1, y1, s1, t1, dst1, icurve1 );
         G2LIB_DEBUG_MESSAGE(
           "ClothoidList::closest_point_in_s_range_ISO: range [{},{}] dst = {} res = {}\n",
-          i_begin,
-          i_end,
+          i_first,
+          i_last,
           dst1,
           res1 );
         if ( dst1 < dst )
@@ -2378,6 +2436,7 @@ namespace G2lib
 
   void ClothoidList::get_SK( real_type s[], real_type kappa[] ) const
   {
+    if ( m_clothoid_list.empty() ) return;  // nothing to export
     auto      ic = m_clothoid_list.begin();
     integer   k  = 0;
     real_type ss = 0;
@@ -2401,6 +2460,7 @@ namespace G2lib
 
   void ClothoidList::get_STK( real_type s[], real_type theta[], real_type kappa[] ) const
   {
+    if ( m_clothoid_list.empty() ) return;  // nothing to export
     auto      ic = m_clothoid_list.begin();
     integer   k  = 0;
     real_type ss = 0;
@@ -2423,6 +2483,7 @@ namespace G2lib
 
   void ClothoidList::get_XY( real_type x[], real_type y[] ) const
   {
+    if ( m_clothoid_list.empty() ) return;  // nothing to export
     auto    ic = m_clothoid_list.begin();
     integer k  = 0;
     while ( ic != m_clothoid_list.end() )
@@ -2441,6 +2502,7 @@ namespace G2lib
 
   void ClothoidList::get_delta_theta( real_type delta_theta[] ) const
   {
+    if ( m_clothoid_list.empty() ) return;  // nothing to export
     auto    ic = m_clothoid_list.begin();
     integer k  = 0;
     for ( ++ic; ic != m_clothoid_list.end(); ++ic, ++k )
@@ -2458,6 +2520,7 @@ namespace G2lib
 
   void ClothoidList::get_delta_kappa( real_type deltaKappa[] ) const
   {
+    if ( m_clothoid_list.empty() ) return;  // nothing to export
     auto    ic = m_clothoid_list.begin();
     integer k  = 0;
     for ( ++ic; ic != m_clothoid_list.end(); ++ic, ++k ) deltaKappa[k] = ic->kappa_begin() - ic[-1].kappa_end();

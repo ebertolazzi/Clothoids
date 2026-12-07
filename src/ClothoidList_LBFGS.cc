@@ -339,7 +339,9 @@ namespace G2lib
     X = X0.array() + offs.array() * nx.array();
     Y = Y0.array() + offs.array() * ny.array();
     // costruisco clotoide G2
-    ok = this->build_G2_cyclic( n, X.data(), Y.data() );
+    // do not overwrite the minimizer status: both must succeed
+    bool const ok_G2{ this->build_G2_cyclic( n, X.data(), Y.data() ) };
+    ok = ok && ok_G2;
     //}
     return ok;
   }

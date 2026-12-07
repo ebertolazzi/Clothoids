@@ -459,9 +459,20 @@ namespace G2lib
       Y[0] = ( 1 - cb ) / b;
     }
     // use recurrence in the stable part
-    integer m = static_cast<integer>( floor( 2 * b ) );
-    if ( m >= nk ) m = nk - 1;
-    if ( m < 1 ) m = 1;
+    // The forward recurrence is stable for k < |b|, the Lommel series converges quickly for
+    // k >= 2|b|.  The switch must depend on |b|, not on b (for b < 0 the Lommel series was used
+    // for every k, and it diverges numerically for large |b|).  When |b| >= nk-1 the recurrence is
+    // stable for every k < nk and the Lommel series (capped at 100 terms) must not be used at all.
+    real_type const ab = abs( b );
+    integer         m;
+    if ( !( ab < static_cast<real_type>( nk - 1 ) ) )
+      m = nk;  // also catches NaN
+    else
+    {
+      m = static_cast<integer>( floor( 2 * ab ) );  // 0 <= m < 2*nk
+      if ( m >= nk ) m = nk - 1;
+      if ( m < 1 ) m = 1;
+    }
     for ( integer k = 1; k < m; ++k )
     {
       X[k] = ( sb - k * Y[k - 1] ) / b;
@@ -646,7 +657,8 @@ namespace G2lib
     real_type const S     = sin( th );
     real_type const C     = cos( th );
     real_type const th_D2 = th_D * th_D;
-    return th_D * ( S * th_D2 - C * th_DD * ( 2 * th_D - 1 ) );
+    // d^3/ds^3 cos(th) = S th'^3 - 3 C th' th'' - S th'''   (th''' = 0 for a clothoid)
+    return th_D * ( S * th_D2 - 3 * C * th_DD );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -659,7 +671,8 @@ namespace G2lib
     real_type const S     = sin( th );
     real_type const C     = cos( th );
     real_type const th_D2 = th_D * th_D;
-    return -th_D * ( C * th_D2 + S * th_DD * ( 2 * th_D + 1 ) );
+    // d^3/ds^3 sin(th) = -C th'^3 - 3 S th' th'' + C th'''   (th''' = 0 for a clothoid)
+    return -th_D * ( C * th_D2 + 3 * S * th_DD );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -668,8 +681,8 @@ namespace G2lib
   {
     real_type const th   = theta( s );
     real_type const th_D = theta_D( s );
-    tx_D                 = sin( th ) * th_D;
-    ty_D                 = -cos( th ) * th_D;
+    tx_D                 = -sin( th ) * th_D;
+    ty_D                 = cos( th ) * th_D;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -681,8 +694,8 @@ namespace G2lib
     real_type const th_DD = theta_DD( s );
     real_type const S     = sin( th );
     real_type const C     = cos( th );
-    tx_DD                 = C * th_D * th_D + S * th_DD;
-    ty_DD                 = S * th_D * th_D - C * th_DD;
+    tx_DD                 = -C * th_D * th_D - S * th_DD;
+    ty_DD                 = -S * th_D * th_D + C * th_DD;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -695,8 +708,8 @@ namespace G2lib
     real_type const S     = sin( th );
     real_type const C     = cos( th );
     real_type const th_D2 = th_D * th_D;
-    tx_DDD                = th_D * ( C * th_DD * ( 2 * th_D - 1 ) - S * th_D2 );
-    ty_DDD                = th_D * ( C * th_D2 + S * th_DD * ( 2 * th_D + 1 ) );
+    tx_DDD                = th_D * ( S * th_D2 - 3 * C * th_DD );
+    ty_DDD                = -th_D * ( C * th_D2 + 3 * S * th_DD );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

@@ -777,30 +777,47 @@ namespace G2lib
     {
       m_CD.m_x0 += tx;
       m_CD.m_y0 += ty;
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
     }
 
     void rotate( real_type const angle, real_type const cx, real_type const cy ) override
-    { m_CD.rotate( angle, cx, cy ); }
+    {
+      m_CD.rotate( angle, cx, cy );
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
+    }
 
     void scale( real_type const s ) override
     {
       m_CD.m_kappa0 /= s;
       m_CD.m_dk /= s * s;
       m_L *= s;
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
     }
 
-    void reverse() override { m_CD.reverse( m_L ); }
+    void reverse() override
+    {
+      m_CD.reverse( m_L );
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
+    }
 
     void change_origin( real_type const newx0, real_type const newy0 ) override
     {
       m_CD.m_x0 = newx0;
       m_CD.m_y0 = newy0;
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
     }
 
     void trim( real_type const s_begin, real_type const s_end ) override
     {
       m_CD.origin_at( s_begin );
       m_L = s_end - s_begin;
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
     }
 
     //!
@@ -814,6 +831,8 @@ namespace G2lib
     {
       m_CD.origin_at( s0 );
       m_L = newL;
+      m_aabb_done = false;  // invalidate the cached AABB tree
+      m_aabb_triangles.clear();
     }
 
     /*\

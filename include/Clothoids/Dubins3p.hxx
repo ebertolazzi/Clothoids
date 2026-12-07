@@ -650,7 +650,7 @@ namespace G2lib
 
     friend ostream_type & operator<<( ostream_type & stream, Dubins3p const & bi );
 
-    [[nodiscard]] CurveType type() const override { return CurveType::DUBINS; }
+    [[nodiscard]] CurveType type() const override { return CurveType::DUBINS3P; }
 
 #ifdef AUTODIFF_SUPPORT
     [[nodiscard]] autodiff::dual1st theta( autodiff::dual1st const & s ) const;

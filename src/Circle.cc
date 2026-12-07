@@ -129,12 +129,20 @@ namespace G2lib
 
     if ( d > 0 )
     {
-      real_type const th = atan2( dy, dx ) - theta0;
-      m_x0               = x0;
-      m_y0               = y0;
-      m_theta0           = theta0;
-      m_k                = 2 * sin( th ) / d;
-      m_L                = d / Sinc( th );
+      // the chord/tangent angle must be in [-pi,pi] so that the arc is shorter than a full circle
+      // (Sinc(th) > 0 and L > 0); outside this range 2*sin(th)/d and d/Sinc(th) give a wrong arc
+      real_type th = atan2( dy, dx ) - theta0;
+      rangeSymm( th );
+      real_type const sinc_th{ Sinc( th ) };
+      // th = +-pi: the end point is on the tangent line behind the start point, no circle exists
+      if ( !( sinc_th > machepsi100 ) ) return false;
+      m_x0     = x0;
+      m_y0     = y0;
+      m_theta0 = theta0;
+      m_c0     = cos( theta0 );
+      m_s0     = sin( theta0 );
+      m_k      = 2 * sin( th ) / d;
+      m_L      = d / sinc_th;
       return true;
     }
     return false;
@@ -483,7 +491,8 @@ namespace G2lib
     real_type const      max_size,
     integer const        icurve ) const
   {
-    real_type const scale{ 1 + m_k * offs };
+    // speed of the offset curve P + offs*n (the offset arc is an arc of the same angle, radius R - offs)
+    real_type const scale{ abs( 1 - m_k * offs ) };
     real_type       dtheta{ abs( min( m_L, max_size / scale ) * m_k ) };
     integer         n{ 1 };
     if ( dtheta > max_angle )
@@ -494,7 +503,9 @@ namespace G2lib
     tvec.reserve( static_cast<size_t>( n ) );
     real_type const ds{ m_L / n };
     real_type       ss{ ds };
-    real_type       tg{ scale * tan( dtheta / 2 ) / 2 };
+    // the chord is computed from the offset points, hence it is already scaled by the offset:
+    // the apex height is (chord/2)*tan(dtheta/2) as for offs = 0 (it must not be scaled again)
+    real_type tg{ tan( dtheta / 2 ) / 2 };
     if ( m_k < 0 ) tg = -tg;
     real_type xx0, yy0;
     eval_ISO( 0, offs, xx0, yy0 );
@@ -602,16 +613,33 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! The offset curve P(s) + offs*n(s) of a circle arc has velocity sc*t(s), sc = 1 - offs*k, and it lies
+  //! on the circle through P(0)+offs*n(0), tangent to t(0), with curvature k/sc.  Given the arclength `u`
+  //! (in [0,2pi/|k/sc|]) of a point on this circle, the corresponding parameter of the arc is s = u/sc
+  //! (for sc < 0 the point is reached going backward: u -> u - period).
+  //!
+  static real_type offset_arc_param( real_type const u, real_type const sc, real_type const kc )
+  {
+    if ( sc > 0 ) return u / sc;
+    real_type const len{ Utils::m_2pi / ( machepsi + abs( kc ) ) };  // same period used by intersectCircleCircle
+    return ( u > 0 ? u - len : 0 ) / sc;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   bool CircleArc::collision_ISO( real_type const offs, CircleArc const & C, real_type const offs_C ) const
   {
     real_type       s1[2], s2[2];
-    real_type const sc1 = 1 + m_k * offs;
-    real_type const sc2 = 1 + C.m_k * offs_C;
-    integer const   ni  = intersectCircleCircle(
+    real_type const sc1 = 1 - m_k * offs;
+    real_type const sc2 = 1 - C.m_k * offs_C;
+    // an offset arc with sc = 0 collapses to a point: no (transversal) intersection is computed
+    if ( sc1 == 0 || sc2 == 0 ) return false;
+    integer const ni = intersectCircleCircle(
       this->X_ISO( 0, offs ),
       this->Y_ISO( 0, offs ),
       m_theta0,
-      m_k / sc2,
+      m_k / sc1,
       C.X_ISO( 0, offs_C ),
       C.Y_ISO( 0, offs_C ),
       C.m_theta0,
@@ -622,8 +650,8 @@ namespace G2lib
     real_type const eps2{ machepsi100 * C.m_L };
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type const ss1{ s1[i] / sc1 };
-      real_type const ss2{ s2[i] / sc2 };
+      real_type const ss1{ offset_arc_param( s1[i], sc1, m_k / sc1 ) };
+      real_type const ss2{ offset_arc_param( s2[i], sc2, C.m_k / sc2 ) };
       if ( ss1 >= -eps1 && ss1 <= m_L + eps1 && ss2 >= -eps2 && ss2 <= C.m_L + eps2 ) return true;
     }
     return false;
@@ -674,13 +702,15 @@ namespace G2lib
     IntersectList &   ilist ) const
   {
     real_type       s1[2], s2[2];
-    real_type const sc1{ 1 + m_k * offs };
-    real_type const sc2{ 1 + C.m_k * offs_C };
-    integer const   ni{ intersectCircleCircle(
+    real_type const sc1{ 1 - m_k * offs };
+    real_type const sc2{ 1 - C.m_k * offs_C };
+    // an offset arc with sc = 0 collapses to a point: no (transversal) intersection is computed
+    if ( sc1 == 0 || sc2 == 0 ) return;
+    integer const ni{ intersectCircleCircle(
       this->X_ISO( 0, offs ),
       this->Y_ISO( 0, offs ),
       m_theta0,
-      m_k / sc2,
+      m_k / sc1,
       C.X_ISO( 0, offs_C ),
       C.Y_ISO( 0, offs_C ),
       C.m_theta0,
@@ -691,8 +721,8 @@ namespace G2lib
     real_type const eps2{ machepsi100 * C.m_L };
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type ss1{ s1[i] / sc1 };
-      real_type ss2{ s2[i] / sc2 };
+      real_type ss1{ offset_arc_param( s1[i], sc1, m_k / sc1 ) };
+      real_type ss2{ offset_arc_param( s2[i], sc2, C.m_k / sc2 ) };
       if ( ss1 >= -eps1 && ss1 <= m_L + eps1 && ss2 >= -eps2 && ss2 <= C.m_L + eps2 )
       {
         ilist.emplace_back( ss1, ss2 );
@@ -812,41 +842,59 @@ namespace G2lib
     real_type &     t,
     real_type &     dst ) const
   {
-    real_type const cc0 = cos( m_theta0 );
-    real_type const ss0 = sin( m_theta0 );
     real_type const xx0 = m_x0 + offs * nx_begin_ISO();
     real_type const yy0 = m_y0 + offs * ny_begin_ISO();
-    real_type const ff  = 1 + m_k * offs;
-    real_type const LL  = m_L * ff;
-    s                   = projectPointOnCircleArc( xx0, yy0, cc0, ss0, m_k / ff, LL, qx, qy );
-    integer res         = 1;
-    if ( s < 0 || s > LL )
+    // The offset curve P(s) + offs*n(s) has velocity ff*t(s), ff = 1 - offs*k: it is an arc of the
+    // circle with curvature k/|ff| and length |ff|*L, starting at (xx0,yy0) with the direction
+    // of t(0) if ff > 0 and of -t(0) if ff < 0.  Its arclength sigma is related to s by sigma = |ff|*s.
+    real_type const ff = 1 - m_k * offs;
+    integer         res{ 1 };
+    if ( ff == 0 )
     {
-      s = m_L;
-      eval_ISO( s, offs, x, y );
-      // costruisco piano
-      real_type const nx = x - xx0;
-      real_type const ny{ y - yy0 };
-      real_type const dx{ 2 * qx - ( xx0 + x ) };
-      real_type const dy{ 2 * qy - ( yy0 + y ) };
-      if ( nx * dx + ny * dy <= 0 )
-      {
-        s = 0;
-        x = xx0;
-        y = yy0;
-      }
+      // the offset arc collapses to a single point (the center of the circle)
+      s   = 0;
+      x   = xx0;
+      y   = yy0;
       res = -1;
     }
     else
     {
-      eval_ISO( s, offs, x, y );
+      real_type const aff = abs( ff );
+      real_type const cc0 = ff > 0 ? cos( m_theta0 ) : -cos( m_theta0 );
+      real_type const ss0 = ff > 0 ? sin( m_theta0 ) : -sin( m_theta0 );
+      real_type const LL  = m_L * aff;
+      real_type const sig = projectPointOnCircleArc( xx0, yy0, cc0, ss0, m_k / aff, LL, qx, qy );
+      s                   = sig / aff;
+      if ( sig < 0 || sig > LL )
+      {
+        s = m_L;
+        eval_ISO( s, offs, x, y );
+        // costruisco piano
+        real_type const nx = x - xx0;
+        real_type const ny{ y - yy0 };
+        real_type const dx{ 2 * qx - ( xx0 + x ) };
+        real_type const dy{ 2 * qy - ( yy0 + y ) };
+        if ( nx * dx + ny * dy <= 0 )
+        {
+          s = 0;
+          x = xx0;
+          y = yy0;
+        }
+        res = -1;
+      }
+      else
+      {
+        eval_ISO( s, offs, x, y );
+      }
     }
     real_type nx, ny;
     nor_ISO( s, nx, ny );
     real_type const dx = qx - x;
     real_type const dy = qy - y;
-    t                  = dx * nx + dy * ny + offs;
-    dst                = hypot( dx, dy );
+    // (x,y) is on the offset curve P(s) + offs*n(s): t is the normal coordinate of q with
+    // respect to the base curve, q = P(s) + n(s) * t, i.e. t = (q - (x,y)) . n + offs
+    t   = dx * nx + dy * ny + offs;
+    dst = hypot( dx, dy );
     return res;
   }
 

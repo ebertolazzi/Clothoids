@@ -141,10 +141,8 @@ namespace G2lib
 
   void Dubins::build( Dubins const & DB )
   {
-    m_C0            = DB.m_C0;
-    m_C1            = DB.m_C1;
-    m_C2            = DB.m_C2;
-    m_solution_type = DB.m_solution_type;
+    // copy EVERYTHING (arcs, solution type, length and its gradient)
+    this->copy( DB );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -574,6 +572,21 @@ namespace G2lib
     m_C0.reverse();
     m_C1.reverse();
     m_C2.reverse();
+    // Reversing the path flips the sign of the curvature of every arc and
+    // exchanges first and last arc: L<->R on each arc and order reversed.
+    //   LSL <-> RSR,  LRL <-> RLR,  LSR and RSL are mapped onto themselves.
+    switch ( m_solution_type )
+    {
+      case DubinsType::LSL: m_solution_type = DubinsType::RSR; break;
+      case DubinsType::RSR: m_solution_type = DubinsType::LSL; break;
+      case DubinsType::LRL: m_solution_type = DubinsType::RLR; break;
+      case DubinsType::RLR: m_solution_type = DubinsType::LRL; break;
+      default: break;
+    }
+    // The reversed path goes from the end to the start with headings
+    // (theta_end+pi, theta_begin+pi): the length is unchanged and the
+    // derivatives respect to initial and final angle are exchanged.
+    std::swap( m_length_Dalpha, m_length_Dbeta );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -582,7 +595,13 @@ namespace G2lib
   {
     m_C0.scale( scl );
     m_C1.scale( scl );
+    m_C2.scale( scl );
     m_C1.change_origin( m_C0.x_end(), m_C0.y_end() );
+    m_C2.change_origin( m_C1.x_end(), m_C1.y_end() );
+    // the length (and its derivatives respect to the angles) scales linearly
+    m_length = m_C0.length() + m_C1.length() + m_C2.length();
+    m_length_Dalpha *= scl;
+    m_length_Dbeta *= scl;
   }
 
   void Dubins::change_origin( real_type const newx0, real_type const newy0 )
@@ -657,7 +676,7 @@ namespace G2lib
            m_C0.collision_ISO( offs, B.m_C2, offs_B ) ||
 
            m_C1.collision_ISO( offs, B.m_C0, offs_B ) || m_C1.collision_ISO( offs, B.m_C1, offs_B ) ||
-           m_C2.collision_ISO( offs, B.m_C2, offs_B ) ||
+           m_C1.collision_ISO( offs, B.m_C2, offs_B ) ||
 
            m_C2.collision_ISO( offs, B.m_C0, offs_B ) || m_C2.collision_ISO( offs, B.m_C1, offs_B ) ||
            m_C2.collision_ISO( offs, B.m_C2, offs_B );
@@ -680,6 +699,12 @@ namespace G2lib
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       return this->collision( C );
     }
+    if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      return C.collision( this );
+    }
     return G2lib::collision( this, pC );
   }
 
@@ -691,6 +716,12 @@ namespace G2lib
     {
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       return this->collision_ISO( offs, C, offs_C );
+    }
+    if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      return C.collision_ISO( offs_C, this, offs );
     }
     return G2lib::collision_ISO( this, offs, pC, offs_C );
   }
@@ -886,7 +917,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length() + m_C2.length();
+      s   = s1 + m_C0.length() + m_C1.length();
       t   = t1;
       dst = dst1;
       res = res1;
@@ -900,6 +931,15 @@ namespace G2lib
     {
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       this->intersect( C, ilist );
+    }
+    else if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      IntersectList    tmp;
+      C.intersect( this, tmp );
+      ilist.reserve( ilist.size() + tmp.size() );
+      for ( auto const & it : tmp ) ilist.emplace_back( it.second, it.first );
     }
     else
     {
@@ -917,6 +957,15 @@ namespace G2lib
     {
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       this->intersect_ISO( offs, C, offs_C, ilist );
+    }
+    else if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      IntersectList    tmp;
+      C.intersect_ISO( offs_C, this, offs, tmp );
+      ilist.reserve( ilist.size() + tmp.size() );
+      for ( auto const & it : tmp ) ilist.emplace_back( it.second, it.first );
     }
     else
     {
@@ -953,7 +1002,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length_ISO( offs ) + m_C2.length_ISO( offs );
+      s   = s1 + m_C0.length_ISO( offs ) + m_C1.length_ISO( offs );
       t   = t1;
       dst = dst1;
       res = res1;

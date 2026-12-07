@@ -730,34 +730,36 @@ namespace G2lib
     real_type const xx0{ m_x0 + offs * nx_begin_ISO() };
     real_type const yy0{ m_y0 + offs * ny_begin_ISO() };
 
-    real_type dx = qx - xx0;
-    real_type dy = qy - yy0;
-    s            = dx * tx_begin() + dy * ty_begin();
-    t            = dx * nx_begin_ISO() + dy * ny_begin_ISO();
+    real_type const dx0 = qx - xx0;
+    real_type const dy0 = qy - yy0;
+    s                   = dx0 * tx_begin() + dy0 * ty_begin();
 
+    integer res{ 1 };
     if ( s < 0 )
     {  // distanza sul bordo 0
-      s = 0;
-      x = xx0;
-      y = yy0;
+      s   = 0;
+      x   = xx0;
+      y   = yy0;
+      res = -1;
     }
     else if ( s > m_L )
     {
       s = m_L;
       eval_ISO( s, offs, x, y );
+      res = -1;
     }
     else
     {
-      t += offs;
-      dst = std::abs( t );
       eval_ISO( s, offs, x, y );
     }
 
-    dx  = qx - x;
-    dy  = qy - y;
-    t   = dx * nx_begin_ISO() + dy * ny_begin_ISO() + offs;
-    dst = hypot( dx, dy );
-    return -1;
+    // (x,y) is on the offset curve P(s) + offs*n(s): t is the normal coordinate of q with
+    // respect to the base curve, q = P(s) + n(s) * t, i.e. t = (q - (x,y)) . n + offs
+    real_type const dx = qx - x;
+    real_type const dy = qy - y;
+    t                  = dx * nx_begin_ISO() + dy * ny_begin_ISO() + offs;
+    dst                = hypot( dx, dy );
+    return res;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -

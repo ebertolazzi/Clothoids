@@ -36,6 +36,8 @@
 #include <Utils_fmt.hh>
 #endif
 
+#include "Clothoids.hh"
+
 namespace fmt
 {
   template <> struct formatter<G2lib::Biarc> : ostream_formatter

@@ -79,6 +79,16 @@ namespace G2lib
       last_interval = 0;
     }
 
+    //! the end point m_xe, m_ye is the origin used by push_back: keep it in sync
+    void sync_end()
+    {
+      if ( !m_polyline_list.empty() )
+      {
+        m_xe = m_polyline_list.back().x_end();
+        m_ye = m_polyline_list.back().y_end();
+      }
+    }
+
   public:
     PolyLine() = delete;
 
@@ -283,12 +293,36 @@ namespace G2lib
 
     void translate( real_type const tx, real_type const ty ) override
     {
+      m_aabb_done = false;
       for ( auto & il : m_polyline_list ) il.translate( tx, ty );
+      if ( m_polyline_list.empty() )
+      {
+        m_xe += tx;
+        m_ye += ty;
+      }
+      else
+      {
+        this->sync_end();
+      }
     }
 
     void rotate( real_type const angle, real_type const cx, real_type const cy ) override
     {
+      m_aabb_done = false;
       for ( auto & il : m_polyline_list ) il.rotate( angle, cx, cy );
+      if ( m_polyline_list.empty() )
+      {
+        real_type const ca = std::cos( angle );
+        real_type const sa = std::sin( angle );
+        real_type const dx = m_xe - cx;
+        real_type const dy = m_ye - cy;
+        m_xe               = cx + ca * dx - sa * dy;
+        m_ye               = cy + sa * dx + ca * dy;
+      }
+      else
+      {
+        this->sync_end();
+      }
     }
 
     void reverse() override;

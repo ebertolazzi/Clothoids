@@ -178,7 +178,7 @@ namespace G2lib
     {
       return -2. / 3. +
              x2 * ( ( 12. / 5. ) +
-                    ( -( 30. / 7. ) + x2 * ( ( 56. / 9. ) + x2 * ( -( 90. / 11. ) + x2 * ( 132. / 13. ) ) ) ) );
+                    x2 * ( -( 30. / 7. ) + x2 * ( ( 56. / 9. ) + x2 * ( -( 90. / 11. ) + x2 * ( 132. / 13. ) ) ) ) );
     }
     return ( 2 * atan( x ) / x - ( 4 * x2 + 2 ) / power2( 1 + x2 ) ) / x2;
   }
@@ -914,7 +914,7 @@ namespace G2lib
   void BaseCurve::eval_ISO_DD( real_type const s, real_type const offs, real_type & x_DD, real_type & y_DD ) const
   {
     real_type nx_DD, ny_DD;
-    nor_ISO_D( s, nx_DD, ny_DD );
+    nor_ISO_DD( s, nx_DD, ny_DD );
     eval_DD( s, x_DD, y_DD );
     x_DD += offs * nx_DD;
     y_DD += offs * ny_DD;
@@ -923,7 +923,7 @@ namespace G2lib
   void BaseCurve::eval_ISO_DDD( real_type const s, real_type const offs, real_type & x_DDD, real_type & y_DDD ) const
   {
     real_type nx_DDD, ny_DDD;
-    nor_ISO_D( s, nx_DDD, ny_DDD );
+    nor_ISO_DDD( s, nx_DDD, ny_DDD );
     eval_DDD( s, x_DDD, y_DDD );
     x_DDD += offs * nx_DDD;
     y_DDD += offs * ny_DDD;
