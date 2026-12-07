@@ -172,6 +172,32 @@ static void test_fresnel()
         worst = std::max( worst, std::max( std::abs( static_cast<double>( C - RX[0] ) ), std::abs( static_cast<double>( S - RY[0] ) ) ) );
       }
   check( worst < 1e-12, fmt::format( "GeneralizedFresnelCS(scalar) max error {:.2e} < 1e-12", worst ) );
+
+  // moments k = 1..4 for |a| >= 0.01: the |a| >= 0.01 branch lost accuracy like eps*(|b|/|a|)^k
+  // (k=4, a=0.01, b=3: ~1e-5; a=1, b=100: ~1e-8)
+  worst = 0;
+  ncase = 0;
+  for ( double const a0 : { 0.01, 0.0178, 0.1, 0.5, 1.0, 3.0, 5.0, 9.99, 10.0, 20.0, 50.0, 100.0 } )
+    for ( double const sa : { 1.0, -1.0 } )
+      for ( double const b0 : { 0.0, 0.5, 3.0, 10.0, 30.0, 100.0, 1000.0 } )
+        for ( double const sb : { 1.0, -1.0 } )
+        {
+          double const a{ sa * a0 };
+          double const b{ sb * b0 };
+          if ( a0 >= 10 && b0 > 30 ) continue;  // |b| >> |a| >= 10: not covered by the fix
+          real_type X[5], Y[5];
+          GeneralizedFresnelCS( 5, a, b, 0.7, X, Y );
+          long double RX[5], RY[5];
+          moments_ref( a, b, 0.7, 5, RX, RY );
+          for ( int k = 0; k < 5; ++k )
+          {
+            double e{ std::max( std::abs( static_cast<double>( X[k] - RX[k] ) ), std::abs( static_cast<double>( Y[k] - RY[k] ) ) ) };
+            if ( !std::isfinite( X[k] ) || !std::isfinite( Y[k] ) ) e = 1e300;
+            worst = std::max( worst, e );
+          }
+          ++ncase;
+        }
+  check( worst < 1e-13, fmt::format( "GeneralizedFresnelCS(nk=5): {} cases (|a| in [0.01,100]) max error {:.2e} < 1e-13", ncase, worst ) );
 }
 
 // ============================================================================

@@ -26,6 +26,13 @@ namespace {
   // File-local series-expansion tuning constants (internal linkage).
   constexpr double A_THRESOLD   = 0.01;
   constexpr int    A_SERIE_SIZE = 10;
+  // Moments X_k, Y_k with k >= 1 (nk > 1).  The |a| >= threshold branch (evalXYaLarge) builds them
+  // from differences of Fresnel integrals expanded around ell = b/sqrt(pi*|a|): its absolute error
+  // grows roughly like eps*max(1,|b|/|a|)^k, e.g. ~1e-5 for k=4, a=0.01, b=3.  The series in a
+  // has no such growth and, with an order chosen from |a|, stays at a few ulps up to |a| ~ 10
+  // (cancellation among its terms, of size up to exp(|a|/2), limits it beyond that).
+  constexpr double A_THRESOLD_MOMENTS = 10;
+  constexpr int    A_SERIE_SIZE_MAX   = 20;
 }
 
 #ifdef __GNUC__
@@ -435,7 +442,9 @@ namespace G2lib
     {
       tmp *= ( -b / ( 2 * n + mu - nu + 1 ) ) * ( b / ( 2 * n + mu + nu + 1 ) );
       res += tmp;
-      if ( abs( tmp ) < abs( res ) * 1e-50 ) break;
+      // evalXYazero calls this only with mu > |b|: the terms decrease in modulus and alternate in
+      // sign, so the neglected tail is below |tmp| (the former 1e-50 only added useless iterations)
+      if ( abs( tmp ) < abs( res ) * 1e-17 ) break;
     }
     return res;
   }
@@ -536,13 +545,13 @@ namespace G2lib
     real_type       X[],
     real_type       Y[] )
   {
-    integer   nkk = nk + 4 * p + 2;  // max 45
-    real_type X0[48], Y0[48];
+    integer   nkk = nk + 4 * p + 2;  // max 5 + 4*A_SERIE_SIZE_MAX + 2 = 87
+    real_type X0[88], Y0[88];
 
     Utils::Check(
-      nkk <= 47,
+      nkk <= 87,
       "In evalXYaSmall (nk,p) = ({},{})\n"
-      "nk + 4*p + 2 = {} must be less than 47\n",
+      "nk + 4*p + 2 = {} must be at most 87\n",
       nk,
       p,
       nkk );
@@ -606,8 +615,29 @@ namespace G2lib
   {
     Utils::Check( nk > 0 && nk <= 5, "nk = {} must be in 1..5\n", nk );
 
-    if ( abs( a ) < A_THRESOLD )
-      evalXYaSmall( nk, a, b, A_SERIE_SIZE, intC, intS );
+    real_type const absa{ abs( a ) };
+    if ( nk == 1 )
+    {
+      // only X_0, Y_0: same choice as the scalar version
+      if ( absa < A_THRESOLD )
+        evalXYaSmall( nk, a, b, A_SERIE_SIZE, intC, intS );
+      else
+        evalXYaLarge( nk, a, b, intC, intS );
+    }
+    else if ( absa < A_THRESOLD_MOMENTS )
+    {
+      // order of the series in a: the first neglected term is bounded by (|a|/2)^(2p+2)/(2p+2)!
+      // (the moments are bounded by 1), stop when it is below 1e-18
+      real_type const h2{ absa * absa / 4 };
+      real_type       term{ h2 * h2 / 24 };  // (|a|/2)^4/4!, p = 1
+      integer         p{ 1 };
+      while ( term > 1e-18 && p < A_SERIE_SIZE_MAX )
+      {
+        ++p;
+        term *= h2 / ( ( 2 * p + 1 ) * ( 2 * p + 2 ) );
+      }
+      evalXYaSmall( nk, a, b, p, intC, intS );
+    }
     else
       evalXYaLarge( nk, a, b, intC, intS );
 
