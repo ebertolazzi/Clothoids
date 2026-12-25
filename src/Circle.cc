@@ -589,19 +589,47 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! The offset curve P(s) + offs*n(s) of a circle arc has velocity sc*t(s), sc = 1 - offs*k, and it lies
+  //! on the circle through P(0)+offs*n(0), tangent to t(0), with curvature kc = k/sc (sc = 1, kc = k
+  //! without offset).  intersectCircleCircle_unreduced gives the arclength u in (-period/2, period/2] of a
+  //! point on this circle, accurate near 0; the parameter of the arc is s = u/sc with u defined modulo the
+  //! period.  u, u - period and u + period are tried and every s in [-eps, L+eps] is returned (at most one
+  //! for an arc shorter than a turn).  With u reduced to [0,period], as intersectCircleCircle does, a
+  //! crossing at s = 0 came back as u ~ period and was rejected.
+  //!
+  static integer arc_params_in_range(
+    real_type const u,
+    real_type const sc,
+    real_type const kc,
+    real_type const L,
+    real_type const eps,
+    real_type       s[3] )
+  {
+    real_type const len{ Utils::m_2pi / ( machepsi + abs( kc ) ) };  // same period used by intersectCircleCircle
+    integer         n{ 0 };
+    for ( real_type const uu : { u, u - len, u + len } )
+    {
+      real_type const ss{ uu / sc };
+      if ( ss >= -eps && ss <= L + eps ) s[n++] = ss;
+    }
+    return n;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   bool CircleArc::collision( CircleArc const & C ) const
   {
     real_type       s1[2], s2[2];
-    integer const   ni{ intersectCircleCircle( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s1, s2 ) };
+    integer const   ni{ intersectCircleCircle_unreduced( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s1, s2 ) };
     real_type const eps1{ machepsi100 * m_L };
     real_type const eps2{ machepsi100 * C.m_L };
-    real_type const L0 = m_L + eps1;
-    real_type const L1 = C.m_L + eps2;
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      bool ok1 = s1[i] >= -eps1 && s1[i] <= L0;
-      bool ok2 = s2[i] >= -eps2 && s2[i] <= L1;
-      if ( ok1 && ok2 ) return true;
+      real_type t1[3], t2[3];
+      if ( arc_params_in_range( s1[i], 1, m_k, m_L, eps1, t1 ) > 0 &&
+           arc_params_in_range( s2[i], 1, C.m_k, C.m_L, eps2, t2 ) > 0 )
+        return true;
     }
     return false;
   }
@@ -626,19 +654,6 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  //!
-  //! The offset curve P(s) + offs*n(s) of a circle arc has velocity sc*t(s), sc = 1 - offs*k, and it lies
-  //! on the circle through P(0)+offs*n(0), tangent to t(0), with curvature k/sc.  Given the arclength `u`
-  //! (in [0,2pi/|k/sc|]) of a point on this circle, the corresponding parameter of the arc is s = u/sc
-  //! (for sc < 0 the point is reached going backward: u -> u - period).
-  //!
-  static real_type offset_arc_param( real_type const u, real_type const sc, real_type const kc )
-  {
-    if ( sc > 0 ) return u / sc;
-    real_type const len{ Utils::m_2pi / ( machepsi + abs( kc ) ) };  // same period used by intersectCircleCircle
-    return ( u > 0 ? u - len : 0 ) / sc;
-  }
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   bool CircleArc::collision_ISO( real_type const offs, CircleArc const & C, real_type const offs_C ) const
@@ -648,7 +663,7 @@ namespace G2lib
     real_type const sc2 = 1 - C.m_k * offs_C;
     // an offset arc with sc = 0 collapses to a point: no (transversal) intersection is computed
     if ( sc1 == 0 || sc2 == 0 ) return false;
-    integer const ni = intersectCircleCircle(
+    integer const ni = intersectCircleCircle_unreduced(
       this->X_ISO( 0, offs ),
       this->Y_ISO( 0, offs ),
       m_theta0,
@@ -663,9 +678,10 @@ namespace G2lib
     real_type const eps2{ machepsi100 * C.m_L };
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type const ss1{ offset_arc_param( s1[i], sc1, m_k / sc1 ) };
-      real_type const ss2{ offset_arc_param( s2[i], sc2, C.m_k / sc2 ) };
-      if ( ss1 >= -eps1 && ss1 <= m_L + eps1 && ss2 >= -eps2 && ss2 <= C.m_L + eps2 ) return true;
+      real_type t1[3], t2[3];
+      if ( arc_params_in_range( s1[i], sc1, m_k / sc1, m_L, eps1, t1 ) > 0 &&
+           arc_params_in_range( s2[i], sc2, C.m_k / sc2, C.m_L, eps2, t2 ) > 0 )
+        return true;
     }
     return false;
   }
@@ -693,16 +709,16 @@ namespace G2lib
   void CircleArc::intersect( CircleArc const & C, IntersectList & ilist ) const
   {
     real_type       s0[2], s1[2];
-    integer const   ni = intersectCircleCircle( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s0, s1 );
+    integer const   ni = intersectCircleCircle_unreduced( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s0, s1 );
     real_type const eps0 = machepsi100 * m_L;
     real_type const eps1 = machepsi100 * C.m_L;
-    real_type const L0   = m_L + eps0;
-    real_type const L1   = C.m_L + eps1;
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type ss0 = s0[i];
-      real_type ss1 = s1[i];
-      if ( ss0 >= -eps0 && ss0 <= L0 && ss1 >= -eps1 && ss1 <= L1 ) { ilist.emplace_back( ss0, ss1 ); }
+      real_type     t0[3], t1[3];
+      integer const n0{ arc_params_in_range( s0[i], 1, m_k, m_L, eps0, t0 ) };
+      integer const n1{ arc_params_in_range( s1[i], 1, C.m_k, C.m_L, eps1, t1 ) };
+      for ( integer a{ 0 }; a < n0; ++a )
+        for ( integer b{ 0 }; b < n1; ++b ) ilist.emplace_back( t0[a], t1[b] );
     }
   }
 
@@ -719,7 +735,7 @@ namespace G2lib
     real_type const sc2{ 1 - C.m_k * offs_C };
     // an offset arc with sc = 0 collapses to a point: no (transversal) intersection is computed
     if ( sc1 == 0 || sc2 == 0 ) return;
-    integer const ni{ intersectCircleCircle(
+    integer const ni{ intersectCircleCircle_unreduced(
       this->X_ISO( 0, offs ),
       this->Y_ISO( 0, offs ),
       m_theta0,
@@ -734,12 +750,11 @@ namespace G2lib
     real_type const eps2{ machepsi100 * C.m_L };
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type ss1{ offset_arc_param( s1[i], sc1, m_k / sc1 ) };
-      real_type ss2{ offset_arc_param( s2[i], sc2, C.m_k / sc2 ) };
-      if ( ss1 >= -eps1 && ss1 <= m_L + eps1 && ss2 >= -eps2 && ss2 <= C.m_L + eps2 )
-      {
-        ilist.emplace_back( ss1, ss2 );
-      }
+      real_type     t1[3], t2[3];
+      integer const n1{ arc_params_in_range( s1[i], sc1, m_k / sc1, m_L, eps1, t1 ) };
+      integer const n2{ arc_params_in_range( s2[i], sc2, C.m_k / sc2, C.m_L, eps2, t2 ) };
+      for ( integer a{ 0 }; a < n1; ++a )
+        for ( integer b{ 0 }; b < n2; ++b ) ilist.emplace_back( t1[a], t2[b] );
     }
   }
 

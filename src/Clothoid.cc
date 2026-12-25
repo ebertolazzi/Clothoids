@@ -630,6 +630,12 @@ namespace G2lib
 
   bool ClothoidCurve::collision_ISO( real_type offs, ClothoidCurve const & C, real_type offs_C ) const
   {
+    if ( this == &C )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidCurve const tmp( C );
+      return this->collision_ISO( offs, tmp, offs_C );
+    }
     G2LIB_DEBUG_MESSAGE( "ClothoidCurve::collision_ISO( offs={}, C, offs_C={}\n", offs, offs_C );
 
     G2LIB_DEBUG_TICTOC;
@@ -709,6 +715,12 @@ namespace G2lib
     real_type const       max_angle,
     real_type const       max_size ) const
   {
+    if ( this == &C )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidCurve const tmp( C );
+      return this->approximate_collision_ISO( offs, tmp, offs_C, max_angle, max_size );
+    }
     this->build_AABBtree_ISO( offs, max_angle, max_size );
     C.build_AABBtree_ISO( offs_C, max_angle, max_size );
 
@@ -904,7 +916,13 @@ namespace G2lib
     real_type ss1, ss2;
     G2LIB_DEBUG_TICTOC;
 
-    if ( intersect_with_AABBtree )
+    if ( intersect_with_AABBtree && this == &C )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidCurve const tmp( C );
+      this->intersect_ISO( offs, tmp, offs_C, ilist );
+    }
+    else if ( intersect_with_AABBtree )
     {
       G2LIB_DEBUG_TIC;
 

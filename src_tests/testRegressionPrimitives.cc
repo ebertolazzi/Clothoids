@@ -1842,6 +1842,93 @@ static void test_atanc_derivatives()
 }
 
 // ============================================================================
+// CircleArc intersect/collision (plain and ISO offset) with the crossing exactly at an end of the arc:
+// intersectCircleCircle reduces the abscissa to [0,period], so a crossing at s = 0 may come back as
+// s ~ period (rejected before the fix in about 40% of the cases).  At s = L the root of
+// intersectCircleCircle has an error of up to ~1e-13, above the tolerance 100*eps*L: a few crossings
+// exactly at s = L are still missed (as before the fix); they are only counted, not checked.
+// ============================================================================
+
+static void test_circle_intersect_at_ends()
+{
+  section( "CircleArc intersect/collision(_ISO): crossing exactly at s = 0 and s = L of the arc" );
+  int n_tot = 0, n_miss = 0, n_col = 0, n_wrong_s = 0, n_tot_L = 0, n_miss_L = 0;
+  for ( double const delta : { 0.0, 1.0 } )
+    for ( double const kA : { 1.0, -1.0, 0.5, -2.0 } )
+      for ( double phi = 0.3; phi < 2.85; phi += 0.05 )
+        for ( double const kB : { 0.3, -0.7 } )
+          for ( double const offs : { 0.0, 0.2, -0.15 } )
+          {
+            CircleArc A( 0, 0, 0.3, kA, 1.0, "A" );
+            double    px, py;
+            A.eval_ISO( delta, offs, px, py );
+            double const th{ A.theta( delta ) + phi };
+            CircleArc    B( "B" );
+            B.build_3P(
+              px - 0.5 * std::cos( th ), py - 0.5 * std::sin( th ), px, py,
+              px + 0.5 * std::cos( th + 0.5 * kB ), py + 0.5 * std::sin( th + 0.5 * kB ) );
+            IntersectList il;
+            bool          col;
+            if ( offs == 0 ) { A.intersect( B, il ); col = A.collision( B ); }
+            else { A.intersect_ISO( offs, B, 0, il ); col = A.collision_ISO( offs, B, 0 ); }
+            bool found{ false };
+            for ( auto const & p : il )
+            {
+              if ( std::abs( p.first - delta ) < 1e-9 ) found = true;
+              if ( p.first < -1e-12 || p.first > 1 + 1e-12 ) ++n_wrong_s;  // never outside the arc
+            }
+            if ( delta == 0 )
+            {
+              ++n_tot;
+              if ( !found ) ++n_miss;
+              if ( !col ) ++n_col;
+            }
+            else
+            {
+              ++n_tot_L;
+              if ( !found ) ++n_miss_L;
+            }
+          }
+  check( n_miss == 0, fmt::format( "{} configurations: intersection at s = 0 of the arc found, {} missed", n_tot, n_miss ) );
+  check( n_col == 0, fmt::format( "{} configurations: collision at s = 0 detected, {} missed", n_tot, n_col ) );
+  fmt::print( "  [info] crossing at s = L: {}/{} missed (root error ~1e-13 > tolerance 100*eps*L)\n", n_miss_L, n_tot_L );
+  check( n_wrong_s == 0, fmt::format( "abscissae returned outside [0,L]: {}", n_wrong_s ) );
+
+  // a crossing just outside the arc (s = -1e-9) is not reported at s ~ 0
+  CircleArc A( 0, 0, 0.3, 1.0, 1.0, "A" );
+  double    px, py;
+  A.eval( -1e-9, px, py );
+  double const th{ A.theta( -1e-9 ) + 1.2 };
+  CircleArc    B( "B" );
+  B.build_3P( px - 0.1 * std::cos( th ), py - 0.1 * std::sin( th ), px, py, px + 0.1 * std::cos( th ), py + 0.1 * std::sin( th ) + 1e-6 );
+  IntersectList il;
+  A.intersect( B, il );
+  check( il.empty(), fmt::format( "crossing at s = -1e-9 (outside the arc): {} intersections (expected 0)", il.size() ) );
+
+  // nearly straight arc (period 2pi/|k| ~ 6e12): the reduction to [0,period] rounded s = -0.5 to the
+  // period and s = -tiny to it as well; both must be handled with the unreduced abscissa
+  for ( double const k : { 1e-12, -1e-12, 0.0 } )
+  {
+    CircleArc S( 0.1, 0.2, 0.7, k, 1.0, "S" );
+    for ( double const s0 : { 0.0, -0.5, 1.0, 1.5 } )
+    {
+      double qx, qy;
+      S.eval( s0, qx, qy );
+      double const tt{ S.theta( s0 ) + 1.1 };
+      CircleArc    T( "T" );
+      T.build_3P( qx - 0.3 * std::cos( tt ), qy - 0.3 * std::sin( tt ), qx, qy, qx + 0.3 * std::cos( tt + 0.05 ), qy + 0.3 * std::sin( tt + 0.05 ) );
+      IntersectList il2;
+      S.intersect( T, il2 );
+      bool const inside{ s0 >= 0 && s0 <= 1 };
+      bool       ok{ il2.size() == ( inside ? 1u : 0u ) };
+      if ( inside && ok ) ok = std::abs( il2[0].first - s0 ) < 1e-12;
+      check( ok && S.collision( T ) == inside,
+             fmt::format( "k = {:g}, crossing at s = {:g}: {} intersections (expected {})", k, s0, il2.size(), inside ? 1 : 0 ) );
+    }
+  }
+}
+
+// ============================================================================
 
 int main()
 {
@@ -1864,6 +1951,7 @@ int main()
     test_circle_triangles_max_size();
     test_circle_mutators_cache();
     test_atanc_derivatives();
+    test_circle_intersect_at_ends();
   }
   catch ( std::exception const & e )
   {

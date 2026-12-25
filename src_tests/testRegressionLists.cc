@@ -1353,6 +1353,87 @@ namespace
   // ---------------------------------------------------------------------------
   // 20. smooth_quasi_G2 on a curve whose angles are outside [-pi/2,pi/2]
   // ---------------------------------------------------------------------------
+  // ClothoidList::build( Dubins3p const & ) was declared but never defined (the MATLAB wrapper,
+  // that calls it, failed to load): it must give the same list as push_back on an empty list
+  void test_build_from_dubins3p()
+  {
+    Dubins3p P( "p" );
+    check( P.build( 0, 0, 0, 2, 2, 4, 0, 0, 1.0, Dubins3pBuildType::PATTERN_SEARCH ), "Dubins3p::build (pattern search)" );
+    ClothoidList A( "a" ), B( "b" );
+    A.build( P );
+    B.push_back( P );
+    check( A.num_segments() == B.num_segments() && A.num_segments() == 6,
+           fmt::format( "ClothoidList::build(Dubins3p): {} segments (push_back: {}, expected 6)", A.num_segments(), B.num_segments() ) );
+    real_type err{ std::abs( A.length() - P.length() ) };
+    for ( int i = 0; i <= 50; ++i )
+    {
+      real_type const s{ P.length() * i / 50 };
+      err = std::max( { err, std::abs( A.X( s ) - P.X( s ) ), std::abs( A.Y( s ) - P.Y( s ) ) } );
+    }
+    check( err < 1e-12, fmt::format( "ClothoidList::build(Dubins3p) matches the Dubins3p: max difference {:.2e} < 1e-12", err ) );
+    // build() must replace, not append
+    A.build( P );
+    check( A.num_segments() == 6, fmt::format( "ClothoidList::build(Dubins3p) twice: {} segments (expected 6)", A.num_segments() ) );
+    // Dubins3p::build( Dubins3p const & ), also declared but never defined
+    Dubins3p Q( "q" );
+    Q.build( P );
+    real_type eq{ std::abs( Q.length() - P.length() ) };
+    for ( int i = 0; i <= 50; ++i )
+    {
+      real_type const s{ P.length() * i / 50 };
+      eq = std::max( { eq, std::abs( Q.X( s ) - P.X( s ) ), std::abs( Q.Y( s ) - P.Y( s ) ), std::abs( Q.theta( s ) - P.theta( s ) ) } );
+    }
+    check( eq == 0 && Q.solution_type0() == P.solution_type0() && Q.solution_type1() == P.solution_type1(),
+           fmt::format( "Dubins3p::build(Dubins3p) copies the path: max difference {:.2e}", eq ) );
+  }
+
+  // intersect_ISO / collision_ISO of two offsets of the SAME object (this == &C): the AABB tree of the
+  // second offset was built over the tree of the first one, giving no intersections
+  template <class T> void check_self_offset( T const & A, string const & name )
+  {
+    T const B( A );  // a copy gives the reference result
+    for ( double const o1 : { 0.3, 0.0 } )
+      for ( double const o2 : { -0.3, 0.15 } )
+      {
+        IntersectList i_self, i_copy;
+        A.intersect_ISO( o1, A, o2, i_self );
+        A.intersect_ISO( o1, B, o2, i_copy );
+        bool same{ i_self.size() == i_copy.size() };
+        for ( size_t i{ 0 }; same && i < i_self.size(); ++i ) same = i_self[i] == i_copy[i];
+        check( same && !i_copy.empty(),
+               fmt::format( "{} offs {}/{}: intersect_ISO with itself {} pairs == with a copy {} pairs", name, o1, o2, i_self.size(), i_copy.size() ) );
+        check( A.collision_ISO( o1, A, o2 ) == A.collision_ISO( o1, B, o2 ),
+               fmt::format( "{} offs {}/{}: collision_ISO with itself == with a copy", name, o1, o2 ) );
+      }
+  }
+
+  void test_self_offset_intersection()
+  {
+    ClothoidCurve const C( 0, 0, 0, 0.2, 1.5, 12, "C" );  // a curve with loops: its offsets cross
+    check_self_offset( C, "ClothoidCurve" );
+    check( C.approximate_collision_ISO( 0.3, C, -0.3, Utils::m_pi / 18, 1e100 ) ==
+             C.approximate_collision_ISO( 0.3, ClothoidCurve( C ), -0.3, Utils::m_pi / 18, 1e100 ),
+           "ClothoidCurve: approximate_collision_ISO with itself == with a copy" );
+    ClothoidList L( "L" );
+    L.push_back( C );
+    L.push_back_G1( 3, 3, 1 );
+    check_self_offset( L, "ClothoidList" );
+    BiarcList  BL( "BL" );
+    double const x[]{ 0, 1, 1, 0, 1.2 }, y[]{ 0, 0, 1, 0.5, 0.2 }, th[]{ 0, 1.5, 3, -1.5, 0 };
+    BL.build_G1( 5, x, y, th );
+    // offsets 0.3/-0.3 of this biarc list do not cross: only the pairs with an intersection are checked
+    for ( double const o2 : { 0.15 } )
+    {
+      IntersectList i_self, i_copy;
+      BiarcList const B( BL );
+      BL.intersect_ISO( 0.3, BL, o2, i_self );
+      BL.intersect_ISO( 0.3, B, o2, i_copy );
+      check( i_self == i_copy && !i_copy.empty(),
+             fmt::format( "BiarcList offs 0.3/{}: intersect_ISO with itself {} pairs == with a copy {} pairs", o2, i_self.size(), i_copy.size() ) );
+      check( BL.collision_ISO( 0.3, BL, o2 ) && BL.collision_ISO( 0.3, B, o2 ), "BiarcList: collision_ISO with itself detected" );
+    }
+  }
+
   void test_smooth_quasi_G2_large_angles()
   {
     // open curves (8 points) whose angles leave [-pi/2,pi/2]: the bracket of the angle solver
@@ -1429,6 +1510,8 @@ int main( int argc, char ** argv )
   section( "18. trim( a, b, *this )", test_trim_into_this );
   section( "19. closest point with NaN query", test_closest_nan_query );
   section( "20. smooth_quasi_G2 with angles > pi/2", test_smooth_quasi_G2_large_angles );
+  section( "21. ClothoidList::build( Dubins3p ), Dubins3p::build( Dubins3p )", test_build_from_dubins3p );
+  section( "22. intersect_ISO / collision_ISO of two offsets of the same object (this == &C)", test_self_offset_intersection );
 
   fmt::print( "\n{} checks, {} failed\n", g_nchecks, g_nfail );
   return g_nfail == 0 ? 0 : 1;

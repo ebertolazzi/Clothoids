@@ -203,6 +203,15 @@ namespace G2lib
     this->push_back( C );
   }
 
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  void ClothoidList::build( Dubins3p const & C )
+  {
+    this->reset_last_interval();
+    this->init();
+    this->push_back( C );
+  }
+
   /*\
    |   ____ _       _   _           _     _ _     _     _
    |  / ___| | ___ | |_| |__   ___ (_) __| | |   (_)___| |_
@@ -1816,6 +1825,12 @@ namespace G2lib
 
   bool ClothoidList::collision_ISO( real_type const offs, ClothoidList const & CL, real_type const offs_CL ) const
   {
+    if ( this == &CL )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidList const tmp( CL );
+      return this->collision_ISO( offs, tmp, offs_CL );
+    }
     G2LIB_DEBUG_TICTOC;
 
     G2LIB_DEBUG_TIC;
@@ -1892,7 +1907,13 @@ namespace G2lib
   {
     G2LIB_DEBUG_TICTOC;
 
-    if ( intersect_with_AABBtree )
+    if ( intersect_with_AABBtree && this == &CL )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidList const tmp( CL );
+      this->intersect_ISO( offs, tmp, offs_CL, ilist );
+    }
+    else if ( intersect_with_AABBtree )
     {
       G2LIB_DEBUG_TIC;
       this->build_AABBtree_ISO( offs );

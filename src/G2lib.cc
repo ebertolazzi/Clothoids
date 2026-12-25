@@ -447,7 +447,7 @@ namespace G2lib
   //!
   //! \return the number of solution 0, 1 or 2
   //!
-  integer intersectCircleCircle(
+  integer intersectCircleCircle_unreduced(
     real_type const x1,
     real_type const y1,
     real_type const theta1,
@@ -499,12 +499,35 @@ namespace G2lib
         yy1[i] = C12 * yy2[i] + S12 * xx2[i] + Ca1;
       }
     }
+    for ( integer i{ 0 }; i < nsol; ++i )
+    {
+      s1[i] = invCoscSinc( kappa1, xx1[i], yy1[i] );
+      s2[i] = invCoscSinc( kappa2, xx2[i], yy2[i] );
+    }
+    return nsol;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  integer intersectCircleCircle(
+    real_type const x1,
+    real_type const y1,
+    real_type const theta1,
+    real_type const kappa1,
+    real_type const x2,
+    real_type const y2,
+    real_type const theta2,
+    real_type const kappa2,
+    real_type       s1[],
+    real_type       s2[] )
+  {
+    integer const   nsol{ intersectCircleCircle_unreduced( x1, y1, theta1, kappa1, x2, y2, theta2, kappa2, s1, s2 ) };
     real_type const len1{ Utils::m_2pi / ( machepsi + abs( kappa1 ) ) };
     real_type const len2{ Utils::m_2pi / ( machepsi + abs( kappa2 ) ) };
     for ( integer i{ 0 }; i < nsol; ++i )
     {
-      real_type ss1 = invCoscSinc( kappa1, xx1[i], yy1[i] );
-      real_type ss2 = invCoscSinc( kappa2, xx2[i], yy2[i] );
+      real_type ss1 = s1[i];
+      real_type ss2 = s2[i];
       while ( ss1 < 0 ) ss1 += len1;
       while ( ss2 < 0 ) ss2 += len2;
       while ( ss1 > len1 ) ss1 -= len1;

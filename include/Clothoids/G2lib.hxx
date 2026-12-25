@@ -263,6 +263,23 @@ namespace G2lib
     real_type s1[],
     real_type s2[] );
 
+  //!
+  //! As intersectCircleCircle, but the arclengths are not reduced to [0, 2pi/|kappa|]: they are in
+  //! (-pi/|kappa|, pi/|kappa|] (any real for kappa = 0) and keep full accuracy near 0, which the
+  //! reduction loses for a small curvature (s = -1e-17 becomes 2pi/|kappa|, s = -0.5 rounds to it).
+  //!
+  integer intersectCircleCircle_unreduced(
+    real_type x1,
+    real_type y1,
+    real_type theta1,
+    real_type kappa1,
+    real_type x2,
+    real_type y2,
+    real_type theta2,
+    real_type kappa2,
+    real_type s1[],
+    real_type s2[] );
+
   /*\
    |   ____        _           ____       ____
    |  / ___|  ___ | |_   _____|___ \__  _|___ \

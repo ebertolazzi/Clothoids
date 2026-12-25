@@ -1077,6 +1077,12 @@ namespace G2lib
 
   bool BiarcList::collision_ISO( real_type const offs, BiarcList const & BL, real_type const offs_C ) const
   {
+    if ( this == &BL )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      BiarcList const tmp( BL );
+      return this->collision_ISO( offs, tmp, offs_C );
+    }
     this->build_AABBtree_ISO( offs );
     BL.build_AABBtree_ISO( offs_C );
     AABB_MAP intersectList;
@@ -1125,7 +1131,13 @@ namespace G2lib
     real_type const   offs_BL,
     IntersectList &   ilist ) const
   {
-    if ( intersect_with_AABBtree )
+    if ( intersect_with_AABBtree && this == &BL )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      BiarcList const tmp( BL );
+      this->intersect_ISO( offs, tmp, offs_BL, ilist );
+    }
+    else if ( intersect_with_AABBtree )
     {
       this->build_AABBtree_ISO( offs );
       BL.build_AABBtree_ISO( offs_BL );

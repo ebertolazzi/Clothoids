@@ -233,6 +233,12 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  void Dubins3p::build( Dubins3p const & D )
+  {
+    // copy everything (arcs, solution, settings); declared but never defined before
+    if ( this != &D ) this->copy( D );
+  }
+
   void Dubins3p::build( LineSegment const & )
   { Utils::Error( "cannot convert from LineSegment to Dubins3p\n" ); }
   void Dubins3p::build( CircleArc const & )
