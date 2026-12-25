@@ -41,7 +41,6 @@ namespace G2lib
   using std::sqrt;
   using std::tan;
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   real_type const m_1_sqrt_pi{ 0.564189583547756286948079451561 };  // 1/sqrt(pi)
   real_type const machepsi{ Utils::machine_eps<real_type>() };
   real_type const machepsi10{ 10 * machepsi };
@@ -53,8 +52,7 @@ namespace G2lib
   integer const   G2LIB_AABB_MIN_NODES{ 3 };
 
   // for CLOTHOIDS_BACK_COMPATIBILITY
-  bool use_ISO{ true };
-#endif
+  bool use_ISO = true;
 
   void rangeSymm( real_type & ang )
   {
@@ -63,16 +61,10 @@ namespace G2lib
     while ( ang > Utils::m_pi ) ang -= Utils::m_2pi;
   }
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   static real_type power2( real_type const a )
-  {
-    return a * a;
-  }
+  { return a * a; }
   static real_type power3( real_type const a )
-  {
-    return a * a * a;
-  }
-#endif
+  { return a * a * a; }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -166,46 +158,86 @@ namespace G2lib
     return atan( x ) / x;
   }
 
+  /*
+  // The closed forms of the derivatives of atan(x)/x suffer from cancellation (absolute error ~ eps/x^2 for
+  // Atanc_D/Atanc_DD, ~ eps/x^3 for Atanc_DDD), so that near the origin the Taylor series
+  //
+  //   atan(x)/x = sum_{n>=0} (-1)^n x^(2n)/(2n+1)
+  //
+  // differentiated term by term is used: the terms decrease like x^(2n) and the sum is stopped when
+  // the next terms are below the rounding level.
+  */
   real_type Atanc_D( real_type const x )
   {
-    real_type const x2{ x * x };
-    if ( abs( x ) < 0.03 )
+    if ( abs( x ) < 0.5 )
     {
-      return x *
-             ( -( 2. / 3. ) +
-               x2 * ( ( 4. / 5. ) +
-                      x2 * ( -( 6. / 7. ) + x2 * ( ( 8. / 9. ) + x2 * ( -( 10. / 11. ) + x2 * ( 12. / 13. ) ) ) ) ) );
+      // x * sum_{n>=1} (-1)^n 2n/(2n+1) x^(2n-2)
+      real_type const x2{ x * x };
+      real_type       sum{ 0 };
+      real_type       p{ 1 };  // x^(2n-2)
+      real_type       sg{ -1 };
+      for ( int n = 1; n < 200; ++n )
+      {
+        real_type const t{ sg * ( ( 2.0 * n ) / ( 2.0 * n + 1 ) ) * p };
+        sum += t;
+        if ( abs( t ) <= 1e-18 * abs( sum ) ) break;
+        p *= x2;
+        sg = -sg;
+      }
+      return x * sum;
     }
+    real_type const x2{ x * x };
     return ( 1 / ( 1 + x2 ) - atan( x ) / x ) / x;
   }
 
   real_type Atanc_DD( real_type const x )
   {
-    real_type const x2{ x * x };
-    if ( abs( x ) < 0.02 )
+    if ( abs( x ) < 0.6 )
     {
-      return -2. / 3. +
-             x2 * ( ( 12. / 5. ) +
-                    ( -( 30. / 7. ) + x2 * ( ( 56. / 9. ) + x2 * ( -( 90. / 11. ) + x2 * ( 132. / 13. ) ) ) ) );
+      // sum_{n>=1} (-1)^n 2n(2n-1)/(2n+1) x^(2n-2)
+      real_type const x2{ x * x };
+      real_type       sum{ 0 };
+      real_type       p{ 1 };  // x^(2n-2)
+      real_type       sg{ -1 };
+      for ( int n = 1; n < 200; ++n )
+      {
+        real_type const t{ sg * ( ( 2.0 * n * ( 2.0 * n - 1 ) ) / ( 2.0 * n + 1 ) ) * p };
+        sum += t;
+        if ( abs( t ) <= 1e-18 * abs( sum ) ) break;
+        p *= x2;
+        sg = -sg;
+      }
+      return sum;
     }
+    real_type const x2{ x * x };
     return ( 2 * atan( x ) / x - ( 4 * x2 + 2 ) / power2( 1 + x2 ) ) / x2;
   }
 
   real_type Atanc_DDD( real_type const x )
   {
-    real_type const x2{ x * x };
-    if ( abs( x ) < 0.02 )
+    if ( abs( x ) < 0.7 )
     {
-      return x *
-             ( 24. / 5. + x2 * ( -120. / 7. +
-                                 x2 * ( 112. / 3. + x2 * ( -720. / 11. + x2 * ( 1320. / 13. - x2 * 728. / 5. ) ) ) ) );
+      // x * sum_{n>=2} (-1)^n 2n(2n-1)(2n-2)/(2n+1) x^(2n-4)
+      real_type const x2{ x * x };
+      real_type       sum{ 0 };
+      real_type       p{ 1 };  // x^(2n-4)
+      real_type       sg{ 1 };
+      for ( int n = 2; n < 200; ++n )
+      {
+        real_type const t{ sg * ( ( 2.0 * n * ( 2.0 * n - 1 ) * ( 2.0 * n - 2 ) ) / ( 2.0 * n + 1 ) ) * p };
+        sum += t;
+        if ( abs( t ) <= 1e-18 * abs( sum ) ) break;
+        p *= x2;
+        sg = -sg;
+      }
+      return x * sum;
     }
+    real_type const x2{ x * x };
     return ( ( ( 18 * x2 + 16 ) * x2 + 6 ) / power3( x2 + 1 ) - 6 * atan( x ) / x ) / ( x2 * x );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   static real_type maxabs3( real_type const A, real_type const B, real_type const C )
   {
     real_type res{ abs( A ) };
@@ -215,7 +247,6 @@ namespace G2lib
     if ( res < absC ) res = absC;
     return res;
   }
-#endif
 
   //!
   //! Solve the nonlinear system
@@ -335,8 +366,6 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-
   static integer solveNLsysCircleCircle(
     real_type const kA,
     real_type const T,
@@ -357,7 +386,7 @@ namespace G2lib
     if ( qsolve.complex_root() ) return 0;
     real_type const z[2]{ qsolve.real_root0(), qsolve.real_root1() };
     integer         nint{ 0 };
-    for ( integer i{ 0 }; i < qsolve.numRoots(); ++i )
+    for ( integer i{ 0 }; i < qsolve.num_roots(); ++i )
     {
       real_type tmp{ z[i] * ( 4 - kB2 * z[i] ) };
       if ( tmp < 0 ) continue;
@@ -395,8 +424,6 @@ namespace G2lib
     return s;
   }
 
-#endif
-
   //!
   //! Intersect the parametric arc
   //!
@@ -420,7 +447,7 @@ namespace G2lib
   //!
   //! \return the number of solution 0, 1 or 2
   //!
-  integer intersectCircleCircle(
+  integer intersectCircleCircle_unreduced(
     real_type const x1,
     real_type const y1,
     real_type const theta1,
@@ -472,12 +499,35 @@ namespace G2lib
         yy1[i] = C12 * yy2[i] + S12 * xx2[i] + Ca1;
       }
     }
+    for ( integer i{ 0 }; i < nsol; ++i )
+    {
+      s1[i] = invCoscSinc( kappa1, xx1[i], yy1[i] );
+      s2[i] = invCoscSinc( kappa2, xx2[i], yy2[i] );
+    }
+    return nsol;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  integer intersectCircleCircle(
+    real_type const x1,
+    real_type const y1,
+    real_type const theta1,
+    real_type const kappa1,
+    real_type const x2,
+    real_type const y2,
+    real_type const theta2,
+    real_type const kappa2,
+    real_type       s1[],
+    real_type       s2[] )
+  {
+    integer const   nsol{ intersectCircleCircle_unreduced( x1, y1, theta1, kappa1, x2, y2, theta2, kappa2, s1, s2 ) };
     real_type const len1{ Utils::m_2pi / ( machepsi + abs( kappa1 ) ) };
     real_type const len2{ Utils::m_2pi / ( machepsi + abs( kappa2 ) ) };
     for ( integer i{ 0 }; i < nsol; ++i )
     {
-      real_type ss1 = invCoscSinc( kappa1, xx1[i], yy1[i] );
-      real_type ss2 = invCoscSinc( kappa2, xx2[i], yy2[i] );
+      real_type ss1 = s1[i];
+      real_type ss2 = s2[i];
       while ( ss1 < 0 ) ss1 += len1;
       while ( ss2 < 0 ) ss2 += len2;
       while ( ss1 > len1 ) ss1 -= len1;
@@ -665,8 +715,8 @@ namespace G2lib
       // L^+ Pb
       real_type tmp = ( b[i[0]] + LU[1][0] * b[i[1]] ) /
                       ( ( 1 + power2( LU[1][0] ) ) * ( power2( LU[0][0] ) + power2( LU[0][1] ) ) );
-      x[j[0]] = tmp * LU[0][0];
-      x[j[1]] = tmp * LU[0][1];
+      x[j[0]]       = tmp * LU[0][0];
+      x[j[1]]       = tmp * LU[0][1];
       // check consistency
       tmp = ( LU[0][0] * x[j[0]] + LU[0][1] * x[j[1]] );
       return hypot( b[i[0]] - tmp, b[i[1]] + tmp * LU[1][0] ) < hypot( b[0], b[1] ) * epsi;
@@ -818,14 +868,10 @@ namespace G2lib
   \*/
 
   real_type BaseCurve::tx( real_type const s ) const
-  {
-    return cos( theta( s ) );
-  }
+  { return cos( theta( s ) ); }
 
   real_type BaseCurve::tx_D( real_type const s ) const
-  {
-    return -sin( theta( s ) ) * theta_D( s );
-  }
+  { return -sin( theta( s ) ) * theta_D( s ); }
 
   real_type BaseCurve::tx_DD( real_type const s ) const
   {
@@ -851,14 +897,10 @@ namespace G2lib
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
   real_type BaseCurve::ty( real_type const s ) const
-  {
-    return sin( theta( s ) );
-  }
+  { return sin( theta( s ) ); }
 
   real_type BaseCurve::ty_D( real_type const s ) const
-  {
-    return cos( theta( s ) ) * theta_D( s );
-  }
+  { return cos( theta( s ) ) * theta_D( s ); }
 
   real_type BaseCurve::ty_DD( real_type const s ) const
   {
@@ -890,44 +932,28 @@ namespace G2lib
   \*/
 
   real_type BaseCurve::X_ISO( real_type const s, real_type const offs ) const
-  {
-    return X( s ) + offs * nx_ISO( s );
-  }
+  { return X( s ) + offs * nx_ISO( s ); }
 
   real_type BaseCurve::Y_ISO( real_type const s, real_type const offs ) const
-  {
-    return Y( s ) + offs * ny_ISO( s );
-  }
+  { return Y( s ) + offs * ny_ISO( s ); }
 
   real_type BaseCurve::X_ISO_D( real_type const s, real_type const offs ) const
-  {
-    return X_D( s ) + offs * nx_ISO_D( s );
-  }
+  { return X_D( s ) + offs * nx_ISO_D( s ); }
 
   real_type BaseCurve::Y_ISO_D( real_type const s, real_type const offs ) const
-  {
-    return Y_D( s ) + offs * ny_ISO_D( s );
-  }
+  { return Y_D( s ) + offs * ny_ISO_D( s ); }
 
   real_type BaseCurve::X_ISO_DD( real_type const s, real_type const offs ) const
-  {
-    return X_DD( s ) + offs * nx_ISO_DD( s );
-  }
+  { return X_DD( s ) + offs * nx_ISO_DD( s ); }
 
   real_type BaseCurve::Y_ISO_DD( real_type const s, real_type const offs ) const
-  {
-    return Y_DD( s ) + offs * ny_ISO_DD( s );
-  }
+  { return Y_DD( s ) + offs * ny_ISO_DD( s ); }
 
   real_type BaseCurve::X_ISO_DDD( real_type const s, real_type const offs ) const
-  {
-    return X_DDD( s ) + offs * nx_ISO_DDD( s );
-  }
+  { return X_DDD( s ) + offs * nx_ISO_DDD( s ); }
 
   real_type BaseCurve::Y_ISO_DDD( real_type const s, real_type const offs ) const
-  {
-    return Y_DDD( s ) + offs * ny_ISO_DDD( s );
-  }
+  { return Y_DDD( s ) + offs * ny_ISO_DDD( s ); }
 
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
@@ -952,7 +978,7 @@ namespace G2lib
   void BaseCurve::eval_ISO_DD( real_type const s, real_type const offs, real_type & x_DD, real_type & y_DD ) const
   {
     real_type nx_DD, ny_DD;
-    nor_ISO_D( s, nx_DD, ny_DD );
+    nor_ISO_DD( s, nx_DD, ny_DD );
     eval_DD( s, x_DD, y_DD );
     x_DD += offs * nx_DD;
     y_DD += offs * ny_DD;
@@ -961,7 +987,7 @@ namespace G2lib
   void BaseCurve::eval_ISO_DDD( real_type const s, real_type const offs, real_type & x_DDD, real_type & y_DDD ) const
   {
     real_type nx_DDD, ny_DDD;
-    nor_ISO_D( s, nx_DDD, ny_DDD );
+    nor_ISO_DDD( s, nx_DDD, ny_DDD );
     eval_DDD( s, x_DDD, y_DDD );
     x_DDD += offs * nx_DDD;
     y_DDD += offs * ny_DDD;

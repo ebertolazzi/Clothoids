@@ -61,12 +61,8 @@ namespace G2lib
   using std::min;
   using std::swap;
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-
   static real_type orient_2d( real_type const a[2], real_type const b[2], real_type const c[2] )
-  {
-    return ( a[0] - c[0] ) * ( b[1] - c[1] ) - ( a[1] - c[1] ) * ( b[0] - c[0] );
-  }
+  { return ( a[0] - c[0] ) * ( b[1] - c[1] ) - ( a[1] - c[1] ) * ( b[0] - c[0] ); }
 
   static bool intersection_test_vertex(
     real_type const P1[2],
@@ -161,8 +157,6 @@ namespace G2lib
     return tri_tri_intersection_2d( p1, q1, r1, p2, q2, r2 );
   }
 
-#endif
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Triangle2D::rotate( real_type const angle, real_type const cx, real_type const cy )
@@ -195,9 +189,7 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   bool Triangle2D::overlap( Triangle2D const & t2 ) const
-  {
-    return tri_tri_overlap_test_2d( m_p1, m_p2, m_p3, t2.m_p1, t2.m_p2, t2.m_p3 );
-  }
+  { return tri_tri_overlap_test_2d( m_p1, m_p2, m_p3, t2.m_p1, t2.m_p2, t2.m_p3 ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -210,8 +202,6 @@ namespace G2lib
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
 
   static real_type distSeg( real_type const x, real_type const y, real_type const A[], real_type const B[] )
   {
@@ -237,8 +227,6 @@ namespace G2lib
 
     return hypot( x - X, y - Y );
   }
-
-#endif
 
   real_type Triangle2D::dist_min( real_type x, real_type y ) const
   {

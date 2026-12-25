@@ -22,10 +22,31 @@
 
 #include "PolynomialRoots.hh"
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-#define A_THRESOLD 0.01
-#define A_SERIE_SIZE 10
-#endif
+namespace {
+  // File-local tuning constants of the generalized Fresnel moments
+  //   X_k(a,b) = int_0^1 t^k cos(a t^2/2 + b t) dt,   Y_k(a,b) = int_0^1 t^k sin(a t^2/2 + b t) dt
+  // (see evalXY).
+  //
+  // |a| <  A_SERIES:  series in a (evalXYaSmall) with its order chosen from |a| (series_order).
+  //                   Its terms are of size up to cosh(|a|/2), which bounds the cancellation: a few
+  //                   ulps up to |a| ~ 10.
+  // |a| >= A_SERIES:  evalXYaLarge, differences of Fresnel integrals expanded around
+  //                   ell = b/sqrt(pi*|a|).  Its absolute error grows like eps*max(1,|b|/|a|)^k, so
+  //                   for |b| > |a| the interval [0,1] is split instead in N pieces with
+  //                   |a|/N^2 <= A_PIECE and the series is used on each piece (evalXYaSplit),
+  //                   unless more than N_PIECE_MAX pieces would be needed.
+  constexpr double A_SERIES         = 10;
+  // Only X_0, Y_0 (nk = 1 and the scalar version, i.e. the clothoid positions): evalXYaLarge is
+  // used from |a| >= A_SERIES_X0, faster than the series there (~60-90 ns against ~200-260 ns).  Its error
+  // on X_0, Y_0 is a few ulps for |b| <= 40, ~2e-13 for |b| = 1000; X_0, Y_0 then differ from
+  // those of nk > 1 by that much for |a| in [A_SERIES_X0, A_SERIES).
+  constexpr double A_SERIES_X0      = 1;
+  constexpr double A_PIECE          = 4;
+  constexpr int    N_PIECE_MAX      = 1024;  // |a| <= 4*1024^2 ~ 4.2e6 (beyond, |b| > |a| is not accurate)
+  constexpr int    A_SERIE_SIZE_MAX = 20;                        // max order of the series in a
+  constexpr int    NKK_MAX          = 5 + 4 * A_SERIE_SIZE_MAX + 2;  // moments of a = 0 it needs: 87
+
+}
 
 #ifdef __GNUC__
 #pragma GCC diagnostic push
@@ -56,8 +77,6 @@ namespace G2lib
   using std::abs;
   using std::max;
   using std::min;
-
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
 
   /*
   // This function calculates the fresnel cosine and sine integrals.
@@ -113,8 +132,6 @@ namespace G2lib
                                       0.0044099273693067311209,
                                       -0.00009070958410429993314 };
 
-#endif
-
   /*
   //  #######
   //  #       #####  ######  ####  #    # ###### #
@@ -164,22 +181,29 @@ namespace G2lib
   //!
   void FresnelCS( real_type y, real_type & C, real_type & S )
   {
-    constexpr real_type eps{ 1E-15 };
-    real_type const     x{ y > 0 ? y : -y };
+    constexpr real_type eps = 1E-15;
+    real_type const     x   = y > 0 ? y : -y;
+
+    // f, g < 1/(pi x) < 1e-150: C = S = 1/2 to working precision (x*x would overflow beyond 1e154)
+    if ( x > 1e150 )
+    {
+      C = S = y > 0 ? 0.5 : -0.5;
+      return;
+    }
 
     if ( x < 1.0 )
     {
       real_type term;
 
-      real_type const s{ Utils::m_pi_2 * ( x * x ) };
-      real_type const t{ -s * s };
+      real_type const s = Utils::m_pi_2 * ( x * x );
+      real_type const t = -s * s;
 
       // Cosine integral series
-      real_type twofn{ 0.0 };
-      real_type fact{ 1.0 };
-      real_type denterm{ 1.0 };
-      real_type numterm{ 1.0 };
-      real_type sum{ 1.0 };
+      real_type twofn   = 0;
+      real_type fact    = 1;
+      real_type denterm = 1;
+      real_type numterm = 1;
+      real_type sum     = 1;
       do
       {
         twofn += 2.0;
@@ -213,14 +237,14 @@ namespace G2lib
     else if ( x < 6.0 )
     {
       // Rational approximation for f
-      real_type sumn{ 0.0 };
-      real_type sumd{ fd[11] };
+      real_type sumn = 0.0;
+      real_type sumd = fd[11];
       for ( integer k = 10; k >= 0; --k )
       {
         sumn = fn[k] + x * sumn;
         sumd = fd[k] + x * sumd;
       }
-      real_type const f{ sumn / sumd };
+      real_type const f = sumn / sumd;
 
       // Rational approximation for g
       sumn = 0.0;
@@ -230,12 +254,12 @@ namespace G2lib
         sumn = gn[k] + x * sumn;
         sumd = gd[k] + x * sumd;
       }
-      real_type const g{ sumn / sumd };
-      real_type const U{ Utils::m_pi_2 * ( x * x ) };
-      real_type const SinU{ sin( U ) };
-      real_type const CosU{ cos( U ) };
-      C = 0.5 + f * SinU - g * CosU;
-      S = 0.5 - f * CosU - g * SinU;
+      real_type const g    = sumn / sumd;
+      real_type const U    = Utils::m_pi_2 * ( x * x );
+      real_type const SinU = sin( U );
+      real_type const CosU = cos( U );
+      C                    = 0.5 + f * SinU - g * CosU;
+      S                    = 0.5 - f * CosU - g * SinU;
     }
     else
     {
@@ -243,15 +267,15 @@ namespace G2lib
 
       // x >= 6; asymptotic expansions for  f  and  g
 
-      real_type const s{ Utils::m_pi * x * x };
-      real_type const t{ -1 / ( s * s ) };
+      real_type const s = Utils::m_pi * ( x * x );
+      real_type const t = -1 / ( s * s );
 
       // Expansion for f
-      real_type       numterm{ -1.0 };
-      real_type       term{ 1.0 };
-      real_type       sum{ 1.0 };
-      real_type       oldterm{ 1.0 };
-      real_type const eps10{ 0.1 * eps };
+      real_type       numterm = -1;
+      real_type       term    = 1;
+      real_type       sum     = 1;
+      real_type       oldterm = 1;
+      real_type const eps10   = 0.1 * eps;
 
       do
       {
@@ -259,7 +283,7 @@ namespace G2lib
         term *= numterm * ( numterm - 2.0 ) * t;
         sum += term;
         absterm = abs( term );
-        UTILS_ASSERT(
+        Utils::Check(
           oldterm >= absterm,
           "In FresnelCS f not converged to eps, x = {} oldterm = {} absterm = {}\n",
           x,
@@ -268,13 +292,13 @@ namespace G2lib
         oldterm = absterm;
       } while ( absterm > eps10 * abs( sum ) );
 
-      real_type const f{ sum / ( Utils::m_pi * x ) };
+      real_type const f = sum / ( Utils::m_pi * x );
 
       //  Expansion for  g
-      numterm = -1.0;
-      term    = 1.0;
-      sum     = 1.0;
-      oldterm = 1.0;
+      numterm = -1;
+      term    = 1;
+      sum     = 1;
+      oldterm = 1;
 
       do
       {
@@ -282,7 +306,7 @@ namespace G2lib
         term *= numterm * ( numterm + 2.0 ) * t;
         sum += term;
         absterm = abs( term );
-        UTILS_ASSERT(
+        Utils::Check(
           oldterm >= absterm,
           "In FresnelCS g not converged to eps, x = {} oldterm = {} absterm = {}\n",
           x,
@@ -291,13 +315,13 @@ namespace G2lib
         oldterm = absterm;
       } while ( absterm > eps10 * abs( sum ) );
 
-      real_type g{ Utils::m_pi * x };
-      g = sum / ( g * g * x );
-      real_type const U{ Utils::m_pi_2 * ( x * x ) };
-      real_type const SinU{ sin( U ) };
-      real_type const CosU{ cos( U ) };
-      C = 0.5 + f * SinU - g * CosU;
-      S = 0.5 - f * CosU - g * SinU;
+      real_type g          = Utils::m_pi * x;
+      g                    = sum / ( g * g * x );
+      real_type const U    = Utils::m_pi_2 * ( x * x );
+      real_type const SinU = sin( U );
+      real_type const CosU = cos( U );
+      C                    = 0.5 + f * SinU - g * CosU;
+      S                    = 0.5 - f * CosU - g * SinU;
     }
     if ( y < 0 )
     {
@@ -316,9 +340,9 @@ namespace G2lib
     if ( nk == 1 ) return;
 
     // precompute fattori trigonometrici e potenze di t
-    real_type const tt{ Utils::m_pi_2 * ( t * t ) };
-    real_type const ss{ sin( tt ) };
-    real_type const cc{ cos( tt ) };
+    real_type const tt = Utils::m_pi_2 * ( t * t );
+    real_type const ss = sin( tt );
+    real_type const cc = cos( tt );
 
     // livello 1
     C[1] = ss * Utils::m_1_pi;
@@ -326,7 +350,7 @@ namespace G2lib
     if ( nk == 2 ) return;
 
     // livelli successivi (ricorrenza generale)
-    real_type tk1{ 1 };
+    real_type tk1 = 1;
     for ( integer k = 2; k < nk; ++k )
     {
       tk1 *= t;
@@ -338,78 +362,56 @@ namespace G2lib
   // -------------------------------------------------------------------------
   // -------------------------------------------------------------------------
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-  static void evalXYaLarge( real_type const a, real_type const b, real_type & X, real_type & Y )
-  {
-    real_type const s    = a > 0 ? +1 : -1;
-    real_type const absa = abs( a );
-    real_type const z    = m_1_sqrt_pi * sqrt( absa );
-    real_type const ell  = s * b * m_1_sqrt_pi / sqrt( absa );
-    real_type const g    = -0.5 * s * ( b * b ) / absa;
-    real_type const cg   = cos( g ) / z;
-    real_type const sg   = sin( g ) / z;
-
-    real_type Cl, Sl, Cz, Sz;
-    FresnelCS( ell, Cl, Sl );
-    FresnelCS( ell + z, Cz, Sz );
-
-    real_type const dC0{ Cz - Cl };
-    real_type const dS0{ Sz - Sl };
-
-    X = cg * dC0 - s * sg * dS0;
-    Y = sg * dC0 + s * cg * dS0;
-  }
-
   // -------------------------------------------------------------------------
   // nk max 5
 
   static void evalXYaLarge( integer const nk, real_type const a, real_type const b, real_type X[], real_type Y[] )
   {
-    UTILS_ASSERT( nk <= 5 && nk > 0, "In evalXYaLarge first argument nk must be in 1..5, nk {}\n", nk );
+    Utils::Check( nk <= 5 && nk > 0, "In evalXYaLarge first argument nk must be in 1..5, nk {}\n", nk );
 
-    real_type const s{ static_cast<real_type>( a > 0 ? +1 : -1 ) };
-    real_type const absa{ abs( a ) };
-    real_type const z{ m_1_sqrt_pi * sqrt( absa ) };
-    real_type const ell{ s * b * m_1_sqrt_pi / sqrt( absa ) };
-    real_type const g{ -0.5 * s * ( b * b ) / absa };
-    real_type       cg{ cos( g ) / z };
-    real_type       sg{ sin( g ) / z };
+    real_type const s    = static_cast<real_type>( a > 0 ? +1 : -1 );
+    real_type const absa = abs( a );
+    real_type const z    = m_1_sqrt_pi * sqrt( absa );
+    real_type const ell  = s * b * m_1_sqrt_pi / sqrt( absa );
+    real_type const g    = -0.5 * s * b * ( b / absa );  // not (b*b)/absa: b*b may overflow
+    real_type       cg   = cos( g ) / z;
+    real_type       sg   = sin( g ) / z;
 
     real_type Cl[5], Sl[5], Cz[5], Sz[5];
 
     FresnelCS( nk, ell, Cl, Sl );
     FresnelCS( nk, ell + z, Cz, Sz );
 
-    real_type const dC0{ Cz[0] - Cl[0] };
-    real_type const dS0{ Sz[0] - Sl[0] };
-    X[0] = cg * dC0 - s * sg * dS0;
-    Y[0] = sg * dC0 + s * cg * dS0;
+    real_type const dC0 = Cz[0] - Cl[0];
+    real_type const dS0 = Sz[0] - Sl[0];
+    X[0]                = cg * dC0 - s * sg * dS0;
+    Y[0]                = sg * dC0 + s * cg * dS0;
 
     if ( nk <= 1 ) return;
     cg /= z;
     sg /= z;
-    real_type const dC1{ Cz[1] - Cl[1] };
-    real_type const dS1{ Sz[1] - Sl[1] };
-    real_type       DC{ dC1 - ell * dC0 };
-    real_type       DS{ dS1 - ell * dS0 };
-    X[1] = cg * DC - s * sg * DS;
-    Y[1] = sg * DC + s * cg * DS;
+    real_type const dC1 = Cz[1] - Cl[1];
+    real_type const dS1 = Sz[1] - Sl[1];
+    real_type       DC  = dC1 - ell * dC0;
+    real_type       DS  = dS1 - ell * dS0;
+    X[1]                = cg * DC - s * sg * DS;
+    Y[1]                = sg * DC + s * cg * DS;
 
     if ( nk <= 2 ) return;
-    real_type const dC2{ Cz[2] - Cl[2] };
-    real_type const dS2{ Sz[2] - Sl[2] };
-    DC = dC2 + ell * ( ell * dC0 - 2 * dC1 );
-    DS = dS2 + ell * ( ell * dS0 - 2 * dS1 );
+    real_type const dC2 = Cz[2] - Cl[2];
+    real_type const dS2 = Sz[2] - Sl[2];
+    DC                  = dC2 + ell * ( ell * dC0 - 2 * dC1 );
+    DS                  = dS2 + ell * ( ell * dS0 - 2 * dS1 );
     cg /= z;
     sg /= z;
     X[2] = cg * DC - s * sg * DS;
     Y[2] = sg * DC + s * cg * DS;
 
     if ( nk <= 3 ) return;
-    real_type const dC3{ Cz[3] - Cl[3] };
-    real_type const dS3{ Sz[3] - Sl[3] };
-    DC = dC3 + ell * ( -3 * dC2 + ell * ( 3 * dC1 - ell * dC0 ) );
-    DS = dS3 + ell * ( -3 * dS2 + ell * ( 3 * dS1 - ell * dS0 ) );
+    real_type const dC3 = Cz[3] - Cl[3];
+    real_type const dS3 = Sz[3] - Sl[3];
+    DC                  = dC3 + ell * ( -3 * dC2 + ell * ( 3 * dC1 - ell * dC0 ) );
+    DS                  = dS3 + ell * ( -3 * dS2 + ell * ( 3 * dS1 - ell * dS0 ) );
 
     cg /= z;
     sg /= z;
@@ -417,10 +419,10 @@ namespace G2lib
     Y[3] = sg * DC + s * cg * DS;
 
     if ( nk <= 4 ) return;
-    real_type const dC4{ Cz[4] - Cl[4] };
-    real_type const dS4{ Sz[4] - Sl[4] };
-    DC = dC4 + ell * ( -4 * dC3 + ell * ( 6 * dC2 + ell * ( -4 * dC1 + ell * dC0 ) ) );
-    DS = dS4 + ell * ( -4 * dS3 + ell * ( 6 * dS2 + ell * ( -4 * dS1 + ell * dS0 ) ) );
+    real_type const dC4 = Cz[4] - Cl[4];
+    real_type const dS4 = Sz[4] - Sl[4];
+    DC                  = dC4 + ell * ( -4 * dC3 + ell * ( 6 * dC2 + ell * ( -4 * dC1 + ell * dC0 ) ) );
+    DS                  = dS4 + ell * ( -4 * dS3 + ell * ( 6 * dS2 + ell * ( -4 * dS1 + ell * dS0 ) ) );
 
     cg /= z;
     sg /= z;
@@ -433,13 +435,15 @@ namespace G2lib
 
   static real_type LommelReduced( real_type const mu, real_type const nu, real_type const b )
   {
-    real_type tmp{ 1 / ( ( mu + nu + 1 ) * ( mu - nu + 1 ) ) };
-    real_type res{ tmp };
+    real_type tmp = 1 / ( ( mu + nu + 1 ) * ( mu - nu + 1 ) );
+    real_type res = tmp;
     for ( integer n = 1; n <= 100; ++n )
     {
       tmp *= ( -b / ( 2 * n + mu - nu + 1 ) ) * ( b / ( 2 * n + mu + nu + 1 ) );
       res += tmp;
-      if ( abs( tmp ) < abs( res ) * 1e-50 ) break;
+      // evalXYazero calls this only with mu >= nk-1/2 > |b|: the terms decrease in modulus and
+      // alternate in sign, so the neglected tail is below |tmp|
+      if ( abs( tmp ) < abs( res ) * 1e-17 ) break;
     }
     return res;
   }
@@ -447,11 +451,25 @@ namespace G2lib
   // -------------------------------------------------------------------------
   // -------------------------------------------------------------------------
 
+  // 1/j, j = 0..NKK_MAX-1 (entry 0 unused)
+  struct InvIntTable
+  {
+    real_type v[NKK_MAX];
+    constexpr InvIntTable() : v{}
+    {
+      for ( integer j = 1; j < NKK_MAX; ++j ) v[j] = 1 / static_cast<real_type>( j );
+    }
+    constexpr real_type operator[]( integer j ) const { return v[j]; }
+  };
+  static constexpr InvIntTable inv_int{};
+
+  // -------------------------------------------------------------------------
+
   static void evalXYazero( integer const nk, real_type const b, real_type X[], real_type Y[] )
   {
-    real_type const sb{ sin( b ) };
-    real_type const cb{ cos( b ) };
-    real_type const b2{ b * b };
+    real_type const sb = sin( b );
+    real_type const cb = cos( b );
+    real_type const b2 = b * b;
     if ( abs( b ) < 1e-3 )
     {
       X[0] = 1 - ( b2 / 6 ) * ( 1 - ( b2 / 20 ) * ( 1 - ( b2 / 42 ) ) );
@@ -459,66 +477,52 @@ namespace G2lib
     }
     else
     {
-      X[0] = sb / b;
-      Y[0] = ( 1 - cb ) / b;
+      // (1-cos b)/b = 2 sin(b/2)^2/b: 1-cb would carry the rounding error of cb, ~eps/|b| relative
+      real_type const s2 = sin( b / 2 );
+      X[0]               = sb / b;
+      Y[0]               = 2 * s2 * s2 / b;
     }
-    // use recurrence in the stable part
-    integer m{ static_cast<integer>( floor( 2 * b ) ) };
-    if ( m >= nk ) m = nk - 1;
-    if ( m < 1 ) m = 1;
-    for ( integer k{ 1 }; k < m; ++k )
+    // Forward recurrence  X_k = (sin b - k Y_{k-1})/b,  Y_k = (k X_{k-1} - cos b)/b:
+    //   the error is multiplied by k/|b| at each step, stable for k <= |b|.
+    // Backward recurrence X_{k-1} = (b Y_k + cos b)/k,  Y_{k-1} = (sin b - b X_k)/k:
+    //   the error is multiplied by |b|/k, stable for k > |b|.  It starts from X_{nk-1}, Y_{nk-1}
+    //   given by the Lommel series, which converges fast because mu = nk-1/2 > |b|.
+    // The switch depends on |b|, not on b (for b < 0 the Lommel series was used for every k).
+    real_type const ab = abs( b );
+    integer         m;  // forward for 1 <= k < m, backward for m <= k < nk
+    if ( !( ab < static_cast<real_type>( nk - 1 ) ) )
+      m = nk;  // forward recurrence stable for every k < nk (also catches NaN)
+    else
+      m = static_cast<integer>( floor( ab ) ) + 1;  // 1 <= m <= nk-1 and k < m implies k <= |b|
+    // reciprocals instead of divisions: the recurrences are a chain of dependent operations
+    real_type const ib{ 1 / b };
+    for ( integer k = 1; k < m; ++k )
     {
-      X[k] = ( sb - k * Y[k - 1] ) / b;
-      Y[k] = ( k * X[k - 1] - cb ) / b;
+      X[k] = ( sb - k * Y[k - 1] ) * ib;
+      Y[k] = ( k * X[k - 1] - cb ) * ib;
     }
-    //  use Lommel for the unstable part
     if ( m < nk )
     {
-      real_type const A{ b * sb };
-      real_type const D{ sb - b * cb };
-      real_type const B{ b * D };
-      real_type const C{ -b2 * sb };
-      real_type       rLa{ LommelReduced( m + 0.5, 1.5, b ) };
-      real_type       rLd{ LommelReduced( m + 0.5, 0.5, b ) };
-      for ( integer k{ m }; k < nk; ++k )
+      integer const   k   = nk - 1;
+      real_type const A   = b * sb;
+      real_type const D   = sb - b * cb;
+      real_type const B   = b * D;
+      real_type const C   = -b2 * sb;
+      real_type const rLa = LommelReduced( k + 0.5, 1.5, b );
+      real_type const rLb = LommelReduced( k + 1.5, 0.5, b );
+      real_type const rLc = LommelReduced( k + 1.5, 1.5, b );
+      real_type const rLd = LommelReduced( k + 0.5, 0.5, b );
+      X[k]                = ( k * A * rLa + B * rLb + cb ) / ( 1 + k );
+      Y[k]                = ( C * rLc + sb ) / ( 2 + k ) + D * rLd;
+      for ( integer j = k; j > m; --j )
       {
-        real_type const rLb{ LommelReduced( k + 1.5, 0.5, b ) };
-        real_type const rLc{ LommelReduced( k + 1.5, 1.5, b ) };
-        X[k] = ( k * A * rLa + B * rLb + cb ) / ( 1 + k );
-        Y[k] = ( C * rLc + sb ) / ( 2 + k ) + D * rLd;
-        rLa  = rLc;
-        rLd  = rLb;
+        X[j - 1] = ( b * Y[j] + cb ) * inv_int[j];
+        Y[j - 1] = ( sb - b * X[j] ) * inv_int[j];
       }
     }
   }
 
   // -------------------------------------------------------------------------
-  // -------------------------------------------------------------------------
-
-  static void evalXYaSmall( real_type const a, real_type const b, integer const p, real_type & X, real_type & Y )
-  {
-    UTILS_ASSERT( p < 11 && p > 0, "In evalXYaSmall p = {} must be in 1..10\n", p );
-
-    real_type X0[43], Y0[43];
-
-    integer const nkk{ 4 * p + 3 };  // max 43
-    evalXYazero( nkk, b, X0, Y0 );
-
-    X = X0[0] - ( a / 2 ) * Y0[2];
-    Y = Y0[0] + ( a / 2 ) * X0[2];
-
-    real_type       t{ 1 };
-    real_type const aa{ -a * a / 4 };  // controllare!
-    for ( integer n{ 1 }; n <= p; ++n )
-    {
-      t *= aa / ( 2 * n * ( 2 * n - 1 ) );
-      real_type const bf{ a / ( 4 * n + 2 ) };
-      integer const   jj{ 4 * n };
-      X += t * ( X0[jj] - bf * Y0[jj + 2] );
-      Y += t * ( Y0[jj] + bf * X0[jj + 2] );
-    }
-  }
-
   // -------------------------------------------------------------------------
 
   static void evalXYaSmall(
@@ -529,16 +533,17 @@ namespace G2lib
     real_type       X[],
     real_type       Y[] )
   {
-    integer   nkk{ nk + 4 * p + 2 };  // max 45
-    real_type X0[48], Y0[48];
+    integer const nkk = nk + 4 * p + 2;
+    real_type     X0[NKK_MAX], Y0[NKK_MAX];
 
-    UTILS_ASSERT(
-      nkk <= 47,
+    Utils::Check(
+      nk > 0 && nk <= 5 && p > 0 && nkk <= NKK_MAX,
       "In evalXYaSmall (nk,p) = ({},{})\n"
-      "nk + 4*p + 2 = {} must be less than 47\n",
+      "nk + 4*p + 2 = {} must be at most {}\n",
       nk,
       p,
-      nkk );
+      nkk,
+      NKK_MAX );
 
     evalXYazero( nkk, b, X0, Y0 );
 
@@ -548,21 +553,120 @@ namespace G2lib
       Y[j] = Y0[j] + ( a / 2 ) * X0[j + 2];
     }
 
-    real_type       t{ 1 };
-    real_type const aa{ -a * a / 4 };  // controllare!
-    for ( integer n{ 1 }; n <= p; ++n )
+    real_type       t  = 1;
+    // cos/sin(a t^2/2 + b t) expanded in a: the term n carries (-1)^n (a/2)^(2n)/(2n)! with the
+    // moments of index 4n+j, and (-1)^n (a/2)^(2n+1)/(2n+1)! = t * a/(4n+2) with those of index 4n+j+2
+    real_type const aa = -a * a / 4;
+    for ( integer n = 1; n <= p; ++n )
     {
       t *= aa / ( 2 * n * ( 2 * n - 1 ) );
-      real_type const bf{ a / ( 4 * n + 2 ) };
-      for ( integer j{ 0 }; j < nk; ++j )
+      real_type const bf = a / ( 4 * n + 2 );
+      for ( integer j = 0; j < nk; ++j )
       {
-        integer const jj{ 4 * n + j };
+        integer const jj = 4 * n + j;
         X[j] += t * ( X0[jj] - bf * Y0[jj + 2] );
         Y[j] += t * ( Y0[jj] + bf * X0[jj + 2] );
       }
     }
   }
-#endif
+
+  // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+
+  //
+  // Order p of the series in a: the first neglected term is bounded by (|a|/2)^(2p+2)/(2p+2)! times
+  // a moment of index >= 4p+4, which is at most 1/(4p+5); stop when it is below 1e-17.
+  //
+  static integer series_order( real_type const absa )
+  {
+    real_type const h2{ absa * absa / 4 };
+    real_type       term{ h2 * h2 / 24 };  // (|a|/2)^4/4!, p = 1
+    integer         p{ 1 };
+    while ( term > 1e-17 * ( 4 * p + 5 ) && p < A_SERIE_SIZE_MAX )
+    {
+      ++p;
+      term *= h2 / ( ( 2 * p + 1 ) * ( 2 * p + 2 ) );
+    }
+    return p;
+  }
+
+  // -------------------------------------------------------------------------
+  //
+  // [0,1] split in N pieces [j h, (j+1) h], h = 1/N.  With t = j h + h u:
+  //   a t^2/2 + b t = c_j + b_j u + a_j u^2/2,   a_j = a h^2,  b_j = (a t_j + b) h,  c_j = t_j (a t_j/2 + b)
+  //   t^k dt = h sum_m binom(k,m) t_j^(k-m) h^m u^m du
+  // so every piece needs the moments of (a_j, b_j), |a_j| <= A_PIECE, from the series in a.
+  // The weights t_j^(k-m) h^m are positive and sum to at most 2^k: no cancellation is introduced.
+  //
+  static void evalXYaSplit(
+    integer const   nk,
+    real_type const a,
+    real_type const b,
+    integer const   N,
+    real_type       X[],
+    real_type       Y[] )
+  {
+    static constexpr real_type binom[5][5]{
+      { 1, 0, 0, 0, 0 }, { 1, 1, 0, 0, 0 }, { 1, 2, 1, 0, 0 }, { 1, 3, 3, 1, 0 }, { 1, 4, 6, 4, 1 } };
+
+    real_type const h{ 1 / static_cast<real_type>( N ) };
+    real_type const aj{ a * h * h };
+    integer const   p{ series_order( abs( aj ) ) };
+
+    std::fill_n( X, nk, real_type( 0 ) );
+    std::fill_n( Y, nk, real_type( 0 ) );
+
+    for ( integer j = 0; j < N; ++j )
+    {
+      real_type const tj{ j * h };
+      real_type const bj{ ( a * tj + b ) * h };
+      real_type const cj{ tj * ( a * tj / 2 + b ) };
+      real_type       Xj[5], Yj[5];
+      evalXYaSmall( nk, aj, bj, p, Xj, Yj );
+
+      real_type const cc{ cos( cj ) };
+      real_type const sc{ sin( cj ) };
+      real_type       Zr[5], Zi[5], tp[5];
+      real_type       hm{ h };  // h^(m+1)
+      tp[0] = 1;
+      for ( integer m = 0; m < nk; ++m )
+      {
+        Zr[m] = ( Xj[m] * cc - Yj[m] * sc ) * hm;
+        Zi[m] = ( Xj[m] * sc + Yj[m] * cc ) * hm;
+        hm *= h;
+        if ( m > 0 ) tp[m] = tp[m - 1] * tj;
+      }
+      for ( integer k = 0; k < nk; ++k )
+      {
+        real_type sx{ 0 }, sy{ 0 };
+        for ( integer m = 0; m <= k; ++m )
+        {
+          real_type const w{ binom[k][m] * tp[k - m] };
+          sx += w * Zr[m];
+          sy += w * Zi[m];
+        }
+        X[k] += sx;
+        Y[k] += sy;
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  //
+  // X_k(a,b), Y_k(a,b), k = 0..nk-1.  The same choice for every nk except the series threshold,
+  // A_SERIES_X0 for nk = 1 (scalar version included) and A_SERIES for nk > 1.
+  //
+  static void evalXY( integer const nk, real_type const a, real_type const b, real_type X[], real_type Y[] )
+  {
+    Utils::Check( nk > 0 && nk <= 5, "nk = {} must be in 1..5\n", nk );
+    real_type const absa{ abs( a ) };
+    if ( absa < ( nk == 1 ? A_SERIES_X0 : A_SERIES ) )
+      evalXYaSmall( nk, a, b, series_order( absa ), X, Y );
+    else if ( absa >= A_SERIES && abs( b ) > absa && absa <= A_PIECE * N_PIECE_MAX * N_PIECE_MAX )
+      evalXYaSplit( nk, a, b, static_cast<integer>( ceil( sqrt( absa / A_PIECE ) ) ), X, Y );
+    else
+      evalXYaLarge( nk, a, b, X, Y );  // also for NaN
+  }
 
   // -------------------------------------------------------------------------
   // -------------------------------------------------------------------------
@@ -575,13 +679,10 @@ namespace G2lib
     real_type &     intS )
   {
     real_type xx, yy;
-    if ( abs( a ) < A_THRESOLD )
-      evalXYaSmall( a, b, A_SERIE_SIZE, xx, yy );
-    else
-      evalXYaLarge( a, b, xx, yy );
+    evalXY( 1, a, b, &xx, &yy );
 
-    real_type const cosc{ cos( c ) };
-    real_type const sinc{ sin( c ) };
+    real_type const cosc = cos( c );
+    real_type const sinc = sin( c );
 
     intC = xx * cosc - yy * sinc;
     intS = xx * sinc + yy * cosc;
@@ -598,95 +699,18 @@ namespace G2lib
     real_type       intC[],
     real_type       intS[] )
   {
-    UTILS_ASSERT( nk > 0 && nk <= 5, "nk = {} must be in 1..5\n", nk );
+    evalXY( nk, a, b, intC, intS );
 
-    if ( abs( a ) < A_THRESOLD )
-      evalXYaSmall( nk, a, b, A_SERIE_SIZE, intC, intS );
-    else
-      evalXYaLarge( nk, a, b, intC, intS );
+    real_type const cosc = cos( c );
+    real_type const sinc = sin( c );
 
-    real_type const cosc{ cos( c ) };
-    real_type const sinc{ sin( c ) };
-
-    for ( integer k{ 0 }; k < nk; ++k )
+    for ( integer k = 0; k < nk; ++k )
     {
-      real_type const xx{ intC[k] };
-      real_type const yy{ intS[k] };
-      intC[k] = xx * cosc - yy * sinc;
-      intS[k] = xx * sinc + yy * cosc;
+      real_type const xx = intC[k];
+      real_type const yy = intS[k];
+      intC[k]            = xx * cosc - yy * sinc;
+      intS[k]            = xx * sinc + yy * cosc;
     }
-  }
-
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-
-  // -------------------------------------------------------------------------
-
-  void ClothoidData::nor_ISO( real_type const s, real_type & nx, real_type & ny ) const
-  {
-    this->tg( s, ny, nx );
-    nx = -nx;
-  }
-
-  void ClothoidData::nor_SAE( real_type const s, real_type & nx, real_type & ny ) const
-  {
-    this->tg( s, ny, nx );
-    ny = -ny;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  void ClothoidData::nor_ISO_D( real_type const s, real_type & nx_D, real_type & ny_D ) const
-  {
-    this->tg_D( s, ny_D, nx_D );
-    nx_D = -nx_D;
-  }
-
-  void ClothoidData::nor_SAE_D( real_type const s, real_type & nx_D, real_type & ny_D ) const
-  {
-    this->tg_D( s, ny_D, nx_D );
-    ny_D = -ny_D;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  void ClothoidData::nor_ISO_DD( real_type const s, real_type & nx_DD, real_type & ny_DD ) const
-  {
-    this->tg_DD( s, ny_DD, nx_DD );
-    nx_DD = -nx_DD;
-  }
-
-  void ClothoidData::nor_SAE_DD( real_type const s, real_type & nx_DD, real_type & ny_DD ) const
-  {
-    this->tg_DD( s, ny_DD, nx_DD );
-    ny_DD = -ny_DD;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  void ClothoidData::nor_ISO_DDD( real_type const s, real_type & nx_DDD, real_type & ny_DDD ) const
-  {
-    this->tg_DDD( s, ny_DDD, nx_DDD );
-    nx_DDD = -nx_DDD;
-  }
-
-  void ClothoidData::nor_SAE_DDD( real_type const s, real_type & nx_DDD, real_type & ny_DDD ) const
-  {
-    this->tg_DDD( s, ny_DDD, nx_DDD );
-    ny_DDD = -ny_DDD;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  real_type ClothoidData::tg_x_D( real_type const s ) const
-  {
-    return -sin( theta( s ) ) * theta_D( s );
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  real_type ClothoidData::tg_y_D( real_type const s ) const
-  {
-    return cos( theta( s ) ) * theta_D( s );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -723,7 +747,8 @@ namespace G2lib
     real_type const S     = sin( th );
     real_type const C     = cos( th );
     real_type const th_D2 = th_D * th_D;
-    return th_D * ( S * th_D2 - C * th_DD * ( 2 * th_D - 1 ) );
+    // d^3/ds^3 cos(th) = S th'^3 - 3 C th' th'' - S th'''   (th''' = 0 for a clothoid)
+    return th_D * ( S * th_D2 - 3 * C * th_DD );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -736,16 +761,8 @@ namespace G2lib
     real_type const S     = sin( th );
     real_type const C     = cos( th );
     real_type const th_D2 = th_D * th_D;
-    return -th_D * ( C * th_D2 + S * th_DD * ( 2 * th_D + 1 ) );
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  void ClothoidData::tg( real_type const s, real_type & tx, real_type & ty ) const
-  {
-    real_type const th = theta( s );
-    tx                 = cos( th );
-    ty                 = sin( th );
+    // d^3/ds^3 sin(th) = -C th'^3 - 3 S th' th'' + C th'''   (th''' = 0 for a clothoid)
+    return -th_D * ( C * th_D2 + 3 * S * th_DD );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -754,8 +771,8 @@ namespace G2lib
   {
     real_type const th   = theta( s );
     real_type const th_D = theta_D( s );
-    tx_D                 = sin( th ) * th_D;
-    ty_D                 = -cos( th ) * th_D;
+    tx_D                 = -sin( th ) * th_D;
+    ty_D                 = cos( th ) * th_D;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -767,8 +784,8 @@ namespace G2lib
     real_type const th_DD = theta_DD( s );
     real_type const S     = sin( th );
     real_type const C     = cos( th );
-    tx_DD                 = C * th_D * th_D + S * th_DD;
-    ty_DD                 = S * th_D * th_D - C * th_DD;
+    tx_DD                 = -C * th_D * th_D - S * th_DD;
+    ty_DD                 = -S * th_D * th_D + C * th_DD;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -781,8 +798,8 @@ namespace G2lib
     real_type const S     = sin( th );
     real_type const C     = cos( th );
     real_type const th_D2 = th_D * th_D;
-    tx_DDD                = th_D * ( C * th_DD * ( 2 * th_D - 1 ) - S * th_D2 );
-    ty_DDD                = th_D * ( C * th_D2 + S * th_DD * ( 2 * th_D + 1 ) );
+    tx_DDD                = th_D * ( S * th_D2 - 3 * C * th_DD );
+    ty_DDD                = -th_D * ( C * th_D2 + 3 * S * th_DD );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -805,25 +822,11 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  real_type ClothoidData::X_D( real_type const s ) const
-  {
-    return cos( theta( s ) );
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  real_type ClothoidData::Y_D( real_type const s ) const
-  {
-    return sin( theta( s ) );
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   real_type ClothoidData::X_DD( real_type const s ) const
   {
-    real_type const sdk{ s * m_dk };
-    real_type const theta{ m_theta0 + s * ( m_kappa0 + 0.5 * sdk ) };
-    real_type const theta_D{ m_kappa0 + sdk };
+    real_type const sdk     = s * m_dk;
+    real_type const theta   = m_theta0 + s * ( m_kappa0 + 0.5 * sdk );
+    real_type const theta_D = m_kappa0 + sdk;
     return -sin( theta ) * theta_D;
   }
 
@@ -855,90 +858,6 @@ namespace G2lib
     real_type const theta   = m_theta0 + s * ( m_kappa0 + 0.5 * sdk );
     real_type const theta_D = m_kappa0 + sdk;
     return -sin( theta ) * theta_D * theta_D + cos( theta ) * m_dk;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  real_type ClothoidData::X_ISO( real_type const s, real_type const offs ) const
-  {
-    return X( s ) + offs * nor_x_ISO( s );
-  }
-
-  real_type ClothoidData::Y_ISO( real_type const s, real_type const offs ) const
-  {
-    return Y( s ) + offs * nor_y_ISO( s );
-  }
-
-  real_type ClothoidData::X_ISO_D( real_type const s, real_type const offs ) const
-  {
-    return X_D( s ) + offs * nor_x_ISO_D( s );
-  }
-
-  real_type ClothoidData::Y_ISO_D( real_type const s, real_type const offs ) const
-  {
-    return Y_D( s ) + offs * nor_y_ISO_D( s );
-  }
-
-  real_type ClothoidData::X_ISO_DD( real_type const s, real_type const offs ) const
-  {
-    return X_DD( s ) + offs * nor_x_ISO_DD( s );
-  }
-
-  real_type ClothoidData::Y_ISO_DD( real_type const s, real_type const offs ) const
-  {
-    return Y_DD( s ) + offs * nor_y_ISO_DD( s );
-  }
-
-  real_type ClothoidData::X_ISO_DDD( real_type const s, real_type const offs ) const
-  {
-    return X_DDD( s ) + offs * nor_x_ISO_DDD( s );
-  }
-
-  real_type ClothoidData::Y_ISO_DDD( real_type const s, real_type const offs ) const
-  {
-    return Y_DDD( s ) + offs * nor_y_ISO_DDD( s );
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
-  real_type ClothoidData::X_SAE( real_type const s, real_type const offs ) const
-  {
-    return X( s ) + offs * nor_x_SAE( s );
-  }
-
-  real_type ClothoidData::Y_SAE( real_type const s, real_type const offs ) const
-  {
-    return Y( s ) + offs * nor_y_SAE( s );
-  }
-
-  real_type ClothoidData::X_SAE_D( real_type const s, real_type const offs ) const
-  {
-    return X_D( s ) + offs * nor_x_SAE_D( s );
-  }
-
-  real_type ClothoidData::Y_SAE_D( real_type const s, real_type const offs ) const
-  {
-    return Y_D( s ) + offs * nor_y_SAE_D( s );
-  }
-
-  real_type ClothoidData::X_SAE_DD( real_type const s, real_type const offs ) const
-  {
-    return X_DD( s ) + offs * nor_x_SAE_DD( s );
-  }
-
-  real_type ClothoidData::Y_SAE_DD( real_type const s, real_type const offs ) const
-  {
-    return Y_DD( s ) + offs * nor_y_SAE_DD( s );
-  }
-
-  real_type ClothoidData::X_SAE_DDD( real_type const s, real_type const offs ) const
-  {
-    return X_DDD( s ) + offs * nor_x_SAE_DDD( s );
-  }
-
-  real_type ClothoidData::Y_SAE_DDD( real_type const s, real_type const offs ) const
-  {
-    return Y_DDD( s ) + offs * nor_y_SAE_DDD( s );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1084,14 +1003,6 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-  void ClothoidData::eval( real_type const s, ClothoidData & C ) const
-  {
-    this->evaluate( s, C.m_theta0, C.m_kappa0, C.m_x0, C.m_y0 );
-    C.m_dk = m_dk;
-  }
-
-  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
-
   void ClothoidData::reverse( real_type const L )
   {
     real_type C, S;
@@ -1200,8 +1111,8 @@ namespace G2lib
         real_type tx1, ty1;
         eval( L, xx1, yy1 );
         eval_D( L, tx1, ty1 );
-        real_type const det{ tx1 * ty0 - tx0 * ty1 };
-        alpha = ( ( yy1 - yy0 ) * tx1 - ( xx1 - xx0 ) * ty1 ) / det;
+        real_type const det = tx1 * ty0 - tx0 * ty1;
+        alpha               = ( ( yy1 - yy0 ) * tx1 - ( xx1 - xx0 ) * ty1 ) / det;
       }
       else
       {
@@ -1240,8 +1151,8 @@ namespace G2lib
         real_type tx1, ty1;
         eval_ISO( L, offs, xx1, yy1 );
         eval_D( L, tx1, ty1 );  // no offset solo scalato
-        real_type const det{ tx1 * ty0 - tx0 * ty1 };
-        alpha = ( ( yy1 - yy0 ) * tx1 - ( xx1 - xx0 ) * ty1 ) / det;
+        real_type const det = tx1 * ty0 - tx0 * ty1;
+        alpha               = ( ( yy1 - yy0 ) * tx1 - ( xx1 - xx0 ) * ty1 ) / det;
       }
       else
       {
@@ -1267,7 +1178,7 @@ namespace G2lib
     G2derivative &  G,
     real_type const tol )
   {
-    auto & L{ G.L };
+    auto & L = G.L;
 
     static constexpr real_type CF[]{ 2.989696028701907,  0.716228953608281, -0.458969738821509,
                                      -0.502821153340377, 0.261062141752652, -0.045854475238709 };
@@ -1299,29 +1210,30 @@ namespace G2lib
     real_type delta = phi1 - phi0;
 
     // punto iniziale
-    real_type       X{ phi0 * Utils::m_1_pi };
-    real_type       Y{ phi1 * Utils::m_1_pi };
-    real_type const xy{ X * Y };
+    real_type       X  = phi0 * Utils::m_1_pi;
+    real_type       Y  = phi1 * Utils::m_1_pi;
+    real_type const xy = X * Y;
     Y *= Y;
     X *= X;
-    real_type A{ ( phi0 + phi1 ) * ( CF[0] + xy * ( CF[1] + xy * CF[2] ) + ( CF[3] + xy * CF[4] ) * ( X + Y ) +
-                                     CF[5] * ( X * X + Y * Y ) ) };
+    real_type A = ( phi0 + phi1 ) * ( CF[0] + xy * ( CF[1] + xy * CF[2] ) + ( CF[3] + xy * CF[4] ) * ( X + Y ) +
+                                      CF[5] * ( X * X + Y * Y ) );
     // newton
-    real_type g{ 0 }, intC[3], intS[3];
-    integer   niter{ 0 };
+    real_type g = 0;
+    real_type intC[3], intS[3];
+    integer   niter = 0;
     do
     {
       GeneralizedFresnelCS( 3, 2 * A, delta - A, phi0, intC, intS );
-      g = intS[0];
-      real_type const dg{ intC[2] - intC[1] };
+      g                  = intS[0];
+      real_type const dg = intC[2] - intC[1];
       A -= g / dg;
     } while ( ++niter <= 10 && abs( g ) > tol );
 
-    UTILS_ASSERT( abs( g ) <= tol, "Newton do not converge, g = {} niter = {}\n", g, niter );
+    Utils::Check( abs( g ) <= tol, "Newton do not converge, g = {} niter = {}\n", g, niter );
     GeneralizedFresnelCS( 2 * A, delta - A, phi0, intC[0], intS[0] );
     L = r / intC[0];
 
-    UTILS_ASSERT( L > 0, "Negative length L = {}\n", L );
+    Utils::Check( L > 0, "Negative length L = {}\n", L );
     m_kappa0 = ( delta - A ) / L;
     m_dk     = 2 * A / L / L;
 
@@ -1348,11 +1260,11 @@ namespace G2lib
   {
     real_type intC[3], intS[3];
 
-    int niter{ build_G1( x0, y0, theta0, x1, y1, theta1, G, tol ) };
+    int niter = build_G1( x0, y0, theta0, x1, y1, theta1, G, tol );
 
-    auto const & L{ G.L };
-    auto const & A{ G.A };
-    auto const & B{ G.B };
+    auto const & L = G.L;
+    auto const & A = G.A;
+    auto const & B = G.B;
 
     GeneralizedFresnelCS( 3, A, B, m_theta0, intC, intS );
 
@@ -1361,15 +1273,15 @@ namespace G2lib
     Eigen::Matrix<real_type, 3, 2> sol;
 
     // Alias per chiarezza
-    real_type const & X__0{ intC[0] };
-    real_type const & X__1{ intC[1] };
-    real_type const & X__2{ intC[2] };
-    real_type const & Y__0{ intS[0] };
-    real_type const & Y__1{ intS[1] };
-    real_type const & Y__2{ intS[2] };
+    real_type const & X__0 = intC[0];
+    real_type const & X__1 = intC[1];
+    real_type const & X__2 = intC[2];
+    real_type const & Y__0 = intS[0];
+    real_type const & Y__1 = intS[1];
+    real_type const & Y__2 = intS[2];
 
-    real_type const & kappa{ m_kappa0 };
-    real_type const & dk{ m_dk };
+    real_type const & kappa = m_kappa0;
+    real_type const & dk    = m_dk;
 
     // Costruzione matrice
     mat << X__0, -G.L * Y__1, -0.5 * G.L * Y__2, Y__0, G.L * X__1, 0.5 * G.L * X__2, 0, 1, 0.5;
@@ -1382,13 +1294,13 @@ namespace G2lib
     sol = solver.solve( rhs );
 
     // Estrazione risultati
-    auto const L__L{ sol( 0, 0 ) };
-    auto const B__L{ sol( 1, 0 ) };
-    auto const A__L{ sol( 2, 0 ) };
+    auto const L__L = sol.coeff( 0, 0 );
+    auto const B__L = sol.coeff( 1, 0 );
+    auto const A__L = sol.coeff( 2, 0 );
 
-    auto const L__R{ sol( 0, 1 ) };
-    auto const B__R{ sol( 1, 1 ) };
-    auto const A__R{ sol( 2, 1 ) };
+    auto const L__R = sol.coeff( 0, 1 );
+    auto const B__R = sol.coeff( 1, 1 );
+    auto const A__R = sol.coeff( 2, 1 );
 
     G.L__L  = L__L;
     G.A__L  = A__L;
@@ -1419,7 +1331,7 @@ namespace G2lib
   {
 #if 0
   
-    real_type eps{ 1e-5 };
+    real_type eps = 1e-5;
     G2derivative GL, GR;
     build_G1_D( x0, y0, theta0-eps, x1, y1, theta1, GL, tol );
     build_G1_D( x0, y0, theta0+eps, x1, y1, theta1, GR, tol );
@@ -1471,11 +1383,11 @@ namespace G2lib
 
     real_type intC[5], intS[5];
 
-    int niter{ build_G1( x0, y0, theta0, x1, y1, theta1, G, tol ) };
+    int niter = build_G1( x0, y0, theta0, x1, y1, theta1, G, tol );
 
-    auto const & L{ G.L };
-    auto const & A{ G.A };
-    auto const & B{ G.B };
+    auto const & L = G.L;
+    auto const & A = G.A;
+    auto const & B = G.B;
 
     GeneralizedFresnelCS( 5, A, B, m_theta0, intC, intS );
 
@@ -1484,20 +1396,20 @@ namespace G2lib
     Eigen::Matrix<real_type, 3, 2> sol;
 
     // Alias per chiarezza
-    auto const & X__0{ intC[0] };
-    auto const & X__1{ intC[1] };
-    auto const & X__2{ intC[2] };
-    auto const & X__3{ intC[3] };
-    auto const & X__4{ intC[4] };
+    auto const & X__0 = intC[0];
+    auto const & X__1 = intC[1];
+    auto const & X__2 = intC[2];
+    auto const & X__3 = intC[3];
+    auto const & X__4 = intC[4];
 
-    auto const & Y__0{ intS[0] };
-    auto const & Y__1{ intS[1] };
-    auto const & Y__2{ intS[2] };
-    auto const & Y__3{ intS[3] };
-    auto const & Y__4{ intS[4] };
+    auto const & Y__0 = intS[0];
+    auto const & Y__1 = intS[1];
+    auto const & Y__2 = intS[2];
+    auto const & Y__3 = intS[3];
+    auto const & Y__4 = intS[4];
 
-    auto const & kappa{ m_kappa0 };
-    auto const & dk{ m_dk };
+    auto const & kappa = m_kappa0;
+    auto const & dk    = m_dk;
 
     // Costruzione matrice
     mat << X__0, -L * Y__1, -0.5 * L * Y__2, Y__0, L * X__1, 0.5 * L * X__2, 0, 1, 0.5;
@@ -1510,13 +1422,13 @@ namespace G2lib
     sol = solver.solve( rhs );
 
     // Estrazione risultati
-    auto const L__L{ sol( 0, 0 ) };
-    auto const B__L{ sol( 1, 0 ) };
-    auto const A__L{ sol( 2, 0 ) };
+    auto const L__L = sol.coeff( 0, 0 );
+    auto const B__L = sol.coeff( 1, 0 );
+    auto const A__L = sol.coeff( 2, 0 );
 
-    auto const L__R{ sol( 0, 1 ) };
-    auto const B__R{ sol( 1, 1 ) };
-    auto const A__R{ sol( 2, 1 ) };
+    auto const L__R = sol.coeff( 0, 1 );
+    auto const B__R = sol.coeff( 1, 1 );
+    auto const A__R = sol.coeff( 2, 1 );
 
     G.L__L  = L__L;
     G.A__L  = A__L;
@@ -1530,11 +1442,11 @@ namespace G2lib
     G.k__R  = ( B__R - kappa * L__R ) / L;
     G.dk__R = ( A__R / L - 2 * dk * L__R ) / L;
 
-    auto const & kappa__L{ G.k__L };
-    auto const & dk__L{ G.dk__L };
+    auto const & kappa__L = G.k__L;
+    auto const & dk__L    = G.dk__L;
 
-    auto const & kappa__R{ G.k__R };
-    auto const & dk__R{ G.dk__R };
+    auto const & kappa__R = G.k__R;
+    auto const & dk__R    = G.dk__R;
 
     Eigen::Matrix<real_type, 3, 3> rhs2;
     Eigen::Matrix<real_type, 3, 3> sol2;
@@ -1581,17 +1493,17 @@ namespace G2lib
     sol2 = solver.solve( rhs2 );
 
     // Estrazione risultati
-    auto const L__LL{ sol2( 0, 0 ) };
-    auto const B__LL{ sol2( 1, 0 ) };
-    auto const A__LL{ sol2( 2, 0 ) };
+    auto const L__LL = sol2.coeff( 0, 0 );
+    auto const B__LL = sol2.coeff( 1, 0 );
+    auto const A__LL = sol2.coeff( 2, 0 );
 
-    auto const L__LR{ sol2( 0, 1 ) };
-    auto const B__LR{ sol2( 1, 1 ) };
-    auto const A__LR{ sol2( 2, 1 ) };
+    auto const L__LR = sol2.coeff( 0, 1 );
+    auto const B__LR = sol2.coeff( 1, 1 );
+    auto const A__LR = sol2.coeff( 2, 1 );
 
-    auto const L__RR{ sol2( 0, 2 ) };
-    auto const B__RR{ sol2( 1, 2 ) };
-    auto const A__RR{ sol2( 2, 2 ) };
+    auto const L__RR = sol2.coeff( 0, 2 );
+    auto const B__RR = sol2.coeff( 1, 2 );
+    auto const A__RR = sol2.coeff( 2, 2 );
 
     // LL
     G.L__LL  = L__LL;
@@ -1617,11 +1529,8 @@ namespace G2lib
     return niter;
   }
 
-#endif
-
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   static real_type kappa_fun( real_type const theta0, real_type const theta )
   {
     real_type const x = theta0 * theta0;
@@ -1633,11 +1542,9 @@ namespace G2lib
     real_type const t = d * theta0 + e * theta;
     return a * theta0 + b * theta + c * ( t * t * t );
   }
-#endif
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   static real_type theta_guess( real_type const theta0, real_type const k0, bool & ok )
   {
     real_type const x   = theta0 * theta0;
@@ -1657,7 +1564,7 @@ namespace G2lib
     PolynomialRoots::Cubic const cubicSolver( A, B, C, D );
 
     real_type     r[3];
-    integer const nr{ cubicSolver.getRealRoots( r ) };
+    integer const nr = cubicSolver.get_real_roots( r );
 
     // cerco radice reale piu vicina
     real_type theta;
@@ -1674,7 +1581,7 @@ namespace G2lib
         break;
       case 3:
         theta = r[0];
-        for ( integer i{ 1 }; i < 3; ++i )
+        for ( integer i = 1; i < 3; ++i )
         {
           if ( abs( theta - theta0 ) > abs( r[i] - theta0 ) ) theta = r[i];
         }
@@ -1683,11 +1590,9 @@ namespace G2lib
     ok = abs( theta - theta0 ) < Utils::m_pi;
     return theta;
   }
-#endif
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   bool ClothoidData::build_forward(
     real_type const x0,
     real_type const y0,
@@ -1716,23 +1621,23 @@ namespace G2lib
     real_type const Kmin  = kappa_fun( th0, thmax );
     real_type const Kmax  = kappa_fun( th0, thmin );
     bool            ok;
-    real_type       th{ theta_guess( th0, max( min( k0, Kmax ), Kmin ), ok ) };
+    real_type       th = theta_guess( th0, max( min( k0, Kmax ), Kmin ), ok );
     if ( ok )
     {
       for ( integer iter = 0; iter < 20; ++iter )
       {
         G2derivative G;
         build_G1_D( 0, 0, th0, 1, 0, th, G, tol );
-        real_type const f{ m_kappa0 - G.k0 };  // use kappa0 of the class
-        real_type const df{ G.k__R };
-        real_type const dth{ f / df };
+        real_type const f   = m_kappa0 - k0;  // use kappa0 of the class
+        real_type const df  = G.k__R;
+        real_type const dth = f / df;
         th -= dth;
         if ( abs( dth ) < tol && abs( f ) < tol )
         {
           // transform solution
-          G2derivative G;
-          build_G1( x0, y0, theta0, x1, y1, arot + th, G, tol );
-          L = G.L;
+          G2derivative solution_data;
+          build_G1( x0, y0, theta0, x1, y1, arot + th, solution_data, tol );
+          L = solution_data.L;
           return true;
         }
       }
@@ -1760,7 +1665,6 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
-#endif
 }  // namespace G2lib
 
 // EOF: Fresnel.cc

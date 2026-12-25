@@ -53,7 +53,7 @@ namespace G2lib
     if ( xmax > xmin || ymax > ymin ) { tvec.emplace_back( xmin, ymin, xmax, ymax, xc + nx, yc + ny, 0, 0, icurve ); }
     else
     {
-      UTILS_ERROR(
+      Utils::Error(
         "LineSegment bb_triangles found a degenerate line\n"
         "bbox = [ xmin={}, ymin={}, xmax={}, ymax={} ] max_angle={} max_size={}\n",
         xmin,
@@ -83,7 +83,7 @@ namespace G2lib
     if ( xmax > xmin || ymax > ymin ) { tvec.emplace_back( xmin, ymin, xmax, ymax, xc + nx, yc + ny, 0, 0, icurve ); }
     else
     {
-      UTILS_ERROR(
+      Utils::Error(
         "LineSegment bb_triangles found a degenerate line\n"
         "bbox = [ xmin={}, ymin={}, xmax={}, ymax={} ]\n"
         "offs={} max_angle={} max_size={}\n",
@@ -111,37 +111,21 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void LineSegment::build( CircleArc const & )
-  {
-    UTILS_ERROR( "cannot convert from CircleArc to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from CircleArc to LineSegment\n" ); }
   void LineSegment::build( Biarc const & )
-  {
-    UTILS_ERROR( "cannot convert from Biarc to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from Biarc to LineSegment\n" ); }
   void LineSegment::build( ClothoidCurve const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidCurve to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidCurve to LineSegment\n" ); }
   void LineSegment::build( PolyLine const & )
-  {
-    UTILS_ERROR( "cannot convert from PolyLine to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from PolyLine to LineSegment\n" ); }
   void LineSegment::build( BiarcList const & )
-  {
-    UTILS_ERROR( "cannot convert from BiarcList to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from BiarcList to LineSegment\n" ); }
   void LineSegment::build( ClothoidList const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidList to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidList to LineSegment\n" ); }
   void LineSegment::build( Dubins const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins to LineSegment\n" ); }
   void LineSegment::build( Dubins3p const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins3p to LineSegment\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins3p to LineSegment\n" ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -155,11 +139,9 @@ namespace G2lib
         G2LIB_DEBUG_MESSAGE( "to -> LineSegment\n" );
         *this = *dynamic_cast<LineSegment const *>( pC );
         break;
-      default: UTILS_ERROR( "LineSegment constructor cannot convert from: {}\n", pC->type_name() );
+      default: Utils::Error( "LineSegment constructor cannot convert from: {}\n", pC->type_name() );
     }
   }
-
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!
@@ -334,8 +316,6 @@ namespace G2lib
 
     return false;  // Doesn't fall in any of the above cases
   }
-
-#endif
 
   /*\
    |   _     _
@@ -750,42 +730,42 @@ namespace G2lib
     real_type const xx0{ m_x0 + offs * nx_begin_ISO() };
     real_type const yy0{ m_y0 + offs * ny_begin_ISO() };
 
-    real_type dx = qx - xx0;
-    real_type dy = qy - yy0;
-    s            = dx * tx_begin() + dy * ty_begin();
-    t            = dx * nx_begin_ISO() + dy * ny_begin_ISO();
+    real_type const dx0 = qx - xx0;
+    real_type const dy0 = qy - yy0;
+    s                   = dx0 * tx_begin() + dy0 * ty_begin();
 
+    integer res{ 1 };
     if ( s < 0 )
     {  // distanza sul bordo 0
-      s = 0;
-      x = xx0;
-      y = yy0;
+      s   = 0;
+      x   = xx0;
+      y   = yy0;
+      res = -1;
     }
     else if ( s > m_L )
     {
       s = m_L;
       eval_ISO( s, offs, x, y );
+      res = -1;
     }
     else
     {
-      t += offs;
-      dst = std::abs( t );
       eval_ISO( s, offs, x, y );
     }
 
-    dx  = qx - x;
-    dy  = qy - y;
-    t   = dx * nx_begin_ISO() + dy * ny_begin_ISO() + offs;
-    dst = hypot( dx, dy );
-    return -1;
+    // (x,y) is on the offset curve P(s) + offs*n(s): t is the normal coordinate of q with
+    // respect to the base curve, q = P(s) + n(s) * t, i.e. t = (q - (x,y)) . n + offs
+    real_type const dx = qx - x;
+    real_type const dy = qy - y;
+    t                  = dx * nx_begin_ISO() + dy * ny_begin_ISO() + offs;
+    dst                = hypot( dx, dy );
+    return res;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string LineSegment::info() const
-  {
-    return fmt::format( "LineSegment\n{}\n", *this );
-  }
+  { return fmt::format( "LineSegment\n{}\n", *this ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!

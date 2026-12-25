@@ -82,7 +82,7 @@ namespace G2lib
     : BaseCurve( name )
   {
     bool const ok{ this->build( x0, y0, theta0, x1, y1, theta1, k_max ) };
-    UTILS_ASSERT(
+    Utils::Check(
       ok,
       "Dubins::Dubins(\n"
       "  x0     = {},\n"
@@ -117,50 +117,32 @@ namespace G2lib
     real_type const theta1{ gc.get_map_number( "theta1", where ) };
     real_type const kmax{ gc.get_map_number( "kmax", where ) };
     bool const      ok{ this->build( x0, y0, theta0, x1, y1, theta1, kmax ) };
-    UTILS_ASSERT( ok, "Dubins[{}]::setup( gc ) failed\n", this->name() );
+    Utils::Check( ok, "Dubins[{}]::setup( gc ) failed\n", this->name() );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::build( LineSegment const & )
-  {
-    UTILS_ERROR( "cannot convert from LineSegment to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from LineSegment to Dubins\n" ); }
   void Dubins::build( CircleArc const & )
-  {
-    UTILS_ERROR( "cannot convert from CircleArc to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from CircleArc to Dubins\n" ); }
   void Dubins::build( Biarc const & )
-  {
-    UTILS_ERROR( "cannot convert from Biarc to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from Biarc to Dubins\n" ); }
   void Dubins::build( ClothoidCurve const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidCurve to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidCurve to Dubins\n" ); }
   void Dubins::build( PolyLine const & )
-  {
-    UTILS_ERROR( "cannot convert from PolyLine to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from PolyLine to Dubins\n" ); }
   void Dubins::build( BiarcList const & )
-  {
-    UTILS_ERROR( "cannot convert from BiarcList to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from BiarcList to Dubins\n" ); }
   void Dubins::build( ClothoidList const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidList to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidList to Dubins\n" ); }
   void Dubins::build( Dubins3p const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins3p to Dubins\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins3p to Dubins\n" ); }
 
   void Dubins::build( Dubins const & DB )
   {
-    m_C0            = DB.m_C0;
-    m_C1            = DB.m_C1;
-    m_C2            = DB.m_C2;
-    m_solution_type = DB.m_solution_type;
+    // copy EVERYTHING (arcs, solution type, length and its gradient)
+    this->copy( DB );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -303,13 +285,13 @@ namespace G2lib
       {
         real_type const Xsol{ X[ir] };
         real_type const Xsol2{ Xsol * Xsol };
-        real_type const th{ atan2( -2 * Xsol, good ? Xsol2 - 1 : 1 - Xsol2 ) };
-        real_type       l2{ ( d + sasb ) * cos( th ) - cacb * sin( th ) };
+        real_type const theta_mid{ atan2( -2 * Xsol, good ? Xsol2 - 1 : 1 - Xsol2 ) };
+        real_type       l2{ ( d + sasb ) * cos( theta_mid ) - cacb * sin( theta_mid ) };
         if ( l2 >= 0 )
         {
-          real_type l1{ th - alpha };
+          real_type l1{ theta_mid - alpha };
           into_0_2pi( l1 );
-          real_type l3{ th - beta };
+          real_type l3{ theta_mid - beta };
           into_0_2pi( l3 );
           CHECK_DUBINS( LSR );
         }
@@ -328,13 +310,13 @@ namespace G2lib
       {
         real_type const Xsol{ X[ir] };
         real_type const Xsol2{ Xsol * Xsol };
-        real_type const th{ atan2( -2 * Xsol, good ? Xsol2 - 1 : 1 - Xsol2 ) };
-        real_type const l2{ ( d - sasb ) * cos( th ) + cacb * sin( th ) };
+        real_type const theta_mid{ atan2( -2 * Xsol, good ? Xsol2 - 1 : 1 - Xsol2 ) };
+        real_type const l2{ ( d - sasb ) * cos( theta_mid ) + cacb * sin( theta_mid ) };
         if ( l2 >= 0 )
         {
-          real_type l1{ alpha - th };
+          real_type l1{ alpha - theta_mid };
           into_0_2pi( l1 );
-          real_type l3{ beta - th };
+          real_type l3{ beta - theta_mid };
           into_0_2pi( l3 );
           CHECK_DUBINS( RSL );
         }
@@ -351,12 +333,12 @@ namespace G2lib
       {
         real_type const Zsol{ Z[ir] };
         real_type const l3{ Utils::m_pi + 2 * atan( Zsol ) };
-        real_type const th{ l3 + ab };
-        real_type const t{ dca + sab - 2 * sin( th ) };
-        real_type const b{ dsa + 1 - cab + 2 * cos( th ) };
+        real_type const theta_mid{ l3 + ab };
+        real_type const t{ dca + sab - 2 * sin( theta_mid ) };
+        real_type const b{ dsa + 1 - cab + 2 * cos( theta_mid ) };
         real_type       l1{ atan2( t, b ) };
         into_0_2pi( l1 );
-        real_type l2{ l1 + th };
+        real_type l2{ l1 + theta_mid };
         into_0_2pi( l2 );
         CHECK_DUBINS( LRL );
       }
@@ -372,12 +354,12 @@ namespace G2lib
       {
         real_type const Zsol{ Z[ir] };
         real_type const l3{ Utils::m_pi + 2 * atan( Zsol ) };
-        real_type const th{ ab - l3 };
-        real_type const t{ dca - sab + 2 * sin( th ) };
-        real_type const b{ 1 - dsa - cab + 2 * cos( th ) };
+        real_type const theta_mid{ ab - l3 };
+        real_type const t{ dca - sab + 2 * sin( theta_mid ) };
+        real_type const b{ 1 - dsa - cab + 2 * cos( theta_mid ) };
         real_type       l1{ atan2( t, b ) };
         into_0_2pi( l1 );
-        real_type l2{ l1 - th };
+        real_type l2{ l1 - theta_mid };
         into_0_2pi( l2 );
         CHECK_DUBINS( RLR );
       }
@@ -491,9 +473,7 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type Dubins::length_ISO( real_type const offs ) const
-  {
-    return m_C0.length_ISO( offs ) + m_C1.length_ISO( offs ) + m_C2.length_ISO( offs );
-  }
+  { return m_C0.length_ISO( offs ) + m_C1.length_ISO( offs ) + m_C2.length_ISO( offs ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -505,45 +485,25 @@ namespace G2lib
   return m_C2.FUN( s )
 
   real_type Dubins::theta( real_type s ) const
-  {
-    DUBINS_SELECT( theta );
-  }
+  { DUBINS_SELECT( theta ); }
   real_type Dubins::theta_D( real_type s ) const
-  {
-    DUBINS_SELECT( theta_D );
-  }
+  { DUBINS_SELECT( theta_D ); }
   real_type Dubins::X( real_type s ) const
-  {
-    DUBINS_SELECT( X );
-  }
+  { DUBINS_SELECT( X ); }
   real_type Dubins::X_D( real_type s ) const
-  {
-    DUBINS_SELECT( X_D );
-  }
+  { DUBINS_SELECT( X_D ); }
   real_type Dubins::X_DD( real_type s ) const
-  {
-    DUBINS_SELECT( X_DD );
-  }
+  { DUBINS_SELECT( X_DD ); }
   real_type Dubins::X_DDD( real_type s ) const
-  {
-    DUBINS_SELECT( X_DDD );
-  }
+  { DUBINS_SELECT( X_DDD ); }
   real_type Dubins::Y( real_type s ) const
-  {
-    DUBINS_SELECT( Y );
-  }
+  { DUBINS_SELECT( Y ); }
   real_type Dubins::Y_D( real_type s ) const
-  {
-    DUBINS_SELECT( Y_D );
-  }
+  { DUBINS_SELECT( Y_D ); }
   real_type Dubins::Y_DD( real_type s ) const
-  {
-    DUBINS_SELECT( Y_DD );
-  }
+  { DUBINS_SELECT( Y_DD ); }
   real_type Dubins::Y_DDD( real_type s ) const
-  {
-    DUBINS_SELECT( Y_DDD );
-  }
+  { DUBINS_SELECT( Y_DDD ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -561,66 +521,48 @@ namespace G2lib
   }
 
   void Dubins::eval( real_type s, real_type & theta, real_type & kappa, real_type & x, real_type & y ) const
-  {
-    DUBINS_SELECT_EVAL( evaluate, theta, kappa, x, y );
-  }
+  { DUBINS_SELECT_EVAL( evaluate, theta, kappa, x, y ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval( real_type s, real_type & x, real_type & y ) const
-  {
-    DUBINS_SELECT_EVAL( eval, x, y );
-  }
+  { DUBINS_SELECT_EVAL( eval, x, y ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval_D( real_type s, real_type & x_D, real_type & y_D ) const
-  {
-    DUBINS_SELECT_EVAL( eval_D, x_D, y_D );
-  }
+  { DUBINS_SELECT_EVAL( eval_D, x_D, y_D ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval_DD( real_type s, real_type & x_DD, real_type & y_DD ) const
-  {
-    DUBINS_SELECT_EVAL( eval_DD, x_DD, y_DD );
-  }
+  { DUBINS_SELECT_EVAL( eval_DD, x_DD, y_DD ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval_DDD( real_type s, real_type & x_DDD, real_type & y_DDD ) const
-  {
-    DUBINS_SELECT_EVAL( eval_DDD, x_DDD, y_DDD );
-  }
+  { DUBINS_SELECT_EVAL( eval_DDD, x_DDD, y_DDD ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   // offset curve
   void Dubins::eval_ISO( real_type s, real_type const offs, real_type & x, real_type & y ) const
-  {
-    DUBINS_SELECT_EVAL( eval_ISO, offs, x, y );
-  }
+  { DUBINS_SELECT_EVAL( eval_ISO, offs, x, y ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval_ISO_D( real_type s, real_type const offs, real_type & x_D, real_type & y_D ) const
-  {
-    DUBINS_SELECT_EVAL( eval_ISO_D, offs, x_D, y_D );
-  }
+  { DUBINS_SELECT_EVAL( eval_ISO_D, offs, x_D, y_D ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval_ISO_DD( real_type s, real_type const offs, real_type & x_DD, real_type & y_DD ) const
-  {
-    DUBINS_SELECT_EVAL( eval_ISO_DD, offs, x_DD, y_DD );
-  }
+  { DUBINS_SELECT_EVAL( eval_ISO_DD, offs, x_DD, y_DD ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::eval_ISO_DDD( real_type s, real_type const offs, real_type & x_DDD, real_type & y_DDD ) const
-  {
-    DUBINS_SELECT_EVAL( eval_ISO_DDD, offs, x_DDD, y_DDD );
-  }
+  { DUBINS_SELECT_EVAL( eval_ISO_DDD, offs, x_DDD, y_DDD ); }
 
   void Dubins::reverse()
   {
@@ -630,6 +572,21 @@ namespace G2lib
     m_C0.reverse();
     m_C1.reverse();
     m_C2.reverse();
+    // Reversing the path flips the sign of the curvature of every arc and
+    // exchanges first and last arc: L<->R on each arc and order reversed.
+    //   LSL <-> RSR,  LRL <-> RLR,  LSR and RSL are mapped onto themselves.
+    switch ( m_solution_type )
+    {
+      case DubinsType::LSL: m_solution_type = DubinsType::RSR; break;
+      case DubinsType::RSR: m_solution_type = DubinsType::LSL; break;
+      case DubinsType::LRL: m_solution_type = DubinsType::RLR; break;
+      case DubinsType::RLR: m_solution_type = DubinsType::LRL; break;
+      default: break;
+    }
+    // The reversed path goes from the end to the start with headings
+    // (theta_end+pi, theta_begin+pi): the length is unchanged and the
+    // derivatives respect to initial and final angle are exchanged.
+    std::swap( m_length_Dalpha, m_length_Dbeta );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -638,7 +595,13 @@ namespace G2lib
   {
     m_C0.scale( scl );
     m_C1.scale( scl );
+    m_C2.scale( scl );
     m_C1.change_origin( m_C0.x_end(), m_C0.y_end() );
+    m_C2.change_origin( m_C1.x_end(), m_C1.y_end() );
+    // the length (and its derivatives respect to the angles) scales linearly
+    m_length = m_C0.length() + m_C1.length() + m_C2.length();
+    m_length_Dalpha *= scl;
+    m_length_Dbeta *= scl;
   }
 
   void Dubins::change_origin( real_type const newx0, real_type const newy0 )
@@ -651,9 +614,7 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void Dubins::trim( real_type, real_type )
-  {
-    UTILS_ERROR0( "Dubins::trim not defined, convert to ClothoidList to trim the curve!" );
-  }
+  { Utils::Error( "Dubins::trim not defined, convert to ClothoidList to trim the curve!" ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -715,7 +676,7 @@ namespace G2lib
            m_C0.collision_ISO( offs, B.m_C2, offs_B ) ||
 
            m_C1.collision_ISO( offs, B.m_C0, offs_B ) || m_C1.collision_ISO( offs, B.m_C1, offs_B ) ||
-           m_C2.collision_ISO( offs, B.m_C2, offs_B ) ||
+           m_C1.collision_ISO( offs, B.m_C2, offs_B ) ||
 
            m_C2.collision_ISO( offs, B.m_C0, offs_B ) || m_C2.collision_ISO( offs, B.m_C1, offs_B ) ||
            m_C2.collision_ISO( offs, B.m_C2, offs_B );
@@ -738,6 +699,12 @@ namespace G2lib
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       return this->collision( C );
     }
+    if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      return C.collision( this );
+    }
     return G2lib::collision( this, pC );
   }
 
@@ -749,6 +716,12 @@ namespace G2lib
     {
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       return this->collision_ISO( offs, C, offs_C );
+    }
+    if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      return C.collision_ISO( offs_C, this, offs );
     }
     return G2lib::collision_ISO( this, offs, pC, offs_C );
   }
@@ -944,7 +917,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length() + m_C2.length();
+      s   = s1 + m_C0.length() + m_C1.length();
       t   = t1;
       dst = dst1;
       res = res1;
@@ -958,6 +931,15 @@ namespace G2lib
     {
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       this->intersect( C, ilist );
+    }
+    else if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      IntersectList    tmp;
+      C.intersect( this, tmp );
+      ilist.reserve( ilist.size() + tmp.size() );
+      for ( auto const & it : tmp ) ilist.emplace_back( it.second, it.first );
     }
     else
     {
@@ -975,6 +957,15 @@ namespace G2lib
     {
       Dubins const & C = *dynamic_cast<Dubins const *>( pC );
       this->intersect_ISO( offs, C, offs_C, ilist );
+    }
+    else if ( pC->type() == CurveType::DUBINS3P )
+    {
+      // a Dubins3p is the union of two Dubins: handled without promotion
+      Dubins3p const & C = *dynamic_cast<Dubins3p const *>( pC );
+      IntersectList    tmp;
+      C.intersect_ISO( offs_C, this, offs, tmp );
+      ilist.reserve( ilist.size() + tmp.size() );
+      for ( auto const & it : tmp ) ilist.emplace_back( it.second, it.first );
     }
     else
     {
@@ -1001,7 +992,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length_ISO( offs );
+      s   = s1 + m_C0.length();  // base abscissa: the closest point of the arcs is not offset
       t   = t1;
       dst = dst1;
       res = res1;
@@ -1011,7 +1002,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length_ISO( offs ) + m_C2.length_ISO( offs );
+      s   = s1 + m_C0.length() + m_C1.length();  // base abscissa
       t   = t1;
       dst = dst1;
       res = res1;
@@ -1022,16 +1013,12 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string Dubins::info() const
-  {
-    return fmt::format( "Dubins\n{}\n", *this );
-  }
+  { return fmt::format( "Dubins\n{}\n", *this ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string_view Dubins::solution_type_string() const
-  {
-    return to_string( m_solution_type );
-  }
+  { return to_string( m_solution_type ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -1119,6 +1106,9 @@ namespace G2lib
           if ( reciprocal ) std::swap( y, x );
           real_type theta{ 2 * atan2( y, x ) + th };
           minus_pi_pi( theta );
+          // Rete di sicurezza: il limite e' dimostrato (2 x 2 x 4 radici),
+          // ma superarlo scriverebbe fuori dal buffer del chiamante.
+          if ( npts >= RANGE_ANGLES_MAX ) break;
           angles[npts++] = theta;
         }
       }
@@ -1147,6 +1137,9 @@ namespace G2lib
           if ( reciprocal ) std::swap( y, x );
           real_type theta{ 2 * atan2( y, x ) + th };
           minus_pi_pi( theta );
+          // Rete di sicurezza: il limite e' dimostrato (2 x 2 x 4 radici),
+          // ma superarlo scriverebbe fuori dal buffer del chiamante.
+          if ( npts >= RANGE_ANGLES_MAX ) break;
           angles[npts++] = theta;
         }
       }
@@ -1224,6 +1217,9 @@ namespace G2lib
           if ( reciprocal ) std::swap( y, x );
           real_type theta{ 2 * atan2( y, x ) + th };
           minus_pi_pi( theta );
+          // Rete di sicurezza: il limite e' dimostrato (2 x 2 x 4 radici),
+          // ma superarlo scriverebbe fuori dal buffer del chiamante.
+          if ( npts >= RANGE_ANGLES_MAX ) break;
           angles[npts++] = theta;
         }
       }
@@ -1252,6 +1248,9 @@ namespace G2lib
           if ( reciprocal ) std::swap( y, x );
           real_type theta{ 2 * atan2( y, x ) + th };
           minus_pi_pi( theta );
+          // Rete di sicurezza: il limite e' dimostrato (2 x 2 x 4 radici),
+          // ma superarlo scriverebbe fuori dal buffer del chiamante.
+          if ( npts >= RANGE_ANGLES_MAX ) break;
           angles[npts++] = theta;
         }
       }

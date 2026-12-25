@@ -41,19 +41,29 @@ namespace G2lib
   using std::min;
   using std::vector;
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   using LS_dist_type = vector<LineSegment>::difference_type;
-#endif
+
+  //
+  // Put the abscissa s in [0,L] using fmod (a subtraction loop never ends for
+  // huge s). A value already in [0,L] is left untouched, so that s == L is kept.
+  //
+  static void reduce_abscissa( real_type & s, real_type const L )
+  {
+    Utils::Check( Utils::is_finite( s ), "PolyLine: non finite abscissa s = {}\n", s );
+    if ( s >= 0 && s <= L ) return;
+    s = L > 0 ? fmod( s, L ) : real_type( 0 );
+    if ( s < 0 ) s += L;
+  }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::setup( GenericContainer const & gc )
   {
-    string const                            where{ fmt::format( "PolyLine[{}]::setup( gc ):", this->name() ) };
-    GenericContainer::vec_real_type const & x = gc.get_map_vec_real( "x", where );
-    GenericContainer::vec_real_type const & y = gc.get_map_vec_real( "y", where );
-    integer const                           n{ static_cast<integer>( x.size() ) };
-    UTILS_ASSERT(
+    string const where = fmt::format( "PolyLine[{}]::setup( gc ):", this->name() );
+    auto const & x     = gc.get_map_vec_real( "x", where );
+    auto const & y     = gc.get_map_vec_real( "y", where );
+    auto const   n     = static_cast<integer>( x.size() );
+    Utils::Check(
       n == static_cast<integer>( y.size() ),
       "PolyLine[{}]::setup( gc ) (size(x)={}) != (size(y)={})\n",
       this->name(),
@@ -65,33 +75,19 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::build( CircleArc const & )
-  {
-    UTILS_ERROR( "cannot convert from CircleArc to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from CircleArc to PolyLine\n" ); }
   void PolyLine::build( ClothoidCurve const & )
-  {
-    UTILS_ERROR( "cannot convert from Clothoid to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from Clothoid to PolyLine\n" ); }
   void PolyLine::build( Biarc const & )
-  {
-    UTILS_ERROR( "cannot convert from Biarc to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from Biarc to PolyLine\n" ); }
   void PolyLine::build( BiarcList const & )
-  {
-    UTILS_ERROR( "cannot convert from BiarcList to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from BiarcList to PolyLine\n" ); }
   void PolyLine::build( ClothoidList const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidList to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidList to PolyLine\n" ); }
   void PolyLine::build( Dubins const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins to PolyLine\n" ); }
   void PolyLine::build( Dubins3p const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins3p to PolyLine\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins3p to PolyLine\n" ); }
 
   /*\
    |  ____       _       _     _
@@ -119,7 +115,7 @@ namespace G2lib
         G2LIB_DEBUG_MESSAGE( "to -> PolyLine\n" );
         this->copy( *dynamic_cast<PolyLine const *>( pC ) );
         break;
-      default: UTILS_ERROR( "PolyLine constructor cannot convert from: {}\n", pC->type_name() );
+      default: Utils::Error( "PolyLine constructor cannot convert from: {}\n", pC->type_name() );
     }
   }
 
@@ -170,8 +166,7 @@ namespace G2lib
 
   real_type PolyLine::length_ISO( real_type ) const
   {
-    UTILS_ERROR0( "PolyLine::length( offs ) not available!\n" );
-    // return 0;
+    Utils::Error( "PolyLine::length( offs ) not available!\n" );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -216,7 +211,10 @@ namespace G2lib
 
   void PolyLine::copy( PolyLine const & PL )
   {
+    if ( &PL == this ) return;  // self copy: init() would destroy the data
     this->init();
+    m_xe = PL.m_xe;
+    m_ye = PL.m_ye;
     m_polyline_list.reserve( PL.m_polyline_list.size() );
     std::copy( PL.m_polyline_list.begin(), PL.m_polyline_list.end(), back_inserter( m_polyline_list ) );
     m_s0.reserve( PL.m_s0.size() );
@@ -227,8 +225,8 @@ namespace G2lib
 
   LineSegment const & PolyLine::getSegment( integer const n ) const
   {
-    UTILS_ASSERT0( !m_polyline_list.empty(), "PolyLine::getSegment(...) empty PolyLine\n" );
-    UTILS_ASSERT(
+    Utils::Check( !m_polyline_list.empty(), "PolyLine::getSegment(...) empty PolyLine\n" );
+    Utils::Check(
       n >= 0 && n < static_cast<integer>( m_polyline_list.size() ),
       "PolyLine::getSegment( {} ) out of range [0,{}]\n",
       n,
@@ -240,8 +238,8 @@ namespace G2lib
 
   void PolyLine::polygon( real_type x[], real_type y[] ) const
   {
-    integer const n{ static_cast<integer>( m_polyline_list.size() ) };
-    for ( integer k{ 0 }; k < n; ++k )
+    integer const n = static_cast<integer>( m_polyline_list.size() );
+    for ( integer k = 0; k < n; ++k )
     {
       x[k] = m_polyline_list[k].x_begin();
       y[k] = m_polyline_list[k].y_begin();
@@ -262,11 +260,11 @@ namespace G2lib
 
   void PolyLine::bbox( real_type & xmin, real_type & ymin, real_type & xmax, real_type & ymax ) const
   {
-    UTILS_ASSERT0( !m_polyline_list.empty(), "PolyLine::bbox, empty list\n" );
+    Utils::Check( !m_polyline_list.empty(), "PolyLine::bbox, empty list\n" );
 
     if ( m_aabb_done )
     {
-      real_type bb_min[2], bb_max[2];
+      real_type bb_min[2]{}, bb_max[2]{};
       m_aabb_tree.get_root_bbox( bb_min, bb_max );
       xmin = bb_min[0];
       ymin = bb_min[1];
@@ -312,9 +310,7 @@ namespace G2lib
     real_type & /* xmax */,
     real_type & /* ymax */
   ) const
-  {
-    UTILS_ERROR0( "PolyLine::bbox( offs ... ) not available!\n" );
-  }
+  { Utils::Error( "PolyLine::bbox( offs ... ) not available!\n" ); }
 
   /*\
    |  _    _   _____    _                _
@@ -360,23 +356,17 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type PolyLine::theta_D( real_type ) const
-  {
-    return 0;
-  }
+  { return 0; }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type PolyLine::theta_DD( real_type ) const
-  {
-    return 0;
-  }
+  { return 0; }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type PolyLine::theta_DDD( real_type ) const
-  {
-    return 0;
-  }
+  { return 0; }
 
   /*\
    |  _                        __
@@ -390,6 +380,8 @@ namespace G2lib
 
   void PolyLine::scale( real_type sfactor )
   {
+    m_aabb_done = false;
+    if ( m_polyline_list.empty() ) return;
     auto      ic    = m_polyline_list.begin();
     real_type newx0 = ic->x_begin();
     real_type newy0 = ic->y_begin();
@@ -402,12 +394,15 @@ namespace G2lib
       newy0       = ic->y_end();
       m_s0[k + 1] = m_s0[k] + ic->length();
     }
+    this->sync_end();
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::reverse()
   {
+    m_aabb_done = false;
+    if ( m_polyline_list.empty() ) return;
     std::reverse( m_polyline_list.begin(), m_polyline_list.end() );
     auto ic = m_polyline_list.begin();
     ic->reverse();
@@ -424,25 +419,35 @@ namespace G2lib
       newy0       = ic->y_end();
       m_s0[k + 1] = m_s0[k] + ic->length();
     }
+    this->sync_end();
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::change_origin( real_type newx0, real_type newy0 )
   {
+    m_aabb_done = false;
+    if ( m_polyline_list.empty() )
+    {
+      m_xe = newx0;
+      m_ye = newy0;
+      return;
+    }
     for ( auto & L : m_polyline_list )
     {
       L.change_origin( newx0, newy0 );
       newx0 = L.x_end();
       newy0 = L.y_end();
     }
+    this->sync_end();
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void PolyLine::trim( real_type s_begin, real_type s_end )
   {
-    UTILS_ASSERT(
+    Utils::Check( !m_polyline_list.empty(), "PolyLine::trim, empty list\n" );
+    Utils::Check(
       s_begin >= m_s0.front() && s_end <= m_s0.back() && s_end > s_begin,
       "void::trim( s_begin={}, s_end={} ) bad range, must be in [{},{}]\n",
       s_begin,
@@ -451,15 +456,27 @@ namespace G2lib
       m_s0.back() );
 
     auto const i_begin = find_at_s( s_begin );
-    auto const i_end   = find_at_s( s_end );
-    m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], m_s0[i_begin + 1] );
-    m_polyline_list[i_end].trim( m_s0[i_end], s_end - m_s0[i_end] );
+    auto       i_end   = find_at_s( s_end );
+    // s_end exactly on an interior node k: find_at_s returns the segment k that starts there,
+    // the last segment to keep is k-1 (taken whole, no zero-length segment at the end)
+    if ( i_end > i_begin && s_end <= m_s0[i_end] ) --i_end;
+    // LineSegment::trim( a, b ) wants abscissa LOCAL to the segment
+    if ( i_begin == i_end )
+    {
+      m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], s_end - m_s0[i_begin] );
+    }
+    else
+    {
+      m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], m_polyline_list[i_begin].length() );
+      if ( s_end < m_s0[i_end + 1] ) m_polyline_list[i_end].trim( 0, s_end - m_s0[i_end] );
+    }
     m_polyline_list.erase( m_polyline_list.begin() + static_cast<LS_dist_type>( i_end + 1 ), m_polyline_list.end() );
     m_polyline_list.erase( m_polyline_list.begin(), m_polyline_list.begin() + static_cast<LS_dist_type>( i_begin ) );
-    auto ic = m_polyline_list.begin();
-    m_s0[0] = 0;
-    size_t k{ 0 };
-    for ( ; ic != m_polyline_list.end(); ++ic, ++k ) m_s0[k + 1] = m_s0[k] + ic->length();
+    // recompute all the nodes (the number of segments changed)
+    m_s0.assign( m_polyline_list.size() + 1, real_type( 0 ) );
+    for ( size_t k{ 0 }; k < m_polyline_list.size(); ++k ) m_s0[k + 1] = m_s0[k] + m_polyline_list[k].length();
+    this->sync_end();
+    m_aabb_done = false;
     this->reset_last_interval();
   }
 
@@ -467,57 +484,64 @@ namespace G2lib
 
   void PolyLine::trim( real_type s_begin, real_type s_end, PolyLine & newPL ) const
   {
+    if ( &newPL == this )
+    {
+      // newPL.init() would destroy the source before it is read: work on a temporary
+      PolyLine tmp{ "PolyLine::trim temporary tmp" };
+      this->trim( s_begin, s_end, tmp );
+      newPL.copy( tmp );
+      return;
+    }
+
     newPL.init();
 
     if ( m_polyline_list.empty() ) return;
 
     // put in range
-    real_type L = this->length();
-    while ( s_begin > L ) s_begin -= L;
-    while ( s_begin < 0 ) s_begin += L;
-    while ( s_end > L ) s_end -= L;
-    while ( s_end < 0 ) s_end += L;
+    real_type const L = this->length();
+    reduce_abscissa( s_begin, L );
+    reduce_abscissa( s_end, L );
 
     integer const n_seg{ static_cast<integer>( m_polyline_list.size() ) };
     integer       i_begin{ find_at_s( s_begin ) };
     integer       i_end{ find_at_s( s_end ) };
+
+    // append the part [a,b] (abscissa local to the segment) of the segment idx,
+    // an empty or zero-length part (s on a node) is not appended
+    auto push_piece = [&]( integer const idx, real_type a, real_type b )
+    {
+      LineSegment S{ m_polyline_list[idx] };
+      real_type const len{ S.length() };
+      if ( a < 0 ) a = 0;
+      if ( b > len ) b = len;
+      if ( !( b > a ) ) return;
+      if ( a > 0 || b < len ) S.trim( a, b );
+      // push_back( LineSegment ) moves the segment to the end point
+      if ( newPL.m_polyline_list.empty() ) newPL.init( S.x_begin(), S.y_begin() );
+      newPL.push_back( S );
+    };
+    real_type const inf{ Utils::Inf<real_type>() };
 
     if ( s_begin < s_end )
     {
       // get initial and final segment
       if ( i_begin == i_end )
       {  // stesso segmento
-        real_type   ss0{ m_s0[i_begin] };
-        LineSegment LL{ m_polyline_list[i_begin] };
-        LL.trim( s_begin - ss0, s_end - ss0 );
-        newPL.push_back( LL );
+        push_piece( i_begin, s_begin - m_s0[i_begin], s_end - m_s0[i_begin] );
       }
       else
       {
-        LineSegment L0{ m_polyline_list[i_begin] };
-        L0.trim( s_begin - m_s0[i_begin], L0.length() );
-        newPL.push_back( L0 );
-
-        for ( ++i_begin; i_begin < i_end; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
-
-        LineSegment L1{ m_polyline_list[i_end] };
-        L1.trim( 0, s_end - m_s0[i_end] );
-        newPL.push_back( L1 );
+        push_piece( i_begin, s_begin - m_s0[i_begin], inf );
+        for ( ++i_begin; i_begin < i_end; ++i_begin ) push_piece( i_begin, 0, inf );
+        push_piece( i_end, 0, s_end - m_s0[i_end] );
       }
     }
     else
     {
-      LineSegment L0{ m_polyline_list[i_begin] };
-      L0.trim( s_begin - m_s0[i_begin], L0.length() );
-      newPL.push_back( L0 );
-
-      for ( ++i_begin; i_begin < n_seg; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
-
-      for ( i_begin = 0; i_begin < i_end; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
-
-      LineSegment L1{ m_polyline_list[i_end] };
-      L1.trim( 0, s_end - m_s0[i_end] );
-      newPL.push_back( L1 );
+      push_piece( i_begin, s_begin - m_s0[i_begin], inf );
+      for ( ++i_begin; i_begin < n_seg; ++i_begin ) push_piece( i_begin, 0, inf );
+      for ( i_begin = 0; i_begin < i_end; ++i_begin ) push_piece( i_begin, 0, inf );
+      push_piece( i_end, 0, s_end - m_s0[i_end] );
     }
   }
 
@@ -592,11 +616,11 @@ namespace G2lib
 
   void PolyLine::push_back( CircleArc const & C, real_type const tol )
   {
-    real_type const L{ C.length() };
-    integer const   ns{ static_cast<integer>( ceil( L / C.len_tolerance( tol ) ) ) };
-    real_type const tx{ m_xe - C.x_begin() };
-    real_type const ty{ m_ye - C.y_begin() };
-    for ( integer i{ 1 }; i < ns; ++i )
+    real_type const L  = C.length();
+    integer const   ns = static_cast<integer>( ceil( L / C.len_tolerance( tol ) ) );
+    real_type const tx = m_xe - C.x_begin();
+    real_type const ty = m_ye - C.y_begin();
+    for ( integer i = 1; i < ns; ++i )
     {
       real_type const s{ ( i * L ) / ns };
       this->push_back( tx + C.X( s ), ty + C.Y( s ) );
@@ -611,25 +635,25 @@ namespace G2lib
 
   void PolyLine::push_back( Biarc const & B, real_type const tol )
   {
-    CircleArc const & C0{ B.C0() };
-    CircleArc const & C1{ B.C1() };
-    real_type const   L0{ C0.length() };
-    real_type const   L1{ C1.length() };
-    integer const     ns0{ static_cast<integer>( ceil( L0 / C0.len_tolerance( tol ) ) ) };
-    integer const     ns1{ static_cast<integer>( ceil( L1 / C1.len_tolerance( tol ) ) ) };
+    CircleArc const & C0  = B.C0();
+    CircleArc const & C1  = B.C1();
+    real_type const   L0  = C0.length();
+    real_type const   L1  = C1.length();
+    integer const     ns0 = static_cast<integer>( ceil( L0 / C0.len_tolerance( tol ) ) );
+    integer const     ns1 = static_cast<integer>( ceil( L1 / C1.len_tolerance( tol ) ) );
 
-    real_type const tx{ m_xe - C0.x_begin() };
-    real_type const ty{ m_ye - C0.y_begin() };
+    real_type const tx = m_xe - C0.x_begin();
+    real_type const ty = m_ye - C0.y_begin();
 
-    for ( integer i{ 1 }; i < ns0; ++i )
+    for ( integer i = 1; i < ns0; ++i )
     {
-      real_type const s{ ( i * L0 ) / ns0 };
+      real_type const s = ( i * L0 ) / ns0;
       this->push_back( tx + C0.X( s ), ty + C0.Y( s ) );
     }
     this->push_back( tx + C1.x_begin(), ty + C1.y_begin() );
-    for ( integer i{ 1 }; i < ns1; ++i )
+    for ( integer i = 1; i < ns1; ++i )
     {
-      real_type const s{ ( i * L1 ) / ns1 };
+      real_type const s = ( i * L1 ) / ns1;
       this->push_back( tx + C1.X( s ), ty + C1.Y( s ) );
     }
     this->push_back( tx + C1.x_end(), ty + C1.y_end() );
@@ -642,17 +666,17 @@ namespace G2lib
 
   void PolyLine::push_back( ClothoidCurve const & C, real_type const tol )
   {
-    real_type const L{ C.length() };
-    real_type const absk{ max( abs( C.kappa_begin() ), abs( C.kappa_end() ) ) };
-    real_type const tmp{ absk * tol - 1 };
-    integer         ns{ 1 };
+    real_type const L    = C.length();
+    real_type const absk = max( abs( C.kappa_begin() ), abs( C.kappa_end() ) );
+    real_type const tmp  = absk * tol - 1;
+    integer         ns   = 1;
     if ( tmp > -1 ) ns = static_cast<integer>( ceil( L * absk / ( 2 * ( Utils::m_pi - acos( tmp ) ) ) ) );
 
-    real_type const tx{ m_xe - C.x_begin() };
-    real_type const ty{ m_ye - C.y_begin() };
-    for ( integer i{ 1 }; i < ns; ++i )
+    real_type const tx = m_xe - C.x_begin();
+    real_type const ty = m_ye - C.y_begin();
+    for ( integer i = 1; i < ns; ++i )
     {
-      real_type const s{ ( i * L ) / ns };
+      real_type const s = ( i * L ) / ns;
       this->push_back( tx + C.X( s ), ty + C.Y( s ) );
     }
 
@@ -666,10 +690,10 @@ namespace G2lib
 
   void PolyLine::push_back( ClothoidList const & L, real_type const tol )
   {
-    integer const ns{ L.num_segments() };
-    for ( integer idx{ 0 }; idx < ns; ++idx )
+    integer const ns = L.num_segments();
+    for ( integer idx = 0; idx < ns; ++idx )
     {
-      ClothoidCurve const & C{ L.get( idx ) };
+      ClothoidCurve const & C = L.get( idx );
       this->push_back( C, tol );
     }
     // aabb_done = false;
@@ -680,7 +704,7 @@ namespace G2lib
   void PolyLine::build( integer const npts, real_type const x[], real_type const y[] )
   {
     init( x[0], y[0] );
-    for ( integer k{ 1 }; k < npts; ++k ) this->push_back( x[k], y[k] );
+    for ( integer k = 1; k < npts; ++k ) this->push_back( x[k], y[k] );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -729,10 +753,10 @@ namespace G2lib
   {
     if ( pC->type() == CurveType::POLYLINE )
     {
-      PolyLine const & C{ *dynamic_cast<PolyLine const *>( pC ) };
+      PolyLine const & C = *dynamic_cast<PolyLine const *>( pC );
       return this->collision( C );
     }
-    if ( CurveType const CT{ curve_promote( this->type(), pC->type() ) }; CT == CurveType::POLYLINE )
+    if ( CurveType const CT = curve_promote( this->type(), pC->type() ); CT == CurveType::POLYLINE )
     {
       PolyLine const C( pC );
       return this->collision( C );
@@ -746,10 +770,10 @@ namespace G2lib
   {
     if ( pC->type() == CurveType::POLYLINE )
     {
-      PolyLine const & C{ *dynamic_cast<PolyLine const *>( pC ) };
+      PolyLine const & C = *dynamic_cast<PolyLine const *>( pC );
       return this->collision_ISO( offs, C, offs_C );
     }
-    if ( CurveType const CT{ curve_promote( this->type(), pC->type() ) }; CT == CurveType::POLYLINE )
+    if ( CurveType const CT = curve_promote( this->type(), pC->type() ); CT == CurveType::POLYLINE )
     {
       PolyLine const C( pC );
       return this->collision_ISO( offs, C, offs_C );
@@ -761,12 +785,12 @@ namespace G2lib
   {
     if ( pC->type() == CurveType::POLYLINE )
     {
-      PolyLine const & C{ *dynamic_cast<PolyLine const *>( pC ) };
+      PolyLine const & C = *dynamic_cast<PolyLine const *>( pC );
       this->intersect( C, ilist );
     }
     else
     {
-      if ( CurveType const CT{ curve_promote( this->type(), pC->type() ) }; CT == CurveType::POLYLINE )
+      if ( CurveType const CT = curve_promote( this->type(), pC->type() ); CT == CurveType::POLYLINE )
       {
         PolyLine const C( pC );
         this->intersect( C, ilist );
@@ -814,8 +838,8 @@ namespace G2lib
     real_type &     T,
     real_type &     DST ) const
   {
-    UTILS_ASSERT0( !m_polyline_list.empty(), "PolyLine::closest_point_ISO, empty list\n" );
-    integer   ipos{ 0 };
+    Utils::Check( !m_polyline_list.empty(), "PolyLine::closest_point_ISO, empty list\n" );
+    integer   ipos = 0;
     real_type X1, Y1, S1, T1, DST1;
 
     this->build_AABBtree();
@@ -826,7 +850,7 @@ namespace G2lib
       AABB_SET        candidateList;
       real_type const xy[2]{ x, y };
       m_aabb_tree.min_distance_candidates( xy, candidateList );
-      UTILS_ASSERT(
+      Utils::Check(
         !candidateList.empty(),
         "PolyLine::closest_point_ISO, empty candidate list, #{}\n{}\n",
         candidateList.size(),
@@ -848,7 +872,7 @@ namespace G2lib
     }
     else
     {
-      integer i{ 0 };
+      integer i = 0;
       for ( LineSegment const & LS : m_polyline_list )
       {
         LS.closest_point_ISO( x, y, X1, Y1, S1, T1, DST1 );
@@ -857,7 +881,7 @@ namespace G2lib
           DST  = DST1;
           X    = X1;
           Y    = Y1;
-          S    = m_s0[ipos] + S1;
+          S    = m_s0[i] + S1;
           T    = T1;
           ipos = i;
         }
@@ -882,7 +906,7 @@ namespace G2lib
     real_type & /* DST  */
   ) const
   {
-    UTILS_ERROR( "PolyLine::closest_point_ISO( ... offs ... ) not available!\n" );
+    Utils::Error( "PolyLine::closest_point_ISO( ... offs ... ) not available!\n" );
   }
 
   /*\
@@ -903,7 +927,7 @@ namespace G2lib
     for ( const auto & [fst, snd] : intersectList )
     {
       integer i{ fst };
-      UTILS_ASSERT_DEBUG(
+      Utils::Check(
         i >= 0 && i < static_cast<integer>( m_polyline_list.size() ),
         "PolyLine::collision( PL ) i={} out of range [0,{})\n",
         i,
@@ -911,7 +935,7 @@ namespace G2lib
       LineSegment const & LS1{ m_polyline_list[i] };
       for ( auto const & j : snd )
       {
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           j >= 0 && j < static_cast<integer>( PL.m_polyline_list.size() ),
           "PolyLine::collision( PL ) j={} out of range [0,{})\n",
           j,
@@ -926,7 +950,7 @@ namespace G2lib
 
   bool PolyLine::collision_ISO( real_type const offs, PolyLine const & CL, real_type const offs_CL ) const
   {
-    UTILS_ASSERT0(
+    Utils::Check(
       Utils::is_zero( offs ) && Utils::is_zero( offs_CL ),
       "PolyLine::collision( offs ... ) not available!\n" );
     return this->collision( CL );
@@ -942,8 +966,10 @@ namespace G2lib
 
   void PolyLine::intersect( PolyLine const & PL, vector<real_type> & ss0, vector<real_type> & ss1 ) const
   {
-    UTILS_ASSERT0( !m_polyline_list.empty(), "PolyLine::intersect, empty list\n" );
-    UTILS_ASSERT0( !PL.m_polyline_list.empty(), "PolyLine::intersect, empty secondary list\n" );
+    Utils::Check( !m_polyline_list.empty(), "PolyLine::intersect, empty list\n" );
+    Utils::Check( !PL.m_polyline_list.empty(), "PolyLine::intersect, empty secondary list\n" );
+    ss0.clear();
+    ss1.clear();
     if ( intersect_with_AABBtree )
     {
       build_AABBtree();
@@ -953,14 +979,14 @@ namespace G2lib
       for ( const auto & [fst, snd] : intersectList )
       {
         integer ipos0{ fst };
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           ipos0 < static_cast<integer>( m_polyline_list.size() ),
           "PolyLine::intersect, bad ipos0 = {}\n",
           ipos0 );
         LineSegment const & LS0 = m_polyline_list[ipos0];
         for ( auto const & ipos1 : snd )
         {
-          UTILS_ASSERT_DEBUG(
+          Utils::Check(
             ipos1 < static_cast<integer>( PL.m_polyline_list.size() ),
             "PolyLine::intersect, bad ipos1 = {}\n",
             ipos1 );
@@ -977,8 +1003,6 @@ namespace G2lib
     }
     else
     {
-      ss0.clear();
-      ss1.clear();
       integer ipos0{ 0 };
       for ( auto const & LS0 : m_polyline_list )
       {
@@ -1013,7 +1037,7 @@ namespace G2lib
     real_type const  offs_pl,
     IntersectList &  ilist ) const
   {
-    UTILS_ASSERT0(
+    Utils::Check(
       Utils::is_zero( offs ) && Utils::is_zero( offs_pl ),
       "PolyLine::intersect( offs ... ) not available!\n" );
     this->intersect( pl, ilist );
@@ -1022,9 +1046,7 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string PolyLine::info() const
-  {
-    return fmt::format( "PolyLine\n{}\n", *this );
-  }
+  { return fmt::format( "PolyLine\n{}\n", *this ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!

@@ -35,9 +35,6 @@
 
 namespace G2lib
 {
-
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
-
   using std::abs;
   using std::back_inserter;
   using std::copy;
@@ -46,22 +43,16 @@ namespace G2lib
   using std::vector;
 
   inline real_type power2( real_type const a )
-  {
-    return a * a;
-  }
+  { return a * a; }
 
   inline real_type power3( real_type const a )
-  {
-    return a * a * a;
-  }
+  { return a * a * a; }
 
   inline real_type power4( real_type const a )
   {
     real_type const a2 = a * a;
     return a2 * a2;
   }
-
-#endif
 
   /*\
    |    ____ ____            _           ____
@@ -119,7 +110,7 @@ namespace G2lib
 
   void G2solve2arc::set_tolerance( real_type const tol )
   {
-    UTILS_ASSERT( tol > 0 && tol <= 0.1, "G2solve2arc::set_tolerance, tolerance = {} must be in (0,0.1]\n", tol );
+    Utils::Check( tol > 0 && tol <= 0.1, "G2solve2arc::set_tolerance, tolerance = {} must be in (0,0.1]\n", tol );
     m_tolerance = tol;
   }
 
@@ -127,7 +118,7 @@ namespace G2lib
 
   void G2solve2arc::set_max_iter( int const miter )
   {
-    UTILS_ASSERT( miter > 0 && miter <= 1000, "G2solve2arc::set_max_iter( miter = {} ) must be in [1,1000]\n", miter );
+    Utils::Check( miter > 0 && miter <= 1000, "G2solve2arc::set_max_iter( miter = {} ) must be in [1,1000]\n", miter );
     m_max_iter = miter;
   }
 
@@ -363,7 +354,7 @@ namespace G2lib
 
   void G2solveCLC::set_tolerance( real_type const tol )
   {
-    UTILS_ASSERT( tol > 0 && tol <= 0.1, "G2solveCLC::set_tolerance, tolerance = {} must be in (0,0.1]\n", tol );
+    Utils::Check( tol > 0 && tol <= 0.1, "G2solveCLC::set_tolerance, tolerance = {} must be in (0,0.1]\n", tol );
     m_tolerance = tol;
   }
 
@@ -371,7 +362,7 @@ namespace G2lib
 
   void G2solveCLC::set_max_iter( int const miter )
   {
-    UTILS_ASSERT( miter > 0 && miter <= 1000, "G2solveCLC::set_max_iter ( miter = {} ) must be in [1,1000]\n", miter );
+    Utils::Check( miter > 0 && miter <= 1000, "G2solveCLC::set_max_iter ( miter = {} ) must be in [1,1000]\n", miter );
     m_max_iter = miter;
   }
 
@@ -463,7 +454,7 @@ namespace G2lib
 
   void G2solve3arc::set_tolerance( real_type const tol )
   {
-    UTILS_ASSERT( tol > 0 && tol <= 0.1, "G2solve3arc::set_tolerance, tolerance = {} must be in (0,0.1]\n", tol );
+    Utils::Check( tol > 0 && tol <= 0.1, "G2solve3arc::set_tolerance, tolerance = {} must be in (0,0.1]\n", tol );
     m_tolerance = tol;
   }
 
@@ -471,7 +462,7 @@ namespace G2lib
 
   void G2solve3arc::set_max_iter( int const miter )
   {
-    UTILS_ASSERT( miter > 0 && miter <= 1000, "G2solve3arc::set_max_iter ( miter = {} ) must be in [1,1000]\n", miter );
+    Utils::Check( miter > 0 && miter <= 1000, "G2solve3arc::set_max_iter ( miter = {} ) must be in [1,1000]\n", miter );
     m_max_iter = miter;
   }
 

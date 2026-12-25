@@ -22,6 +22,8 @@
 
 #include <cfloat>
 #include <limits>
+#include <set>
+#include <utility>
 
 #ifdef __GNUC__
 #pragma GCC diagnostic push
@@ -48,7 +50,7 @@ namespace G2lib
     GenericContainer::vec_real_type const & x = gc.get_map_vec_real( "x", where );
     GenericContainer::vec_real_type const & y = gc.get_map_vec_real( "y", where );
     integer const                           n{ static_cast<integer>( x.size() ) };
-    UTILS_ASSERT(
+    Utils::Check(
       n == static_cast<integer>( y.size() ),
       "BiarcList[{}]::setup( gc ) (size(x)={}) != (size(y)={})\n",
       this->name(),
@@ -58,7 +60,7 @@ namespace G2lib
     if ( gc.exists( "theta" ) )
     {
       GenericContainer::vec_real_type const & theta = gc.get_map_vec_real( "theta", where );
-      UTILS_ASSERT(
+      Utils::Check(
         n == static_cast<integer>( theta.size() ),
         "BiarcList[{}]::setup( gc ) (size(x)={}) != (size(θ)={})\n",
         this->name(),
@@ -70,7 +72,7 @@ namespace G2lib
     {
       ok = this->build_G1( n, x.data(), y.data() );
     }
-    UTILS_ASSERT( ok, "BiarcList[{}]::setup( gc ) failed\n", this->name() );
+    Utils::Check( ok, "BiarcList[{}]::setup( gc ) failed\n", this->name() );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -103,25 +105,15 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void BiarcList::build( ClothoidCurve const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidCurve to BiarcList\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidCurve to BiarcList\n" ); }
   void BiarcList::build( PolyLine const & )
-  {
-    UTILS_ERROR( "cannot convert from PolyLine to BiarcList\n" );
-  }
+  { Utils::Error( "cannot convert from PolyLine to BiarcList\n" ); }
   void BiarcList::build( ClothoidList const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidList to BiarcList\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidList to BiarcList\n" ); }
   void BiarcList::build( Dubins const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins to BiarcList\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins to BiarcList\n" ); }
   void BiarcList::build( Dubins3p const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins3p to BiarcList\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins3p to BiarcList\n" ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -135,21 +127,13 @@ namespace G2lib
   \*/
 
   BiarcList::BiarcList( LineSegment const & LS ) : BaseCurve( LS.name() )
-  {
-    this->build( LS );
-  }
+  { this->build( LS ); }
   BiarcList::BiarcList( CircleArc const & C ) : BaseCurve( C.name() )
-  {
-    this->build( C );
-  }
+  { this->build( C ); }
   BiarcList::BiarcList( Biarc const & C ) : BaseCurve( C.name() )
-  {
-    this->build( C );
-  }
+  { this->build( C ); }
   BiarcList::BiarcList( PolyLine const & pl ) : BaseCurve( pl.name() )
-  {
-    this->build( pl );
-  }
+  { this->build( pl ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -180,7 +164,7 @@ namespace G2lib
         G2LIB_DEBUG_MESSAGE( "to -> BiarcList\n" );
         this->copy( *dynamic_cast<BiarcList const *>( pC ) );
         break;
-      default: UTILS_ERROR( "BiarcList constructor cannot convert from: {}\n", pC->type_name() );
+      default: Utils::Error( "BiarcList constructor cannot convert from: {}\n", pC->type_name() );
     }
   }
 
@@ -199,6 +183,7 @@ namespace G2lib
 
   void BiarcList::copy( BiarcList const & L )
   {
+    if ( &L == this ) return;  // self copy: init() would destroy the data
     this->init();
     m_biarc_list.reserve( L.m_biarc_list.size() );
     std::copy( L.m_biarc_list.begin(), L.m_biarc_list.end(), back_inserter( m_biarc_list ) );
@@ -246,15 +231,9 @@ namespace G2lib
 
   void BiarcList::push_back( LineSegment const & c )
   {
-    if ( m_biarc_list.empty() )
-    {
-      m_s0.emplace_back( 0 );
-      m_s0.emplace_back( c.length() );
-    }
-    else
-    {
-      m_s0.emplace_back( m_s0.back() + c.length() );
-    }
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
+    m_s0.emplace_back( m_s0.back() + c.length() );
     Biarc const tmp( &c );
     m_biarc_list.push_back( tmp );
   }
@@ -263,15 +242,9 @@ namespace G2lib
 
   void BiarcList::push_back( CircleArc const & c )
   {
-    if ( m_biarc_list.empty() )
-    {
-      m_s0.emplace_back( 0 );
-      m_s0.emplace_back( c.length() );
-    }
-    else
-    {
-      m_s0.emplace_back( m_s0.back() + c.length() );
-    }
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
+    m_s0.emplace_back( m_s0.back() + c.length() );
     Biarc const tmp( &c );
     m_biarc_list.push_back( tmp );
   }
@@ -280,15 +253,9 @@ namespace G2lib
 
   void BiarcList::push_back( Biarc const & c )
   {
-    if ( m_biarc_list.empty() )
-    {
-      m_s0.emplace_back( 0 );
-      m_s0.emplace_back( c.length() );
-    }
-    else
-    {
-      m_s0.emplace_back( m_s0.back() + c.length() );
-    }
+    this->reset_aabb();
+    if ( m_s0.empty() ) m_s0.emplace_back( 0 );
+    m_s0.emplace_back( m_s0.back() + c.length() );
     m_biarc_list.push_back( c );
   }
 
@@ -296,6 +263,8 @@ namespace G2lib
 
   void BiarcList::push_back( PolyLine const & c )
   {
+    this->reset_aabb();
+    if ( c.m_polyline_list.empty() ) return;
     m_s0.reserve( m_s0.size() + c.m_polyline_list.size() + 1 );
     m_biarc_list.reserve( m_biarc_list.size() + c.m_polyline_list.size() );
 
@@ -313,7 +282,7 @@ namespace G2lib
 
   void BiarcList::push_back_G1( real_type const x1, real_type const y1, real_type const theta1 )
   {
-    UTILS_ASSERT0( !m_biarc_list.empty(), "BiarcList::push_back_G1(...) empty list!\n" );
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::push_back_G1(...) empty list!\n" );
     Biarc           c{ "BiarcList::push_back_G1 temporary c" };
     real_type const x0{ m_biarc_list.back().x_end() };
     real_type const y0{ m_biarc_list.back().y_end() };
@@ -341,7 +310,7 @@ namespace G2lib
 
   bool BiarcList::build_G1( integer const n, real_type const x[], real_type const y[], real_type const theta[] )
   {
-    UTILS_ASSERT0( n > 1, "BiarcList::build_G1, at least 2 points are necessary\n" );
+    Utils::Check( n > 1, "BiarcList::build_G1, at least 2 points are necessary\n" );
     init();
     reserve( n - 1 );
     Biarc c{ "BiarcList::build_G1 temporary c" };
@@ -373,27 +342,26 @@ namespace G2lib
 
   Biarc const & BiarcList::get( integer const idx ) const
   {
-    UTILS_ASSERT( !m_biarc_list.empty(), "BiarcList::get( {} ) empty list\n", idx );
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::get( {} ) empty list\n", idx );
     try
     {
       return m_biarc_list.at( idx );
     }
     catch ( std::exception & exc )
     {
-      UTILS_ERROR( "BiarcList::get( {} ): {}\n", idx, exc.what() );
+      Utils::Error( "BiarcList::get( {} ): {}\n", idx, exc.what() );
     }
     catch ( ... )
     {
-      UTILS_ERROR( "BiarcList::get( {} ): unknown error\n", idx );
+      Utils::Error( "BiarcList::get( {} ): unknown error\n", idx );
     }
+    return m_biarc_list.front();  // to stop warning
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   Biarc const & BiarcList::get_at_s( real_type s ) const
-  {
-    return this->get( find_at_s( s ) );
-  }
+  { return this->get( find_at_s( s ) ); }
 
   /*\
    |   _                  _   _
@@ -405,9 +373,7 @@ namespace G2lib
   \*/
 
   real_type BiarcList::length() const
-  {
-    return m_s0.back() - m_s0.front();
-  }
+  { return m_s0.back() - m_s0.front(); }
 
   real_type BiarcList::length_ISO( real_type const offs ) const
   {
@@ -492,32 +458,10 @@ namespace G2lib
     xmax = ymax = -xmin;
     for ( auto const & t : tvec )
     {
-      // - - - - - - - - - - - - - - - - - - - -
-      if ( t.x1() < xmin )
-        xmin = t.x1();
-      else if ( t.x1() > xmax )
-        xmax = t.x1();
-      if ( t.x2() < xmin )
-        xmin = t.x2();
-      else if ( t.x2() > xmax )
-        xmax = t.x2();
-      if ( t.x3() < xmin )
-        xmin = t.x3();
-      else if ( t.x3() > xmax )
-        xmax = t.x3();
-      // - - - - - - - - - - - - - - - - - - - -
-      if ( t.y1() < ymin )
-        ymin = t.y1();
-      else if ( t.y1() > ymax )
-        ymax = t.y1();
-      if ( t.y2() < ymin )
-        ymin = t.y2();
-      else if ( t.y2() > ymax )
-        ymax = t.y2();
-      if ( t.y3() < ymin )
-        ymin = t.y3();
-      else if ( t.y3() > ymax )
-        ymax = t.y3();
+      xmin = std::min( { xmin, t.x1(), t.x2(), t.x3() } );
+      xmax = std::max( { xmax, t.x1(), t.x2(), t.x3() } );
+      ymin = std::min( { ymin, t.y1(), t.y2(), t.y3() } );
+      ymax = std::max( { ymax, t.y1(), t.y2(), t.y3() } );
     }
   }
 
@@ -933,6 +877,7 @@ namespace G2lib
 
   void BiarcList::translate( real_type const tx, real_type const ty )
   {
+    this->reset_aabb();
     for ( auto & B : m_biarc_list ) B.translate( tx, ty );
   }
 
@@ -940,6 +885,7 @@ namespace G2lib
 
   void BiarcList::rotate( real_type const angle, real_type const cx, real_type const cy )
   {
+    this->reset_aabb();
     for ( auto & B : m_biarc_list ) B.rotate( angle, cx, cy );
   }
 
@@ -947,6 +893,8 @@ namespace G2lib
 
   void BiarcList::scale( real_type const sfactor )
   {
+    this->reset_aabb();
+    if ( m_biarc_list.empty() ) return;
     auto      ic{ m_biarc_list.begin() };
     real_type newx0{ ic->x_begin() };
     real_type newy0{ ic->y_begin() };
@@ -965,6 +913,8 @@ namespace G2lib
 
   void BiarcList::reverse()
   {
+    this->reset_aabb();
+    if ( m_biarc_list.empty() ) return;
     std::reverse( m_biarc_list.begin(), m_biarc_list.end() );
     auto ic = m_biarc_list.begin();
     ic->reverse();
@@ -987,6 +937,7 @@ namespace G2lib
 
   void BiarcList::change_origin( real_type newx0, real_type newy0 )
   {
+    this->reset_aabb();
     for ( auto & B : m_biarc_list )
     {
       B.change_origin( newx0, newy0 );
@@ -999,7 +950,9 @@ namespace G2lib
 
   void BiarcList::trim( real_type s_begin, real_type s_end )
   {
-    UTILS_ASSERT(
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::trim, empty list\n" );
+    this->reset_aabb();
+    Utils::Check(
       s_begin >= m_s0.front() && s_end <= m_s0.back() && s_end > s_begin,
       "BiarcList::trim( s_begin={}, s_end={} ) bad range, must be in [ {}, {} ]\n",
       s_begin,
@@ -1008,21 +961,29 @@ namespace G2lib
       m_s0.back() );
 
     auto const i_begin = find_at_s( s_begin );
-    auto const i_end   = find_at_s( s_end );
-    if ( i_begin == i_end ) { m_biarc_list[i_begin].trim( s_begin - m_s0[i_begin], s_end - m_s0[i_begin] ); }
+    auto       i_end   = find_at_s( s_end );
+    // s_end exactly on an interior node k: find_at_s returns the biarc k that starts there,
+    // the last biarc to keep is k-1 (taken whole, a zero-length piece cannot be trimmed)
+    if ( i_end > i_begin && s_end <= m_s0[i_end] ) --i_end;
+    // a piece is trimmed only if it is a proper part of the biarc
+    auto trim_piece = [this]( integer const idx, real_type const a, real_type const b )
+    {
+      Biarc & B{ m_biarc_list[idx] };
+      if ( a > 0 || b < B.length() ) B.trim( a, std::min( b, B.length() ) );
+    };
+    if ( i_begin == i_end ) { trim_piece( i_begin, s_begin - m_s0[i_begin], s_end - m_s0[i_begin] ); }
     else
     {
-      m_biarc_list[i_begin].trim( s_begin - m_s0[i_begin], m_s0[i_begin + 1] - m_s0[i_begin] );
-      m_biarc_list[i_end].trim( 0, s_end - m_s0[i_end] );
+      trim_piece( i_begin, s_begin - m_s0[i_begin], m_biarc_list[i_begin].length() );
+      trim_piece( i_end, 0, s_end - m_s0[i_end] );
     }
     m_biarc_list.erase( m_biarc_list.begin() + i_end + 1, m_biarc_list.end() );
     m_biarc_list.erase( m_biarc_list.begin(), m_biarc_list.begin() + i_begin );
     if ( m_biarc_list.back().length() <= machepsi100 ) m_biarc_list.pop_back();
-    auto ic = m_biarc_list.begin();
+    // recompute the abscissa of ALL the nodes: m_s0[k+1] = m_s0[k] + length of biarc k
     m_s0.resize( m_biarc_list.size() + 1 );
     m_s0[0] = 0;
-    size_t k{ 0 };
-    for ( ++ic; ic != m_biarc_list.end(); ++ic, ++k ) m_s0[k + 1] = m_s0[k] + ic->length();
+    for ( size_t k{ 0 }; k < m_biarc_list.size(); ++k ) m_s0[k + 1] = m_s0[k] + m_biarc_list[k].length();
     this->reset_last_interval();
   }
 
@@ -1034,7 +995,6 @@ namespace G2lib
    | /_/   \_\/_/   \_\____/|____/ \__|_|  \___|\___|
   \*/
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   void BiarcList::build_AABBtree_ISO( real_type const offs, real_type const max_angle, real_type const max_size ) const
   {
 #ifdef CLOTHOIDS_USE_THREADS
@@ -1046,6 +1006,8 @@ namespace G2lib
       Utils::is_zero( max_size - m_aabb_max_size ) )
       return;
 
+    m_aabb_done = false;
+    m_aabb_triangles.clear();  // bb_triangles_ISO only appends
     bb_triangles_ISO( offs, m_aabb_triangles, max_angle, max_size, 0 );
 
     integer       ipos{ 0 };
@@ -1066,7 +1028,6 @@ namespace G2lib
     m_aabb_max_angle = max_angle;
     m_aabb_max_size  = max_size;
   }
-#endif
 
   /*\
    |   _       _                          _
@@ -1116,6 +1077,12 @@ namespace G2lib
 
   bool BiarcList::collision_ISO( real_type const offs, BiarcList const & BL, real_type const offs_C ) const
   {
+    if ( this == &BL )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      BiarcList const tmp( BL );
+      return this->collision_ISO( offs, tmp, offs_C );
+    }
     this->build_AABBtree_ISO( offs );
     BL.build_AABBtree_ISO( offs_C );
     AABB_MAP intersectList;
@@ -1123,7 +1090,7 @@ namespace G2lib
     for ( const auto & [fst, snd] : intersectList )
     {
       integer i{ fst };
-      UTILS_ASSERT_DEBUG(
+      Utils::Check(
         i >= 0 && i < static_cast<integer>( m_aabb_triangles.size() ),
         "BiarcList::collision_ISO( offs={}, BL, offs_BL={} ) i={} out of range [0,{})\n",
         offs,
@@ -1134,7 +1101,7 @@ namespace G2lib
       Biarc const &      BA1{ m_biarc_list.at( T1.Icurve() ) };
       for ( auto const & j : snd )
       {
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           j >= 0 && j < static_cast<integer>( BL.m_aabb_triangles.size() ),
           "BiarcList::collision_ISO( offs={}, BL, offs_BL={} ) j={} out of range [0,{})\n",
           offs,
@@ -1164,16 +1131,23 @@ namespace G2lib
     real_type const   offs_BL,
     IntersectList &   ilist ) const
   {
-    if ( intersect_with_AABBtree )
+    if ( intersect_with_AABBtree && this == &BL )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      BiarcList const tmp( BL );
+      this->intersect_ISO( offs, tmp, offs_BL, ilist );
+    }
+    else if ( intersect_with_AABBtree )
     {
       this->build_AABBtree_ISO( offs );
       BL.build_AABBtree_ISO( offs_BL );
       AABB_MAP intersectList;
       m_aabb_tree.intersect_and_refine( BL.m_aabb_tree, intersectList );
+      std::set<std::pair<integer, integer>> done_pairs;
       for ( const auto & [fst, snd] : intersectList )
       {
         integer i{ fst };
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           i >= 0 && i < static_cast<integer>( m_aabb_triangles.size() ),
           "BiarcList::intersect_ISO( offs={}, BL, offs_BL={}, ilist ) i={} out of range [0,{})\n",
           offs,
@@ -1185,7 +1159,7 @@ namespace G2lib
 
         for ( integer j : snd )
         {
-          UTILS_ASSERT_DEBUG(
+          Utils::Check(
             j >= 0 && j < static_cast<integer>( BL.m_aabb_triangles.size() ),
             "BiarcList::intersect_ISO( offs={}, BL, offs_BL={}, ilist ) j={} out of range [0,{})\n",
             offs,
@@ -1195,13 +1169,17 @@ namespace G2lib
           Triangle2D const & T2{ BL.m_aabb_triangles.at( j ) };
           Biarc const &      BA2{ BL.m_biarc_list.at( T2.Icurve() ) };
 
+          // the whole biarc/biarc intersection is computed: do it once for every couple
+          // of biarcs (several couples of triangles belong to the same couple of biarcs)
+          if ( !done_pairs.emplace( T1.Icurve(), T2.Icurve() ).second ) continue;
+
           IntersectList ilist1;
           BA1.intersect_ISO( offs, BA2, offs_BL, ilist1 );
 
-          for ( const auto & [fst, snd] : ilist1 )
+          for ( const auto & [intersection_s1, intersection_s2] : ilist1 )
           {
-            real_type ss1 = fst + m_s0.at( T1.Icurve() );
-            real_type ss2 = snd + BL.m_s0.at( T2.Icurve() );
+            real_type ss1 = intersection_s1 + m_s0.at( T1.Icurve() );
+            real_type ss2 = intersection_s2 + BL.m_s0.at( T2.Icurve() );
             ilist.emplace_back( ss1, ss2 );
           }
         }
@@ -1209,27 +1187,26 @@ namespace G2lib
     }
     else
     {
-      bb_triangles_ISO( offs, m_aabb_triangles, Utils::m_pi / 18, 1e100, 0 );
-      BL.bb_triangles_ISO( offs_BL, BL.m_aabb_triangles, Utils::m_pi / 18, 1e100, 0 );
-
-      for ( Triangle2D const & T1 : m_aabb_triangles )
+      // no triangles needed: every couple of biarcs is intersected once
+      // (the triangles of the same biarc would give the same intersections again)
+      integer i1{ 0 };
+      for ( Biarc const & BA1 : m_biarc_list )
       {
-        Biarc const & BA1 = m_biarc_list.at( T1.Icurve() );
-
-        for ( Triangle2D const & T2 : BL.m_aabb_triangles )
+        integer i2{ 0 };
+        for ( Biarc const & BA2 : BL.m_biarc_list )
         {
-          Biarc const & BA2 = BL.m_biarc_list.at( T2.Icurve() );
-
           IntersectList ilist1;
           BA1.intersect_ISO( offs, BA2, offs_BL, ilist1 );
 
           for ( const auto & [fst, snd] : ilist1 )
           {
-            real_type ss1{ fst + m_s0.at( T1.Icurve() ) };
-            real_type ss2{ snd + BL.m_s0.at( T2.Icurve() ) };
+            real_type ss1{ fst + m_s0.at( i1 ) };
+            real_type ss2{ snd + BL.m_s0.at( i2 ) };
             ilist.emplace_back( ss1, ss2 );
           }
+          ++i2;
         }
+        ++i1;
       }
     }
   }
@@ -1303,13 +1280,17 @@ namespace G2lib
 
     integer icurve{ 0 };
     DST = Utils::Inf<real_type>();
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::closest_point_internal, empty list\n" );
+    // outputs are always set (start of the curve), also if no triangle improves DST (e.g. NaN input)
+    s = m_s0.front();
+    m_biarc_list.front().eval_ISO( 0, offs, x, y );
 
     if ( m_aabb_tree.num_tree_nodes() > G2LIB_AABB_MIN_NODES && intersect_with_AABBtree )
     {
       AABB_SET        candidateList;
       real_type const xy[2]{ qx, qy };
       m_aabb_tree.min_distance_candidates( xy, candidateList );
-      UTILS_ASSERT0( !candidateList.empty(), "BiarcList::closest_point_internal no candidate\n" );
+      Utils::Check( !candidateList.empty(), "BiarcList::closest_point_internal no candidate\n" );
       for ( integer const ipos : candidateList )
       {
         Triangle2D const & T{ m_aabb_triangles.at( ipos ) };
@@ -1371,7 +1352,7 @@ namespace G2lib
     m_biarc_list.at( icurve ).nor_ISO( s - m_s0.at( icurve ), nx, ny );
     real_type const qxx{ qx - x };
     real_type const qyy{ qy - y };
-    t = qxx * nx + qyy * ny - offs;  // signed distance
+    t = qxx * nx + qyy * ny + offs;  // signed distance from the base curve (P = C(s)+N(s)t)
     real_type const pt{ abs( qxx * ny - qyy * nx ) };
     G2LIB_DEBUG_MESSAGE(
       "BiarcList::closest_point_ISO\n"
@@ -1379,7 +1360,7 @@ namespace G2lib
       DST,
       hypot( qxx, qyy ),
       pt );
-    return pt > GLIB2_TOL_ANGLE * hypot( qxx, qyy ) ? -( icurve + 1 ) : icurve;
+    return pt > TOL_ANGLE * hypot( qxx, qyy ) ? -( icurve + 1 ) : icurve;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1392,9 +1373,7 @@ namespace G2lib
     real_type &     s,
     real_type &     t,
     real_type &     dst ) const
-  {
-    return closest_point_ISO( qx, qy, 0, x, y, s, t, dst );
-  }
+  { return closest_point_ISO( qx, qy, 0, x, y, s, t, dst ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1403,6 +1382,7 @@ namespace G2lib
 
   void BiarcList::get_STK( real_type s[], real_type theta[], real_type kappa[] ) const
   {
+    if ( m_biarc_list.empty() ) return;  // nothing to export
     auto      ic{ m_biarc_list.begin() };
     integer   k{ 0 };
     real_type ss{ 0 };
@@ -1425,6 +1405,7 @@ namespace G2lib
 
   void BiarcList::get_XY( real_type x[], real_type y[] ) const
   {
+    if ( m_biarc_list.empty() ) return;  // nothing to export
     auto    ic{ m_biarc_list.begin() };
     integer k{ 0 };
     while ( ic != m_biarc_list.end() )
@@ -1443,7 +1424,7 @@ namespace G2lib
 
   integer BiarcList::findST1( real_type const x, real_type const y, real_type & s, real_type & t ) const
   {
-    UTILS_ASSERT0( !m_biarc_list.empty(), "BiarcList::findST, empty list\n" );
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::findST, empty list\n" );
     auto ic{ m_biarc_list.begin() };
     auto is{ m_s0.begin() };
 
@@ -1485,8 +1466,8 @@ namespace G2lib
     real_type &     s,
     real_type &     t ) const
   {
-    UTILS_ASSERT0( !m_biarc_list.empty(), "BiarcList::findST, empty list\n" );
-    UTILS_ASSERT(
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::findST, empty list\n" );
+    Utils::Check(
       ibegin >= 0 && ibegin <= iend && iend < static_cast<integer>( m_biarc_list.size() ),
       "BiarcList::findST( ibegin={}, iend={}, x, y, s, t )\n"
       "bad range not in [0,{}]\n",
@@ -1516,9 +1497,7 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string BiarcList::info() const
-  {
-    return fmt::format( "BiarcList\n{}\n", *this );
-  }
+  { return fmt::format( "BiarcList\n{}\n", *this ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!

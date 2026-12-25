@@ -55,7 +55,7 @@ namespace G2lib
     real_type const x1     = gc.get_map_number( "x1", where );
     real_type const y1     = gc.get_map_number( "y1", where );
     bool const      ok     = this->build_G1( x0, y0, theta0, x1, y1 );
-    UTILS_ASSERT( ok, "CircleArc[{}]::setup( gc ) failed\n", this->name() );
+    Utils::Check( ok, "CircleArc[{}]::setup( gc ) failed\n", this->name() );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -74,33 +74,19 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   void CircleArc::build( Biarc const & )
-  {
-    UTILS_ERROR( "cannot convert from Biarc to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from Biarc to CircleArc\n" ); }
   void CircleArc::build( ClothoidCurve const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidCurve to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidCurve to CircleArc\n" ); }
   void CircleArc::build( PolyLine const & )
-  {
-    UTILS_ERROR( "cannot convert from PolyLine to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from PolyLine to CircleArc\n" ); }
   void CircleArc::build( BiarcList const & )
-  {
-    UTILS_ERROR( "cannot convert from BiarcList to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from BiarcList to CircleArc\n" ); }
   void CircleArc::build( ClothoidList const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidList to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidList to CircleArc\n" ); }
   void CircleArc::build( Dubins const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins to CircleArc\n" ); }
   void CircleArc::build( Dubins3p const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins3p to CircleArc\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins3p to CircleArc\n" ); }
 
   /*\
    |    ____ _          _         _
@@ -124,7 +110,7 @@ namespace G2lib
         G2LIB_DEBUG_MESSAGE( "to -> CircleArc\n" );
         *this = *dynamic_cast<CircleArc const *>( pC );
         break;
-      default: UTILS_ERROR( "CircleArc constructor cannot convert from: {}\n", pC->type_name() );
+      default: Utils::Error( "CircleArc constructor cannot convert from: {}\n", pC->type_name() );
     }
   }
 
@@ -143,12 +129,20 @@ namespace G2lib
 
     if ( d > 0 )
     {
-      real_type const th = atan2( dy, dx ) - theta0;
-      m_x0               = x0;
-      m_y0               = y0;
-      m_theta0           = theta0;
-      m_k                = 2 * sin( th ) / d;
-      m_L                = d / Sinc( th );
+      // the chord/tangent angle must be in [-pi,pi] so that the arc is shorter than a full circle
+      // (Sinc(th) > 0 and L > 0); outside this range 2*sin(th)/d and d/Sinc(th) give a wrong arc
+      real_type th = atan2( dy, dx ) - theta0;
+      rangeSymm( th );
+      real_type const sinc_th{ Sinc( th ) };
+      // th = +-pi: the end point is on the tangent line behind the start point, no circle exists
+      if ( !( sinc_th > machepsi100 ) ) return false;
+      m_x0     = x0;
+      m_y0     = y0;
+      m_theta0 = theta0;
+      m_c0     = cos( theta0 );
+      m_s0     = sin( theta0 );
+      m_k      = 2 * sin( th ) / d;
+      m_L      = d / sinc_th;
       return true;
     }
     return false;
@@ -212,19 +206,13 @@ namespace G2lib
   }
 
   real_type CircleArc::X_D( real_type const s ) const
-  {
-    return cos( m_theta0 + s * m_k );
-  }
+  { return cos( m_theta0 + s * m_k ); }
 
   real_type CircleArc::X_DD( real_type const s ) const
-  {
-    return -m_k * sin( m_theta0 + s * m_k );
-  }
+  { return -m_k * sin( m_theta0 + s * m_k ); }
 
   real_type CircleArc::X_DDD( real_type const s ) const
-  {
-    return -( m_k * m_k ) * cos( m_theta0 + s * m_k );
-  }
+  { return -( m_k * m_k ) * cos( m_theta0 + s * m_k ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -235,19 +223,13 @@ namespace G2lib
   }
 
   real_type CircleArc::Y_D( real_type const s ) const
-  {
-    return sin( m_theta0 + s * m_k );
-  }
+  { return sin( m_theta0 + s * m_k ); }
 
   real_type CircleArc::Y_DD( real_type const s ) const
-  {
-    return m_k * cos( m_theta0 + s * m_k );
-  }
+  { return m_k * cos( m_theta0 + s * m_k ); }
 
   real_type CircleArc::Y_DDD( real_type const s ) const
-  {
-    return -( m_k * m_k ) * sin( m_theta0 + s * m_k );
-  }
+  { return -( m_k * m_k ) * sin( m_theta0 + s * m_k ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -332,7 +314,7 @@ namespace G2lib
 
   void CircleArc::trim( real_type const s_begin, real_type const s_end )
   {
-    UTILS_ASSERT( s_end > s_begin, "CircleArc::trim( begin={}, s_end={} ) s_end must be > s_begin\n", s_begin, s_end );
+    Utils::Check( s_end > s_begin, "CircleArc::trim( begin={}, s_end={} ) s_end must be > s_begin\n", s_begin, s_end );
     real_type x, y;
     eval( s_begin, x, y );
     m_theta0 += s_begin * m_k;
@@ -403,7 +385,9 @@ namespace G2lib
     m_x0 = new_x0;
     m_y0 = new_y0;
     m_theta0 += m_k * s0;
-    m_L = newL;
+    m_c0 = cos( m_theta0 );  // keep the cached cos/sin of theta0 in sync
+    m_s0 = sin( m_theta0 );
+    m_L  = newL;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -464,20 +448,33 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  // number of equal triangles needed to cover an arc sweeping `angle` (>= 0) of length `len` (>= 0) with
+  // triangles sweeping at most max_angle and having arc length at most max_size
+  static integer bb_triangles_number( real_type const angle, real_type const len, real_type max_angle, real_type const max_size )
+  {
+    // tan(dtheta/2) is not defined for dtheta >= pi: the triangle of an arc approaches a strip as dtheta -> pi
+    real_type const max_angle_allowed{ 0.9 * Utils::m_pi };
+    if ( !( max_angle < max_angle_allowed ) ) max_angle = max_angle_allowed;
+    real_type const n_angle{ angle / max_angle };
+    real_type const n_size{ len / max_size };
+    real_type       n{ n_angle > n_size ? n_angle : n_size };
+    if ( n > 1e6 ) n = 1e6;  // guard against degenerate (zero) limits
+    return n > 1 ? static_cast<integer>( ceil( n ) ) : 1;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   void CircleArc::bb_triangles(
     vector<Triangle2D> & tvec,
     real_type const      max_angle,
     real_type const      max_size,
     integer const        icurve ) const
   {
-    real_type dtheta{ abs( min( m_L, max_size ) * m_k ) };
-    integer   n{ 1 };
-    if ( dtheta > max_angle )
-    {
-      n = static_cast<integer>( ceil( dtheta / max_angle ) );
-      dtheta /= n;
-    }
-    real_type tg{ tan( dtheta / 2 ) / 2 };
+    // the arc is split in n pieces each of them sweeping at most max_angle and of length at most max_size
+    real_type const angle{ abs( m_L * m_k ) };
+    integer const   n{ bb_triangles_number( angle, m_L, max_angle, max_size ) };
+    real_type const dtheta{ angle / n };
+    real_type       tg{ tan( dtheta / 2 ) / 2 };
     if ( m_k < 0 ) tg = -tg;
     tvec.reserve( static_cast<size_t>( n ) );
     real_type       xx0{ m_x0 };
@@ -509,18 +506,19 @@ namespace G2lib
     real_type const      max_size,
     integer const        icurve ) const
   {
-    real_type const scale{ 1 + m_k * offs };
-    real_type       dtheta{ abs( min( m_L, max_size / scale ) * m_k ) };
-    integer         n{ 1 };
-    if ( dtheta > max_angle )
-    {
-      n = static_cast<integer>( ceil( dtheta / max_angle ) );
-      dtheta /= n;
-    }
+    // speed of the offset curve P + offs*n (the offset arc is an arc of the same angle, radius R - offs)
+    real_type const scale{ abs( 1 - m_k * offs ) };
+    // the offset arc has the same sweep angle and length m_L*scale: split it in n pieces each of them
+    // sweeping at most max_angle and of length at most max_size
+    real_type const angle{ abs( m_L * m_k ) };
+    integer const   n{ bb_triangles_number( angle, m_L * scale, max_angle, max_size ) };
+    real_type const dtheta{ angle / n };
     tvec.reserve( static_cast<size_t>( n ) );
     real_type const ds{ m_L / n };
     real_type       ss{ ds };
-    real_type       tg{ scale * tan( dtheta / 2 ) / 2 };
+    // the chord is computed from the offset points, hence it is already scaled by the offset:
+    // the apex height is (chord/2)*tan(dtheta/2) as for offs = 0 (it must not be scaled again)
+    real_type tg{ tan( dtheta / 2 ) / 2 };
     if ( m_k < 0 ) tg = -tg;
     real_type xx0, yy0;
     eval_ISO( 0, offs, xx0, yy0 );
@@ -591,19 +589,47 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  //!
+  //! The offset curve P(s) + offs*n(s) of a circle arc has velocity sc*t(s), sc = 1 - offs*k, and it lies
+  //! on the circle through P(0)+offs*n(0), tangent to t(0), with curvature kc = k/sc (sc = 1, kc = k
+  //! without offset).  intersectCircleCircle_unreduced gives the arclength u in (-period/2, period/2] of a
+  //! point on this circle, accurate near 0; the parameter of the arc is s = u/sc with u defined modulo the
+  //! period.  u, u - period and u + period are tried and every s in [-eps, L+eps] is returned (at most one
+  //! for an arc shorter than a turn).  With u reduced to [0,period], as intersectCircleCircle does, a
+  //! crossing at s = 0 came back as u ~ period and was rejected.
+  //!
+  static integer arc_params_in_range(
+    real_type const u,
+    real_type const sc,
+    real_type const kc,
+    real_type const L,
+    real_type const eps,
+    real_type       s[3] )
+  {
+    real_type const len{ Utils::m_2pi / ( machepsi + abs( kc ) ) };  // same period used by intersectCircleCircle
+    integer         n{ 0 };
+    for ( real_type const uu : { u, u - len, u + len } )
+    {
+      real_type const ss{ uu / sc };
+      if ( ss >= -eps && ss <= L + eps ) s[n++] = ss;
+    }
+    return n;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   bool CircleArc::collision( CircleArc const & C ) const
   {
     real_type       s1[2], s2[2];
-    integer const   ni{ intersectCircleCircle( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s1, s2 ) };
+    integer const   ni{ intersectCircleCircle_unreduced( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s1, s2 ) };
     real_type const eps1{ machepsi100 * m_L };
     real_type const eps2{ machepsi100 * C.m_L };
-    real_type const L0 = m_L + eps1;
-    real_type const L1 = C.m_L + eps2;
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      bool ok1 = s1[i] >= -eps1 && s1[i] <= L0;
-      bool ok2 = s2[i] >= -eps2 && s2[i] <= L1;
-      if ( ok1 && ok2 ) return true;
+      real_type t1[3], t2[3];
+      if ( arc_params_in_range( s1[i], 1, m_k, m_L, eps1, t1 ) > 0 &&
+           arc_params_in_range( s2[i], 1, C.m_k, C.m_L, eps2, t2 ) > 0 )
+        return true;
     }
     return false;
   }
@@ -628,16 +654,20 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   bool CircleArc::collision_ISO( real_type const offs, CircleArc const & C, real_type const offs_C ) const
   {
     real_type       s1[2], s2[2];
-    real_type const sc1 = 1 + m_k * offs;
-    real_type const sc2 = 1 + C.m_k * offs_C;
-    integer const   ni  = intersectCircleCircle(
+    real_type const sc1 = 1 - m_k * offs;
+    real_type const sc2 = 1 - C.m_k * offs_C;
+    // an offset arc with sc = 0 collapses to a point: no (transversal) intersection is computed
+    if ( sc1 == 0 || sc2 == 0 ) return false;
+    integer const ni = intersectCircleCircle_unreduced(
       this->X_ISO( 0, offs ),
       this->Y_ISO( 0, offs ),
       m_theta0,
-      m_k / sc2,
+      m_k / sc1,
       C.X_ISO( 0, offs_C ),
       C.Y_ISO( 0, offs_C ),
       C.m_theta0,
@@ -648,9 +678,10 @@ namespace G2lib
     real_type const eps2{ machepsi100 * C.m_L };
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type const ss1{ s1[i] / sc1 };
-      real_type const ss2{ s2[i] / sc2 };
-      if ( ss1 >= -eps1 && ss1 <= m_L + eps1 && ss2 >= -eps2 && ss2 <= C.m_L + eps2 ) return true;
+      real_type t1[3], t2[3];
+      if ( arc_params_in_range( s1[i], sc1, m_k / sc1, m_L, eps1, t1 ) > 0 &&
+           arc_params_in_range( s2[i], sc2, C.m_k / sc2, C.m_L, eps2, t2 ) > 0 )
+        return true;
     }
     return false;
   }
@@ -678,16 +709,16 @@ namespace G2lib
   void CircleArc::intersect( CircleArc const & C, IntersectList & ilist ) const
   {
     real_type       s0[2], s1[2];
-    integer const   ni = intersectCircleCircle( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s0, s1 );
+    integer const   ni = intersectCircleCircle_unreduced( m_x0, m_y0, m_theta0, m_k, C.m_x0, C.m_y0, C.m_theta0, C.m_k, s0, s1 );
     real_type const eps0 = machepsi100 * m_L;
     real_type const eps1 = machepsi100 * C.m_L;
-    real_type const L0   = m_L + eps0;
-    real_type const L1   = C.m_L + eps1;
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type ss0 = s0[i];
-      real_type ss1 = s1[i];
-      if ( ss0 >= -eps0 && ss0 <= L0 && ss1 >= -eps1 && ss1 <= L1 ) { ilist.emplace_back( ss0, ss1 ); }
+      real_type     t0[3], t1[3];
+      integer const n0{ arc_params_in_range( s0[i], 1, m_k, m_L, eps0, t0 ) };
+      integer const n1{ arc_params_in_range( s1[i], 1, C.m_k, C.m_L, eps1, t1 ) };
+      for ( integer a{ 0 }; a < n0; ++a )
+        for ( integer b{ 0 }; b < n1; ++b ) ilist.emplace_back( t0[a], t1[b] );
     }
   }
 
@@ -700,13 +731,15 @@ namespace G2lib
     IntersectList &   ilist ) const
   {
     real_type       s1[2], s2[2];
-    real_type const sc1{ 1 + m_k * offs };
-    real_type const sc2{ 1 + C.m_k * offs_C };
-    integer const   ni{ intersectCircleCircle(
+    real_type const sc1{ 1 - m_k * offs };
+    real_type const sc2{ 1 - C.m_k * offs_C };
+    // an offset arc with sc = 0 collapses to a point: no (transversal) intersection is computed
+    if ( sc1 == 0 || sc2 == 0 ) return;
+    integer const ni{ intersectCircleCircle_unreduced(
       this->X_ISO( 0, offs ),
       this->Y_ISO( 0, offs ),
       m_theta0,
-      m_k / sc2,
+      m_k / sc1,
       C.X_ISO( 0, offs_C ),
       C.Y_ISO( 0, offs_C ),
       C.m_theta0,
@@ -717,12 +750,11 @@ namespace G2lib
     real_type const eps2{ machepsi100 * C.m_L };
     for ( integer i{ 0 }; i < ni; ++i )
     {
-      real_type ss1{ s1[i] / sc1 };
-      real_type ss2{ s2[i] / sc2 };
-      if ( ss1 >= -eps1 && ss1 <= m_L + eps1 && ss2 >= -eps2 && ss2 <= C.m_L + eps2 )
-      {
-        ilist.emplace_back( ss1, ss2 );
-      }
+      real_type     t1[3], t2[3];
+      integer const n1{ arc_params_in_range( s1[i], sc1, m_k / sc1, m_L, eps1, t1 ) };
+      integer const n2{ arc_params_in_range( s2[i], sc2, C.m_k / sc2, C.m_L, eps2, t2 ) };
+      for ( integer a{ 0 }; a < n1; ++a )
+        for ( integer b{ 0 }; b < n2; ++b ) ilist.emplace_back( t1[a], t2[b] );
     }
   }
 
@@ -838,41 +870,59 @@ namespace G2lib
     real_type &     t,
     real_type &     dst ) const
   {
-    real_type const cc0 = cos( m_theta0 );
-    real_type const ss0 = sin( m_theta0 );
     real_type const xx0 = m_x0 + offs * nx_begin_ISO();
     real_type const yy0 = m_y0 + offs * ny_begin_ISO();
-    real_type const ff  = 1 + m_k * offs;
-    real_type const LL  = m_L * ff;
-    s                   = projectPointOnCircleArc( xx0, yy0, cc0, ss0, m_k / ff, LL, qx, qy );
-    integer res         = 1;
-    if ( s < 0 || s > LL )
+    // The offset curve P(s) + offs*n(s) has velocity ff*t(s), ff = 1 - offs*k: it is an arc of the
+    // circle with curvature k/|ff| and length |ff|*L, starting at (xx0,yy0) with the direction
+    // of t(0) if ff > 0 and of -t(0) if ff < 0.  Its arclength sigma is related to s by sigma = |ff|*s.
+    real_type const ff = 1 - m_k * offs;
+    integer         res{ 1 };
+    if ( ff == 0 )
     {
-      s = m_L;
-      eval_ISO( s, offs, x, y );
-      // costruisco piano
-      real_type const nx = x - xx0;
-      real_type const ny{ y - yy0 };
-      real_type const dx{ 2 * qx - ( xx0 + x ) };
-      real_type const dy{ 2 * qy - ( yy0 + y ) };
-      if ( nx * dx + ny * dy <= 0 )
-      {
-        s = 0;
-        x = xx0;
-        y = yy0;
-      }
+      // the offset arc collapses to a single point (the center of the circle)
+      s   = 0;
+      x   = xx0;
+      y   = yy0;
       res = -1;
     }
     else
     {
-      eval_ISO( s, offs, x, y );
+      real_type const aff = abs( ff );
+      real_type const cc0 = ff > 0 ? cos( m_theta0 ) : -cos( m_theta0 );
+      real_type const ss0 = ff > 0 ? sin( m_theta0 ) : -sin( m_theta0 );
+      real_type const LL  = m_L * aff;
+      real_type const sig = projectPointOnCircleArc( xx0, yy0, cc0, ss0, m_k / aff, LL, qx, qy );
+      s                   = sig / aff;
+      if ( sig < 0 || sig > LL )
+      {
+        s = m_L;
+        eval_ISO( s, offs, x, y );
+        // costruisco piano
+        real_type const nx = x - xx0;
+        real_type const ny{ y - yy0 };
+        real_type const dx{ 2 * qx - ( xx0 + x ) };
+        real_type const dy{ 2 * qy - ( yy0 + y ) };
+        if ( nx * dx + ny * dy <= 0 )
+        {
+          s = 0;
+          x = xx0;
+          y = yy0;
+        }
+        res = -1;
+      }
+      else
+      {
+        eval_ISO( s, offs, x, y );
+      }
     }
     real_type nx, ny;
     nor_ISO( s, nx, ny );
     real_type const dx = qx - x;
     real_type const dy = qy - y;
-    t                  = dx * nx + dy * ny + offs;
-    dst                = hypot( dx, dy );
+    // (x,y) is on the offset curve P(s) + offs*n(s): t is the normal coordinate of q with
+    // respect to the base curve, q = P(s) + n(s) * t, i.e. t = (q - (x,y)) . n + offs
+    t   = dx * nx + dy * ny + offs;
+    dst = hypot( dx, dy );
     return res;
   }
 
@@ -957,9 +1007,7 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string CircleArc::info() const
-  {
-    return fmt::format( "CircleArc\n{}\n", *this );
-  }
+  { return fmt::format( "CircleArc\n{}\n", *this ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!

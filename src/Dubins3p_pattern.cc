@@ -50,9 +50,9 @@ namespace G2lib
     // select angles
     integer const NSEG = static_cast<integer>( std::floor( Utils::m_2pi / sample_angle ) );
     angles.clear();
-    angles.reserve( 2 * NSEG + 12 );
+    angles.reserve( 2 * NSEG + Dubins3p::RANGE_ANGLES_MAX );
 
-    real_type ang[12];
+    real_type ang[Dubins3p::RANGE_ANGLES_MAX];
     integer   npts = this->get_range_angles( xi, yi, thetai, xm, ym, xf, yf, thetaf, k_max, ang );
 
     if ( npts > 0 )
@@ -162,7 +162,7 @@ namespace G2lib
   {
     m_evaluation = 0;
 
-    typedef struct Dubins3p_data
+    struct Dubins3p_data
     {
       Dubins    D0{ "temporary Dubins A" };
       Dubins    D1{ "temporary Dubins B" };
@@ -179,7 +179,7 @@ namespace G2lib
         len_D  = rhs.len_D;
       }
 
-    } Dubins3p_data;
+    };
 
     auto check_change_sign = []( Dubins3p_data const & A, Dubins3p_data const & B ) -> bool
     {
@@ -195,7 +195,7 @@ namespace G2lib
       D3P.thetam = thetam;
       bool ok{ D3P.D0.build( xi, yi, thetai, xm, ym, thetam, k_max ) };
       if ( ok ) ok = D3P.D1.build( xm, ym, thetam, xf, yf, thetaf, k_max );
-      UTILS_ASSERT(
+      Utils::Assert(
         ok,
         "Dubins3p::build_pattern_search(\n"
         "  xi             = {}\n"
@@ -236,7 +236,7 @@ namespace G2lib
       Dubins D1{ "temporary Dubins B" };
       bool   ok{ D0.build( xi, yi, thetai, xm, ym, theta, k_max ) };
       if ( ok ) ok = D1.build( xm, ym, theta, xf, yf, thetaf, k_max );
-      UTILS_ASSERT(
+      Utils::Assert(
         ok,
         "Dubins3p::build_pattern_search(\n"
         "  xi             = {}\n"

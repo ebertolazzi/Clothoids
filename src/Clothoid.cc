@@ -69,7 +69,7 @@ namespace G2lib
     real_type const y1{ gc.get_map_number( "y1", where ) };
     real_type const theta1{ gc.get_map_number( "theta1", where ) };
     bool const      ok = this->build_G1( x0, y0, theta0, x1, y1, theta1 );
-    UTILS_ASSERT( ok, "ClothoidCurve[{}]::setup( gc ) failed\n", this->name() );
+    Utils::Check( ok, "ClothoidCurve[{}]::setup( gc ) failed\n", this->name() );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -87,9 +87,7 @@ namespace G2lib
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
   ClothoidCurve::ClothoidCurve( ClothoidCurve const & s ) : BaseCurve( s.name() )
-  {
-    this->copy( s );
-  }
+  { this->copy( s ); }
 
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
@@ -120,9 +118,7 @@ namespace G2lib
     real_type const theta1,
     string const &  name )
     : BaseCurve( name )
-  {
-    build_G1( P0[0], P0[1], theta0, P1[0], P1[1], theta1 );
-  }
+  { build_G1( P0[0], P0[1], theta0, P1[0], P1[1], theta1 ); }
 
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
@@ -165,35 +161,23 @@ namespace G2lib
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
   void ClothoidCurve::build( Biarc const & )
-  {
-    UTILS_ERROR( "cannot convert from Biarc to ClothoidCurve\n" );
-  }
+  { Utils::Error( "cannot convert from Biarc to ClothoidCurve\n" ); }
   void ClothoidCurve::build( PolyLine const & )
-  {
-    UTILS_ERROR( "cannot convert from PolyLine to ClothoidCurve\n" );
-  }
+  { Utils::Error( "cannot convert from PolyLine to ClothoidCurve\n" ); }
   void ClothoidCurve::build( BiarcList const & )
-  {
-    UTILS_ERROR( "cannot convert from BiarcList to ClothoidCurve\n" );
-  }
+  { Utils::Error( "cannot convert from BiarcList to ClothoidCurve\n" ); }
   void ClothoidCurve::build( ClothoidList const & )
-  {
-    UTILS_ERROR( "cannot convert from ClothoidList to ClothoidCurve\n" );
-  }
+  { Utils::Error( "cannot convert from ClothoidList to ClothoidCurve\n" ); }
   void ClothoidCurve::build( Dubins const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins to ClothoidCurve\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins to ClothoidCurve\n" ); }
   void ClothoidCurve::build( Dubins3p const & )
-  {
-    UTILS_ERROR( "cannot convert from Dubins3p to ClothoidCurve\n" );
-  }
+  { Utils::Error( "cannot convert from Dubins3p to ClothoidCurve\n" ); }
 
   // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
   void ClothoidCurve::build( real_type x0, real_type y0, real_type theta0, real_type k, real_type dk, real_type L )
   {
-    UTILS_ASSERT(
+    Utils::Check(
       L > 0,
       "ClothoidCurve::build( x₀={}, y₀={}, θ₀={}, k={}, Δk={}, L={} )\n"
       "L must be positive!\n",
@@ -331,7 +315,7 @@ namespace G2lib
         G2LIB_DEBUG_MESSAGE( "ClothoidCurve -> ClothoidCurve\n" );
         this->copy( *dynamic_cast<ClothoidCurve const *>( pC ) );
         break;
-      default: UTILS_ERROR( "ClothoidList constructor cannot convert from: {}\n", pC->type_name() );
+      default: Utils::Error( "ClothoidList constructor cannot convert from: {}\n", pC->type_name() );
     }
   }
 
@@ -343,8 +327,12 @@ namespace G2lib
     // f(s) = 1 - offs * k(s)
     auto f = [&]( real_type s ) -> real_type { return 1 - offs * ( k0 + dk * s ); };
 
-    // se non cambia segno → formula chiusa
-    if ( f( 0 ) * f( m_L ) > 0 ) return m_L * f( m_L / 2 );
+    // se non cambia segno (f lineare) → formula chiusa: int |f| = L |f(L/2)|
+    // (the test is written with signs to avoid products that under/overflow, and to
+    //  include the cases f(0) = 0 or f(L) = 0 where there is no interior zero)
+    real_type const f0 = f( 0 );
+    real_type const fL = f( m_L );
+    if ( ( f0 >= 0 && fL >= 0 ) || ( f0 <= 0 && fL <= 0 ) ) return m_L * std::abs( f( m_L / 2 ) );
 
     // punto di annullamento (cuspide)
     real_type s0 = f( 0 ) / ( offs * dk );
@@ -376,14 +364,17 @@ namespace G2lib
     real_type thh = theta( s_begin );
     for ( integer npts = 0; ss < s_end; ++npts )
     {
-      UTILS_ASSERT0(
+      Utils::Check(
         npts < 100000000,
         "ClothoidCurve::optimized_sample_internal "
         "is generating too much points (>100000000)\n"
         "something is going wrong or parameters are not well set\n" );
       // estimate angle variation and compute step accodingly
       real_type k   = m_CD.kappa( ss );
-      real_type dss = ds / ( 1 + k * offs );  // scale length with offset
+      // the speed of the offset curve P + offs*n is |1 - offs*k|
+      real_type const speed = abs( 1 - k * offs );
+      // scale length with offset: dss = min( ds / speed, s_end - ss ), without dividing by a null speed
+      real_type dss = speed * ( s_end - ss ) > ds ? ds / speed : s_end - ss;
       real_type sss = ss + dss;
       if ( sss > s_end )
       {
@@ -465,7 +456,7 @@ namespace G2lib
     real_type const MX  = min( m_L, max_size );
     for ( integer npts = 0; ss < s_end; ++npts )
     {
-      UTILS_ASSERT0(
+      Utils::Check(
         npts < 100000000,
         "ClothoidCurve::bb_triangles_internal "
         "is generating too much triangles (>100000000)\n"
@@ -592,7 +583,6 @@ namespace G2lib
    | /_/   \_\/_/   \_\____/|____/ \__|_|  \___|\___|
   \*/
 
-#ifndef DOXYGEN_SHOULD_SKIP_THIS
   void ClothoidCurve::build_AABBtree_ISO( real_type const offs, real_type const max_angle, real_type const max_size )
     const
   {
@@ -605,6 +595,7 @@ namespace G2lib
       Utils::is_zero( max_size - m_aabb_max_size ) )
       return;
 
+    m_aabb_triangles.clear();  // bb_triangles_ISO only appends
     bb_triangles_ISO( offs, m_aabb_triangles, max_angle, max_size, 0 );
 
     integer       ipos{ 0 };
@@ -624,7 +615,6 @@ namespace G2lib
     m_aabb_max_angle = max_angle;
     m_aabb_max_size  = max_size;
   }
-#endif
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -640,6 +630,12 @@ namespace G2lib
 
   bool ClothoidCurve::collision_ISO( real_type offs, ClothoidCurve const & C, real_type offs_C ) const
   {
+    if ( this == &C )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidCurve const tmp( C );
+      return this->collision_ISO( offs, tmp, offs_C );
+    }
     G2LIB_DEBUG_MESSAGE( "ClothoidCurve::collision_ISO( offs={}, C, offs_C={}\n", offs, offs_C );
 
     G2LIB_DEBUG_TICTOC;
@@ -670,7 +666,7 @@ namespace G2lib
     for ( const auto & [fst, snd] : intersectList )
     {
       integer i{ fst };
-      UTILS_ASSERT_DEBUG(
+      Utils::Check(
         i >= 0 && i < static_cast<integer>( m_aabb_triangles.size() ),
         "ClothoidCurve::collision_ISO( offs={}, C, offs_C={} ) i={} out of range [0,{})\n",
         offs,
@@ -680,7 +676,7 @@ namespace G2lib
       Triangle2D const & T1 = m_aabb_triangles.at( i );
       for ( integer j : snd )
       {
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           j >= 0 && j < static_cast<integer>( C.m_aabb_triangles.size() ),
           "ClothoidCurve::collision_ISO( offs={}, C, offs_C={} ) j={} out of range [0,{})\n",
           offs,
@@ -719,6 +715,12 @@ namespace G2lib
     real_type const       max_angle,
     real_type const       max_size ) const
   {
+    if ( this == &C )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidCurve const tmp( C );
+      return this->approximate_collision_ISO( offs, tmp, offs_C, max_angle, max_size );
+    }
     this->build_AABBtree_ISO( offs, max_angle, max_size );
     C.build_AABBtree_ISO( offs_C, max_angle, max_size );
 
@@ -728,7 +730,7 @@ namespace G2lib
     for ( const auto & [fst, snd] : intersectList )
     {
       integer i{ fst };
-      UTILS_ASSERT_DEBUG(
+      Utils::Check(
         i >= 0 && i < static_cast<integer>( m_aabb_triangles.size() ),
         "ClothoidCurve::collision_ISO( offs={}, C, offs_C={} ) i={} out of range [0,{})\n",
         offs,
@@ -738,7 +740,7 @@ namespace G2lib
       Triangle2D const & T1 = m_aabb_triangles.at( i );
       for ( integer j : snd )
       {
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           j >= 0 && j < static_cast<integer>( C.m_aabb_triangles.size() ),
           "ClothoidCurve::collision_ISO( offs={}, C, offs_C={} ) j={} out of range [0,{})\n",
           offs,
@@ -761,8 +763,14 @@ namespace G2lib
       ClothoidCurve const & C = *dynamic_cast<ClothoidCurve const *>( pC );
       return this->collision( C );
     }
-    ClothoidCurve const C( pC );
-    return this->collision( C );
+    // ClothoidCurve can be built only from LINE, CIRCLE and CLOTHOID: promote the other types
+    CurveType const CT{ curve_promote( this->type(), pC->type() ) };
+    if ( CT == CurveType::CLOTHOID )
+    {
+      ClothoidCurve const C( pC );
+      return this->collision( C );
+    }
+    return G2lib::collision( this, pC );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -908,7 +916,13 @@ namespace G2lib
     real_type ss1, ss2;
     G2LIB_DEBUG_TICTOC;
 
-    if ( intersect_with_AABBtree )
+    if ( intersect_with_AABBtree && this == &C )
+    {
+      // same object: building the tree of the second offset would overwrite the first one
+      ClothoidCurve const tmp( C );
+      this->intersect_ISO( offs, tmp, offs_C, ilist );
+    }
+    else if ( intersect_with_AABBtree )
     {
       G2LIB_DEBUG_TIC;
 
@@ -932,7 +946,7 @@ namespace G2lib
       for ( const auto & [fst, snd] : intersectList )
       {
         integer i = fst;
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           i >= 0 && i < static_cast<integer>( m_aabb_triangles.size() ),
           "ClothoidCurve::intersect_ISO( offs={}, C, offs_C={}, ilist ) i={} out of range [0,{})\n",
           offs,
@@ -942,7 +956,7 @@ namespace G2lib
         Triangle2D const & T1 = m_aabb_triangles.at( i );
         for ( integer j : snd )
         {
-          UTILS_ASSERT_DEBUG(
+          Utils::Check(
             j >= 0 && j < static_cast<integer>( C.m_aabb_triangles.size() ),
             "ClothoidCurve::intersect_ISO( offs={}, C, offs_C={}, ilist ) j={} out of range [0,{})\n",
             offs,
@@ -964,12 +978,14 @@ namespace G2lib
     else
     {
       G2LIB_DEBUG_TIC;
-      bb_triangles_ISO( offs, m_aabb_triangles, Utils::m_pi / 18, 1e100, 0 );
-      C.bb_triangles_ISO( offs_C, C.m_aabb_triangles, Utils::m_pi / 18, 1e100, 0 );
+      // local lists: the cached m_aabb_triangles must stay consistent with m_aabb_tree
+      vector<Triangle2D> tvec1, tvec2;
+      bb_triangles_ISO( offs, tvec1, Utils::m_pi / 18, 1e100, 0 );
+      C.bb_triangles_ISO( offs_C, tvec2, Utils::m_pi / 18, 1e100, 0 );
 
-      for ( Triangle2D const & T1 : m_aabb_triangles )
+      for ( Triangle2D const & T1 : tvec1 )
       {
-        for ( Triangle2D const & T2 : C.m_aabb_triangles )
+        for ( Triangle2D const & T2 : tvec2 )
         {
           bool const converged{ aabb_intersect_ISO( T1, offs, &C, T2, offs_C, ss1, ss2 ) };
           if ( converged ) ilist.emplace_back( ss1, ss2 );
@@ -992,8 +1008,17 @@ namespace G2lib
     }
     else
     {
-      ClothoidCurve const C( pC );
-      this->intersect( C, ilist );
+      // ClothoidCurve can be built only from LINE, CIRCLE and CLOTHOID: promote the other types
+      CurveType const CT{ curve_promote( this->type(), pC->type() ) };
+      if ( CT == CurveType::CLOTHOID )
+      {
+        ClothoidCurve const C( pC );
+        this->intersect( C, ilist );
+      }
+      else
+      {
+        G2lib::intersect( this, pC, ilist );
+      }
     }
   }
 
@@ -1010,8 +1035,17 @@ namespace G2lib
     }
     else
     {
-      ClothoidCurve const C( pC );
-      this->intersect_ISO( offs, C, offs_C, ilist );
+      // ClothoidCurve can be built only from LINE, CIRCLE and CLOTHOID: promote the other types
+      CurveType const CT{ curve_promote( this->type(), pC->type() ) };
+      if ( CT == CurveType::CLOTHOID )
+      {
+        ClothoidCurve const C( pC );
+        this->intersect_ISO( offs, C, offs_C, ilist );
+      }
+      else
+      {
+        G2lib::intersect_ISO( this, offs, pC, offs_C, ilist );
+      }
     }
   }
 
@@ -1037,6 +1071,7 @@ namespace G2lib
 #if 1
     // minimize using circle approximation
     s = ( s_begin + s_end ) / 2;
+    if ( m_max_iter <= 0 ) m_CD.eval_ISO( s, offs, x, y );  // outputs are always set
     integer nout{ 0 };
     integer n_ok{ 0 };
     for ( integer iter{ 0 }; iter < m_max_iter; ++iter )
@@ -1045,8 +1080,11 @@ namespace G2lib
       m_CD.eval_ISO( s, offs, x, y );
       real_type const th = m_CD.theta( s );
       real_type const kk = m_CD.kappa( s );
-      real_type const sc = 1 + kk * offs;
-      real_type       ds = projectPointOnCircle( x, y, th, kk / sc, qx, qy ) / sc;
+      // the speed of the offset curve P + offs*n is sc = 1 - offs*kk (signed)
+      real_type const sc = 1 - kk * offs;
+      // at a singular point of the offset curve (sc = 0) the osculating circle is undefined
+      if ( !( abs( sc ) > machepsi100 ) ) break;
+      real_type ds = projectPointOnCircle( x, y, th, kk / sc, qx, qy ) / sc;
 
       s += ds;
 
@@ -1111,6 +1149,9 @@ namespace G2lib
     real_type xx, yy, ss;
     this->build_AABBtree_ISO( offs );
     DST = Utils::Inf<real_type>();
+    // outputs are always set (start of the curve), also if no triangle improves DST (e.g. NaN input)
+    s = 0;
+    m_CD.eval_ISO( s, offs, x, y );
     G2LIB_DEBUG_TOC;
 
     G2LIB_DEBUG_MESSAGE(
@@ -1130,12 +1171,12 @@ namespace G2lib
         tictoc.elapsed_ms(),
         candidateList.size() );
 
-      UTILS_ASSERT0( !candidateList.empty(), "ClothoidCurve::closest_point_internal no candidate\n" );
+      Utils::Check( !candidateList.empty(), "ClothoidCurve::closest_point_internal no candidate\n" );
 
       G2LIB_DEBUG_TIC;
       for ( integer ipos : candidateList )
       {
-        UTILS_ASSERT_DEBUG(
+        Utils::Check(
           ipos >= 0 && ipos < static_cast<integer>( m_aabb_triangles.size() ),
           "ClothoidCurve::closest_point_internal( qx={}, qy={}, offs={}, x, y, s, DST ) ipos={} out of range [0,{})\n",
           qx,
@@ -1186,6 +1227,7 @@ namespace G2lib
         "ClothoidCurve::closest_point_internal minimize elapsed {}ms (no AABB tree)\n",
         tictoc.elapsed_ms() );
     }
+    if ( !( DST < Utils::Inf<real_type>() ) ) DST = hypot( qx - x, qy - y );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1207,7 +1249,9 @@ namespace G2lib
     nor_ISO( s, nx, ny );
     real_type const qxx = qx - x;
     real_type const qyy = qy - y;
-    t                   = qxx * nx + qyy * ny - offs;  // signed distance
+    // (x,y) is on the offset curve P(s) + offs*n(s): t is the normal coordinate of q with
+    // respect to the base curve, q = P(s) + n(s) * t, i.e. t = (q - (x,y)) . n + offs
+    t                   = qxx * nx + qyy * ny + offs;
     real_type const pt  = abs( qxx * ny - qyy * nx );
     G2LIB_DEBUG_MESSAGE(
       "Clothoid::closest_point_ISO\n"
@@ -1215,7 +1259,7 @@ namespace G2lib
       DST,
       hypot( qxx, qyy ),
       pt );
-    return pt > GLIB2_TOL_ANGLE * hypot( qxx, qyy ) ? -1 : 1;
+    return pt > TOL_ANGLE * hypot( qxx, qyy ) ? -1 : 1;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -1301,60 +1345,56 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type ClothoidCurve::integral_curvature2() const
-  {
-    return m_L * ( m_CD.m_kappa0 * ( m_CD.m_kappa0 + m_L * m_CD.m_dk ) + ( m_L * m_L ) * m_CD.m_dk * m_CD.m_dk / 3 );
-  }
+  { return m_L * ( m_CD.m_kappa0 * ( m_CD.m_kappa0 + m_L * m_CD.m_dk ) + ( m_L * m_L ) * m_CD.m_dk * m_CD.m_dk / 3 ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type ClothoidCurve::integral_jerk2() const
   {
-    real_type const k2 = m_CD.m_kappa0 * m_CD.m_kappa0;
-    real_type const k3 = m_CD.m_kappa0 * k2;
-    real_type const k4 = k2 * k2;
-    real_type const t1 = m_L;
-    real_type const t2 = m_L * t1;
-    real_type const t3 = m_L * t2;
-    real_type const t4 = m_L * t3;
-    return ( ( ( ( t4 / 5 * m_CD.m_dk + t3 * m_CD.m_kappa0 ) * m_CD.m_dk + ( 1 + 2 * t2 ) * k2 ) * m_CD.m_dk +
-               2 * t1 * k3 ) *
-               m_CD.m_dk +
-             k4 ) *
-           m_L;
+    // P''' = th'' n - th'^2 t   =>   |P'''|^2 = k^4 + dk^2,   k(s) = k0 + dk s
+    // int_0^L k^4 ds = L ( k0^4 + 2 k0^3 dk L + 2 k0^2 dk^2 L^2 + k0 dk^3 L^3 + dk^4 L^4 / 5 )
+    real_type const k0  = m_CD.m_kappa0;
+    real_type const dk  = m_CD.m_dk;
+    real_type const k02 = k0 * k0;
+    real_type const k03 = k0 * k02;
+    real_type const k04 = k02 * k02;
+    real_type const dk2 = dk * dk;
+    return m_L * ( ( k04 + dk2 ) +
+                   m_L * ( 2 * k03 * dk + m_L * ( 2 * k02 * dk2 + m_L * ( k0 * dk2 * dk + m_L * ( dk2 * dk2 / 5 ) ) ) ) );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   real_type ClothoidCurve::integral_snap2() const
   {
-    real_type const k2  = m_CD.m_kappa0 * m_CD.m_kappa0;
-    real_type const k3  = m_CD.m_kappa0 * k2;
-    real_type const k4  = k2 * k2;
-    real_type const k5  = k4 * m_CD.m_kappa0;
-    real_type const k6  = k4 * k2;
-    real_type const dk2 = m_CD.m_dk * m_CD.m_dk;
-    real_type const dk3 = m_CD.m_dk * dk2;
+    // P'''' = (th''' - th'^3) n - 3 th' th'' t, th''' = 0   =>   |P''''|^2 = k^6 + 9 k^2 dk^2
+    // int_0^L k^6 ds = L ( k0^6 + 3 k0^5 dk L + 5 k0^4 dk^2 L^2 + 5 k0^3 dk^3 L^3
+    //                      + 3 k0^2 dk^4 L^4 + k0 dk^5 L^5 + dk^6 L^6 / 7 )
+    // int_0^L k^2 ds = L ( k0^2 + k0 dk L + dk^2 L^2 / 3 )
+    real_type const k0  = m_CD.m_kappa0;
+    real_type const dk  = m_CD.m_dk;
+    real_type const k02 = k0 * k0;
+    real_type const k03 = k0 * k02;
+    real_type const k04 = k02 * k02;
+    real_type const k05 = k04 * k0;
+    real_type const k06 = k04 * k02;
+    real_type const dk2 = dk * dk;
+    real_type const dk3 = dk * dk2;
     real_type const dk4 = dk2 * dk2;
-    real_type const dk5 = dk4 * m_CD.m_dk;
+    real_type const dk5 = dk4 * dk;
     real_type const dk6 = dk4 * dk2;
-    real_type const t2  = m_L;
-    real_type const t3  = m_L * t2;
-    real_type const t4  = m_L * t3;
-    real_type const t5  = m_L * t4;
-    real_type const t6  = m_L * t5;
-    real_type const t7  = m_L * t6;
-
-    return ( ( t7 / 7 ) * dk6 + dk5 * m_CD.m_kappa0 * t6 + 3 * dk4 * k2 * t5 + 5 * dk3 * k3 * t4 + 5 * dk2 * k4 * t3 +
-             3 * dk3 * t3 + 3 * m_CD.m_dk * k5 * t2 + 9 * dk2 * m_CD.m_kappa0 * t2 + k6 + 9 * k2 * m_CD.m_dk ) *
-           m_L;
+    real_type const I6  = k06 + m_L * ( 3 * k05 * dk +
+                                       m_L * ( 5 * k04 * dk2 +
+                                               m_L * ( 5 * k03 * dk3 +
+                                                       m_L * ( 3 * k02 * dk4 + m_L * ( k0 * dk5 + m_L * dk6 / 7 ) ) ) ) );
+    real_type const I2  = k02 + m_L * ( k0 * dk + m_L * dk2 / 3 );
+    return m_L * ( I6 + 9 * dk2 * I2 );
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   string ClothoidCurve::info() const
-  {
-    return fmt::format( "Clothoid\n{}\n", *this );
-  }
+  { return fmt::format( "Clothoid\n{}\n", *this ); }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
   //!
