@@ -385,7 +385,9 @@ namespace G2lib
     m_x0 = new_x0;
     m_y0 = new_y0;
     m_theta0 += m_k * s0;
-    m_L = newL;
+    m_c0 = cos( m_theta0 );  // keep the cached cos/sin of theta0 in sync
+    m_s0 = sin( m_theta0 );
+    m_L  = newL;
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -446,20 +448,33 @@ namespace G2lib
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
+  // number of equal triangles needed to cover an arc sweeping `angle` (>= 0) of length `len` (>= 0) with
+  // triangles sweeping at most max_angle and having arc length at most max_size
+  static integer bb_triangles_number( real_type const angle, real_type const len, real_type max_angle, real_type const max_size )
+  {
+    // tan(dtheta/2) is not defined for dtheta >= pi: the triangle of an arc approaches a strip as dtheta -> pi
+    real_type const max_angle_allowed{ 0.9 * Utils::m_pi };
+    if ( !( max_angle < max_angle_allowed ) ) max_angle = max_angle_allowed;
+    real_type const n_angle{ angle / max_angle };
+    real_type const n_size{ len / max_size };
+    real_type       n{ n_angle > n_size ? n_angle : n_size };
+    if ( n > 1e6 ) n = 1e6;  // guard against degenerate (zero) limits
+    return n > 1 ? static_cast<integer>( ceil( n ) ) : 1;
+  }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
   void CircleArc::bb_triangles(
     vector<Triangle2D> & tvec,
     real_type const      max_angle,
     real_type const      max_size,
     integer const        icurve ) const
   {
-    real_type dtheta{ abs( min( m_L, max_size ) * m_k ) };
-    integer   n{ 1 };
-    if ( dtheta > max_angle )
-    {
-      n = static_cast<integer>( ceil( dtheta / max_angle ) );
-      dtheta /= n;
-    }
-    real_type tg{ tan( dtheta / 2 ) / 2 };
+    // the arc is split in n pieces each of them sweeping at most max_angle and of length at most max_size
+    real_type const angle{ abs( m_L * m_k ) };
+    integer const   n{ bb_triangles_number( angle, m_L, max_angle, max_size ) };
+    real_type const dtheta{ angle / n };
+    real_type       tg{ tan( dtheta / 2 ) / 2 };
     if ( m_k < 0 ) tg = -tg;
     tvec.reserve( static_cast<size_t>( n ) );
     real_type       xx0{ m_x0 };
@@ -493,13 +508,11 @@ namespace G2lib
   {
     // speed of the offset curve P + offs*n (the offset arc is an arc of the same angle, radius R - offs)
     real_type const scale{ abs( 1 - m_k * offs ) };
-    real_type       dtheta{ abs( min( m_L, max_size / scale ) * m_k ) };
-    integer         n{ 1 };
-    if ( dtheta > max_angle )
-    {
-      n = static_cast<integer>( ceil( dtheta / max_angle ) );
-      dtheta /= n;
-    }
+    // the offset arc has the same sweep angle and length m_L*scale: split it in n pieces each of them
+    // sweeping at most max_angle and of length at most max_size
+    real_type const angle{ abs( m_L * m_k ) };
+    integer const   n{ bb_triangles_number( angle, m_L * scale, max_angle, max_size ) };
+    real_type const dtheta{ angle / n };
     tvec.reserve( static_cast<size_t>( n ) );
     real_type const ds{ m_L / n };
     real_type       ss{ ds };

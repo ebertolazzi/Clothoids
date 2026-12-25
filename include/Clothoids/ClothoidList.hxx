@@ -118,6 +118,9 @@ namespace G2lib
     //! invalidate the cached AABB tree (call from every mutator)
     void reset_aabb() { m_aabb_done = false; }
 
+    //! segment search: if `closed` is true `s` is wrapped in `[0,L)`
+    integer find_at_s_impl( real_type & s, bool const closed ) const;
+
     integer closest_point_internal(
       real_type const qx,
       real_type const qy,
@@ -702,6 +705,15 @@ namespace G2lib
     //! Find the clothoid segment whose definiton range contains `s`
     //!
     integer find_at_s( real_type & s ) const;
+
+    //!
+    //! Find the clothoid segment whose definiton range contains `s`.
+    //! Differently from `find_at_s`, `s` is NOT wrapped when the curve is closed:
+    //! `s` outside `[0,L]` is clamped to the first/last segment.
+    //! It is used by the functions working on a range `[s_begin,s_end]`
+    //! where `s_end = L` must stay `L` and must not become `0`.
+    //!
+    integer find_at_s_no_wrap( real_type s ) const;
 
     // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 

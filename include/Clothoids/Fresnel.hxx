@@ -293,7 +293,7 @@ namespace G2lib
     void eval_SAE_D( real_type const s, real_type const offs, real_type & x_D, real_type & y_D ) const
     { this->eval_ISO_D( s, -offs, x_D, y_D ); }
 
-    void eval_DAE_DD( real_type const s, real_type const offs, real_type & x_DD, real_type & y_DD ) const
+    void eval_SAE_DD( real_type const s, real_type const offs, real_type & x_DD, real_type & y_DD ) const
     { this->eval_ISO_DD( s, -offs, x_DD, y_DD ); }
 
     void eval_SAE_DDD( real_type const s, real_type const offs, real_type & x_DDD, real_type & y_DDD ) const

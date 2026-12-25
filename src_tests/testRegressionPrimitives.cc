@@ -1517,6 +1517,331 @@ static void test_biarc_offset_closest_point()
 }
 
 // ============================================================================
+// Fixes of the evaluate_ISO/SAE curvature, CircleArc triangles/mutators, Atanc derivatives
+// ============================================================================
+
+// signed curvature of the offset curve P(s) + offs*n(s) from its first and second derivatives
+static double offset_curvature_from_derivatives( BaseCurve const & C, double const s, double const offs )
+{
+  real_type x1, y1, x2, y2;
+  C.eval_ISO_D( s, offs, x1, y1 );
+  C.eval_ISO_DD( s, offs, x2, y2 );
+  double const v{ std::hypot( x1, y1 ) };
+  return ( x1 * y2 - y1 * x2 ) / ( v * v * v );
+}
+
+static void test_evaluate_offset_curvature()
+{
+  section( "evaluate_ISO / evaluate_SAE: curvature of the offset curve is k/(1-offs*k) (ISO), k/(1+offs*k) (SAE)" );
+
+  {
+    CircleArc A( 0, 0, 0, 1, 1, "a" );
+    real_type th, k, x, y;
+    A.evaluate_ISO( 0.5, 0.5, th, k, x, y );
+    check_close( k, 2.0, 1e-14, "CircleArc(k=1) evaluate_ISO(offs=0.5): offset circle has radius 0.5, curvature 2" );
+    A.evaluate_SAE( 0.5, 0.5, th, k, x, y );
+    check_close( k, 1.0 / 1.5, 1e-14, "CircleArc(k=1) evaluate_SAE(offs=0.5): offset circle has radius 1.5" );
+  }
+
+  struct Case
+  {
+    string        name;
+    BaseCurve *   C;
+    vector<double> offs;
+  };
+  CircleArc     A1( 0.2, -0.1, 0.4, 1.0, 1.5, "a1" );
+  CircleArc     A2( -1, 2, 2.0, -0.7, 2.0, "a2" );
+  ClothoidCurve C0( 0.1, 0.2, 0.3, 0.8, 0.0, 1.5, "c0" );  // dk = 0
+  ClothoidCurve C1( -0.5, 0.3, -0.4, 0.5, 0.6, 1.8, "c1" );  // dk != 0
+  ClothoidCurve C2( 0.0, 0.0, 1.0, -0.4, -0.5, 1.5, "c2" );
+  vector<Case> cases{
+    { "CircleArc(k=1)", &A1, { 0.3, -0.5, 0.6 } },
+    { "CircleArc(k=-0.7)", &A2, { 0.4, -0.6, 1.0 } },
+    { "Clothoid(dk=0)", &C0, { 0.3, -0.5, 0.9 } },
+    { "Clothoid(dk=0.6)", &C1, { 0.3, -0.4, 0.5 } },
+    { "Clothoid(dk=-0.5)", &C2, { 0.3, -0.4, 0.8 } } };
+  for ( auto const & c : cases )
+  {
+    double worst_iso{ 0 }, worst_sae{ 0 }, worst_pos{ 0 };
+    for ( double const offs : c.offs )
+      for ( int i = 0; i <= 10; ++i )
+      {
+        double const s{ c.C->length() * i / 10.0 };
+        real_type    th, k, x, y, xe, ye;
+        // ISO
+        c.C->evaluate_ISO( s, offs, th, k, x, y );
+        c.C->eval_ISO( s, offs, xe, ye );
+        worst_iso = std::max( worst_iso, std::abs( k - offset_curvature_from_derivatives( *c.C, s, offs ) ) );
+        worst_pos = std::max( { worst_pos, std::abs( x - xe ), std::abs( y - ye ), std::abs( th - c.C->theta( s ) ) } );
+        // SAE = ISO with -offs
+        c.C->evaluate_SAE( s, offs, th, k, x, y );
+        c.C->eval_SAE( s, offs, xe, ye );
+        worst_sae = std::max( worst_sae, std::abs( k - offset_curvature_from_derivatives( *c.C, s, -offs ) ) );
+        worst_pos = std::max( { worst_pos, std::abs( x - xe ), std::abs( y - ye ) } );
+      }
+    check( worst_iso < 1e-12, fmt::format( "{}: evaluate_ISO curvature vs (x'y''-y'x'')/|v|^3, max err {:.2e}", c.name, worst_iso ) );
+    check( worst_sae < 1e-12, fmt::format( "{}: evaluate_SAE curvature vs (x'y''-y'x'')/|v|^3, max err {:.2e}", c.name, worst_sae ) );
+    check( worst_pos == 0, fmt::format( "{}: evaluate_ISO/SAE position and angle agree with eval_ISO/eval_SAE/theta", c.name ) );
+  }
+
+  // ClothoidData::eval_SAE_DD (was misspelled eval_DAE_DD) is eval_ISO_DD with -offs
+  {
+    ClothoidData cd;
+    cd.m_x0     = 0.3;
+    cd.m_y0     = -0.2;
+    cd.m_theta0 = 0.5;
+    cd.m_kappa0 = 0.4;
+    cd.m_dk     = 0.3;
+    ClothoidCurve const C( 0.3, -0.2, 0.5, 0.4, 0.3, 2.0, "c" );
+    real_type           a, b, c, d, e, f;
+    cd.eval_SAE_DD( 0.9, 0.35, a, b );
+    cd.eval_ISO_DD( 0.9, -0.35, c, d );
+    C.eval_SAE_DD( 0.9, 0.35, e, f );
+    check( a == c && b == d, "ClothoidData::eval_SAE_DD(s,offs) == eval_ISO_DD(s,-offs)" );
+    check_close( a, e, 1e-13, "ClothoidData::eval_SAE_DD x agrees with ClothoidCurve::eval_SAE_DD" );
+    check_close( b, f, 1e-13, "ClothoidData::eval_SAE_DD y agrees with ClothoidCurve::eval_SAE_DD" );
+  }
+}
+
+// ----------------------------------------------------------------------------
+
+static void test_circle_triangles_max_size()
+{
+  section( "CircleArc::bb_triangles/_ISO/_SAE: finite max_size adds triangles (does not lower their angle)" );
+
+  {
+    CircleArc          A( 0, 0, 0, 1, Utils::m_pi / 2, "a" );
+    vector<Triangle2D> tv;
+    A.bb_triangles_ISO( 0, tv, Utils::m_pi / 18, 0.1, 0 );
+    int const n{ static_cast<int>( tv.size() ) };
+    int       inside{ 0 };
+    for ( int j = 0; j <= 200; ++j )
+    {
+      real_type x, y;
+      A.eval( A.length() * j / 200.0, x, y );
+      bool in_any{ false };
+      for ( auto const & T : tv ) in_any = in_any || in_triangle( T, x, y, 1e-10 );
+      if ( in_any ) ++inside;
+    }
+    check( n == 16, fmt::format( "quarter circle, max_size 0.1: {} triangles (expected ceil(pi/2/0.1) = 16)", n ) );
+    check( inside == 201, fmt::format( "quarter circle, max_size 0.1: {}/201 sampled arc points inside the triangles", inside ) );
+  }
+
+  int    n_fail{ 0 }, n_tot{ 0 }, n_count_fail{ 0 };
+  double worst_len{ 0 };
+  for ( double k : { 1.0, -1.0, 0.5, 2.0, -2.5 } )
+    for ( double sweep : { 0.4, 1.5, 3.0, 5.5 } )
+      for ( double offs : { 0.0, 0.3, -0.4, 0.45 / std::abs( k ), 1.4 / std::abs( k ), -1.2 / std::abs( k ) } )
+        for ( double max_size : { 0.05, 0.3, 1.0, 1e100 } )
+          for ( double max_angle : { Utils::m_pi / 18, Utils::m_pi / 4, 2.9, 10.0 } )
+          {
+            double const L{ sweep / std::abs( k ) };
+            CircleArc    A( 0.3, -0.2, 0.9, k, L, "a" );
+            for ( int mode = 0; mode < 3; ++mode )  // ISO, SAE (offs -> -offs), no offset
+            {
+              vector<Triangle2D> tvec;
+              double             eoffs{ offs };
+              if ( mode == 0 )
+                A.bb_triangles_ISO( offs, tvec, max_angle, max_size, 0 );
+              else if ( mode == 1 )
+              {
+                A.bb_triangles_SAE( -offs, tvec, max_angle, max_size, 0 );
+              }
+              else
+              {
+                eoffs = 0;
+                A.bb_triangles( tvec, max_angle, max_size, 0 );
+              }
+              if ( mode == 2 && offs != 0.0 ) continue;
+              ++n_tot;
+              int const    n{ static_cast<int>( tvec.size() ) };
+              double const angle_cap{ std::min( max_angle, 0.9 * Utils::m_pi ) };
+              double const leff{ L * std::abs( 1 - k * eoffs ) };
+              int const    n_expected{ std::max( { 1, static_cast<int>( std::ceil( sweep / angle_cap ) ), static_cast<int>( std::ceil( leff / max_size ) ) } ) };
+              if ( n != n_expected ) ++n_count_fail;
+              bool ok{ n > 0 };
+              for ( int i = 0; i < n && ok; ++i )
+              {
+                for ( int j = 0; j <= 40; ++j )
+                {
+                  double const s{ L * ( i + j / 40.0 ) / n };
+                  real_type    x, y;
+                  A.eval_ISO( s, eoffs, x, y );
+                  if ( !in_triangle( tvec[static_cast<size_t>( i )], x, y, 1e-10 ) ) ok = false;
+                }
+                // arc length of the piece of the offset curve and angle swept by it
+                worst_len = std::max( worst_len, ( leff / n ) / max_size );
+              }
+              if ( !ok ) ++n_fail;
+            }
+          }
+  check( n_fail == 0, fmt::format( "{} configurations (k, sweep, offs, max_size, max_angle; ISO/SAE/no offset): offset arc points inside the triangle of their piece, {} failures", n_tot, n_fail ) );
+  check( n_count_fail == 0, fmt::format( "number of triangles == max(ceil(sweep/max_angle), ceil(offset arc length/max_size)), {} mismatches", n_count_fail ) );
+  check( worst_len <= 1.0 + 1e-12, fmt::format( "length of the offset arc covered by each triangle <= max_size (worst ratio {:.6f})", worst_len ) );
+}
+
+// ----------------------------------------------------------------------------
+
+static void test_circle_mutators_cache()
+{
+  section( "CircleArc mutators keep the cached cos/sin of theta0 in sync" );
+
+  {
+    CircleArc A( 0, 0, 0, 1, Utils::m_pi, "a" );
+    A.change_curvilinear_origin( Utils::m_pi / 2, Utils::m_pi / 2 );
+    check_close( A.tx_begin(), std::cos( Utils::m_pi / 2 ), 1e-15, "change_curvilinear_origin(pi/2): tx_begin = cos(pi/2)" );
+    check_close( A.ty_begin(), 1.0, 1e-15, "change_curvilinear_origin(pi/2): ty_begin = 1" );
+    check_close( A.nx_begin_ISO(), -1.0, 1e-15, "change_curvilinear_origin(pi/2): nx_begin_ISO = -1" );
+    check_close( A.ny_begin_ISO(), 0.0, 1e-15, "change_curvilinear_origin(pi/2): ny_begin_ISO = 0" );
+  }
+
+  struct Mut
+  {
+    string                       name;
+    function<void( CircleArc & )> f;
+  };
+  vector<Mut> muts{
+    { "translate", []( CircleArc & C ) { C.translate( 3, 2 ); } },
+    { "rotate", []( CircleArc & C ) { C.rotate( 0.9, 0.5, -0.3 ); } },
+    { "scale", []( CircleArc & C ) { C.scale( 1.7 ); } },
+    { "reverse", []( CircleArc & C ) { C.reverse(); } },
+    { "change_origin", []( CircleArc & C ) { C.change_origin( -2, 1.5 ); } },
+    { "trim", []( CircleArc & C ) { C.trim( 0.4, 1.6 ); } },
+    { "change_curvilinear_origin", []( CircleArc & C ) { C.change_curvilinear_origin( 0.5, 1.0 ); } },
+    { "change_curvilinear_origin(k<0)", []( CircleArc & C ) { C.scale( 1.0 ); C.reverse(); C.change_curvilinear_origin( 0.7, 0.9 ); } },
+    { "build", []( CircleArc & C ) { C.build( 1, -1, 2.2, -0.6, 1.3 ); } },
+    { "build_G1", []( CircleArc & C ) { C.build_G1( 0.5, 0.5, 1.1, 2.0, 1.2 ); } },
+    { "build_3P", []( CircleArc & C ) { C.build_3P( 0.0, 0.0, 1.0, 0.5, 2.0, 0.0 ); } },
+    { "build(LineSegment)", []( CircleArc & C ) { LineSegment const LS( 0.1, 0.2, 1.3, 2.0, "l" ); C.build( LS ); } },
+    { "operator=", []( CircleArc & C ) { CircleArc const D( 1, 2, 2.5, 0.3, 2.0, "d" ); C = D; } } };
+
+  for ( auto const & m : muts )
+  {
+    CircleArc A( 0.3, -0.2, 0.7, 0.8, 2.0, "a" );
+    m.f( A );
+    // an equivalent arc built from scratch from the geometric data of A
+    CircleArc const B( A.x_begin(), A.y_begin(), A.theta_begin(), A.kappa_begin(), A.length(), "b" );
+    check_close( A.tx_begin(), std::cos( A.theta_begin() ), 1e-15, m.name + ": tx_begin = cos(theta_begin)" );
+    check_close( A.ty_begin(), std::sin( A.theta_begin() ), 1e-15, m.name + ": ty_begin = sin(theta_begin)" );
+    check_close( A.nx_begin_ISO(), -std::sin( A.theta_begin() ), 1e-15, m.name + ": nx_begin_ISO = -sin(theta_begin)" );
+    check_close( A.ny_begin_ISO(), std::cos( A.theta_begin() ), 1e-15, m.name + ": ny_begin_ISO = cos(theta_begin)" );
+    double worst{ 0 };
+    int    bad_idx{ 0 };
+    for ( auto const & q : vector<array<double, 2>>{ { 2, 1.5 }, { -0.5, 0.4 }, { 0.3, -1 } } )
+      for ( double const offs : { 0.0, 0.3, -0.2 } )
+      {
+        real_type xa, ya, sa, ta, da, xb, yb, sb, tb, db;
+        integer const ia{ A.closest_point_ISO( q[0], q[1], offs, xa, ya, sa, ta, da ) };
+        integer const ib{ B.closest_point_ISO( q[0], q[1], offs, xb, yb, sb, tb, db ) };
+        if ( ia != ib ) ++bad_idx;
+        worst = std::max( { worst, std::abs( xa - xb ), std::abs( ya - yb ), std::abs( sa - sb ), std::abs( da - db ) } );
+      }
+    check( bad_idx == 0 && worst < 1e-12, fmt::format( "{}: closest_point_ISO with offset equals that of a freshly built arc (max diff {:.2e})", m.name, worst ) );
+  }
+}
+
+// ----------------------------------------------------------------------------
+
+// reference values of Atanc_D, Atanc_DD, Atanc_DDD computed in 70 digit decimal arithmetic
+// from the closed forms (exact rational arithmetic of the Taylor series gives the same digits)
+static void test_atanc_derivatives()
+{
+  section( "Atanc_D, Atanc_DD, Atanc_DDD vs 70 digit reference (series near the origin, closed form far from it)" );
+
+  struct Ref
+  {
+    double x, d, dd, ddd;
+  };
+  static Ref const table[]{
+    { 1e-08, -6.66666666666666597897e-09, -6.66666666666666407615e-01, 4.79999999999999864459e-08 },
+    { 1e-06, -6.66666666665866684466e-07, -6.66666666664266660547e-01, 4.79999999998285668297e-06 },
+    { 0.0001, -6.66666658666666839001e-05, -6.66666642666667086381e-01, 4.79999982857143270808e-04 },
+    { 0.001, -6.66665866667523867098e-04, -6.66664266670952354588e-01, 4.79998285718019092327e-03 },
+    { 0.01, -6.66586675237206428141e-03, -6.66426709517588089504e-01, 4.79828608755360347393e-02 },
+    { 0.03, -1.99784208091493067916e-02, -6.64510133564600202760e-01, 1.43538048627647935040e-01 },
+    { 0.05, -3.32336004978028218271e-02, -6.60693355477343757798e-01, 2.37868758585054684840e-01 },
+    { 0.1, -6.58751501063017524951e-02, -6.43089096687806782704e-01, 4.63224030837902533975e-01 },
+    { 0.2, -1.27196688554711279107e-01, -5.77145540488390285105e-01, 8.34015151021803347042e-01 },
+    { 0.3, -1.80304851996688386695e-01, -4.81327639888530889323e-01, 1.05531679592146288016e+00 },
+    { 0.4, -2.22992443159177100576e-01, -3.71363586820047941739e-01, 1.11951694994284811635e+00 },
+    { 0.49, -2.51920983610400939234e-01, -2.72269725684100627472e-01, 1.06833056140597837391e+00 },
+    { 0.5, -2.54590436003224451778e-01, -2.61638255987102164024e-01, 1.05782953592261286246e+00 },
+    { 0.51, -2.57154111925412987016e-01, -2.51115728173813779200e-01, 1.04655053284088483956e+00 },
+    { 0.55, -2.66374663431198699381e-01, -2.10258247763495137450e-01, 9.94641723665505295138e-01 },
+    { 0.59, -2.74004932709244641842e-01, -1.71658903028793330403e-01, 9.34135515702488539169e-01 },
+    { 0.6, -2.75675082450969055614e-01, -1.62397937389503393968e-01, 9.18000949584059422470e-01 },
+    { 0.61, -2.77253434762909423128e-01, -1.53299950183901134704e-01, 9.01546493194313347530e-01 },
+    { 0.65, -2.82682170594663162433e-01, -1.18592112140662675479e-01, 8.33293929690054335779e-01 },
+    { 0.69, -2.86777931895147220054e-01, -8.66660964356554680554e-02, 7.62804078992467604614e-01 },
+    { 0.7, -2.87606748308342485831e-01, -7.91267550118706364248e-02, 7.45063227285153506507e-01 },
+    { 0.71, -2.88361058341004672378e-01, -7.17648088486158852728e-02, 7.27329239693498275088e-01 },
+    { 0.75, -2.90668637854727796022e-01, -4.40836323873925392536e-02, 6.56931862882903505607e-01 },
+    { 0.8, -2.92087600273081504643e-01, -1.33859963428761760684e-02, 5.71627819565918016131e-01 },
+    { 0.9, -2.90836460155226073088e-01, 3.58212692697184795221e-02, 4.16500756819251527485e-01 },
+    { 1.0, -2.85398163397448334511e-01, 7.07963267948966135101e-02, 2.87611019615310159470e-01 },
+    { 1.2, -2.66843591603936669543e-01, 1.08808118049918661763e-01, 1.08885301966296144105e-01 },
+    { 1.5, -2.31669005203941125171e-01, 1.19542894512552663744e-01, -1.57509384713198606620e-02 },
+    { 2.0, -1.76787179448522624448e-01, 9.67871794485226227822e-02, -5.71807691727839392803e-02 },
+    { 3.0, -1.05449530266472718543e-01, 5.02996868443151418093e-02, -3.29663535109818092717e-02 },
+    { 5.0, -4.72437229854929391371e-02, 1.59389093125403731588e-02, -7.87923088565804265182e-03 },
+    { 10.0, -1.37211777331363565108e-02, 2.54817633674588690448e-03, -7.06411610177692982429e-04 }
+  };
+  // series are used for |x| < 0.5 (D), 0.6 (DD), 0.7 (DDD)
+  double const sw[3]{ 0.5, 0.6, 0.7 };
+  double       worst_series[3]{ 0, 0, 0 }, worst_closed[3]{ 0, 0, 0 };
+  for ( Ref const & r : table )
+    for ( double const sgn : { 1.0, -1.0 } )
+    {
+      double const x{ sgn * r.x };
+      double const val[3]{ Atanc_D( x ), Atanc_DD( x ), Atanc_DDD( x ) };
+      // parity: D and DDD are odd, DD is even
+      double const ref[3]{ sgn * r.d, r.dd, sgn * r.ddd };
+      for ( int i = 0; i < 3; ++i )
+      {
+        double const err{ std::abs( val[i] - ref[i] ) };
+        if ( r.x < sw[i] )
+          worst_series[i] = std::max( worst_series[i], err / std::abs( ref[i] ) );
+        else
+          worst_closed[i] = std::max( worst_closed[i], err / std::max( std::abs( ref[i] ), 0.05 ) );
+      }
+    }
+  static char const * const names[3]{ "Atanc_D", "Atanc_DD", "Atanc_DDD" };
+  for ( int i = 0; i < 3; ++i )
+  {
+    check( worst_series[i] <= 4e-15, fmt::format( "{} series region (|x| < {}): max relative error {:.2e} <= 4e-15", names[i], sw[i], worst_series[i] ) );
+    check( worst_closed[i] <= 2e-14, fmt::format( "{} closed form region: max error / max(|ref|,0.05) {:.2e} <= 2e-14", names[i], worst_closed[i] ) );
+  }
+
+  // x = 0 and the symmetry of the functions
+  check( Atanc_D( 0.0 ) == 0.0 && Atanc_DDD( 0.0 ) == 0.0, "Atanc_D(0) = Atanc_DDD(0) = 0" );
+  check_close( Atanc_DD( 0.0 ), -2.0 / 3.0, 1e-16, "Atanc_DD(0) = -2/3" );
+  bool sym{ true };
+  for ( double x : { 1e-9, 0.01, 0.2, 0.49, 0.55, 0.65, 0.9, 4.0 } )
+    sym = sym && Atanc_D( -x ) == -Atanc_D( x ) && Atanc_DD( -x ) == Atanc_DD( x ) && Atanc_DDD( -x ) == -Atanc_DDD( x );
+  check( sym, "Atanc_D/DDD odd and Atanc_DD even (bitwise)" );
+
+  // continuity at the switches: the jump is the rounding error of the closed form
+  for ( int i = 0; i < 3; ++i )
+  {
+    double const lo{ std::nextafter( sw[i], 0.0 ) };
+    double const hi{ std::nextafter( sw[i], 1.0 ) };
+    double const f_lo{ i == 0 ? Atanc_D( lo ) : i == 1 ? Atanc_DD( lo ) : Atanc_DDD( lo ) };
+    double const f_hi{ i == 0 ? Atanc_D( hi ) : i == 1 ? Atanc_DD( hi ) : Atanc_DDD( hi ) };
+    double const jump{ std::abs( f_hi - f_lo ) };
+    check( jump <= 2e-14 * std::max( std::abs( f_lo ), 0.05 ), fmt::format( "{} continuous at {:g} (jump {:.2e})", names[i], sw[i], jump ) );
+  }
+
+  // Atanc_D, Atanc_DD, Atanc_DDD are derivatives of Atanc, Atanc_D, Atanc_DD (central differences, h = 1e-4)
+  for ( double x : { 0.01, 0.3, 0.55, 0.65, 0.75, 2.0 } )
+  {
+    double const h{ 1e-4 };
+    check_close( Atanc_D( x ), ( Atanc( x + h ) - Atanc( x - h ) ) / ( 2 * h ), 1e-8, fmt::format( "Atanc_D({:g}) vs central difference of Atanc", x ) );
+    check_close( Atanc_DD( x ), ( Atanc_D( x + h ) - Atanc_D( x - h ) ) / ( 2 * h ), 1e-8, fmt::format( "Atanc_DD({:g}) vs central difference of Atanc_D", x ) );
+    check_close( Atanc_DDD( x ), ( Atanc_DD( x + h ) - Atanc_DD( x - h ) ) / ( 2 * h ), 1e-7, fmt::format( "Atanc_DDD({:g}) vs central difference of Atanc_DD", x ) );
+  }
+}
+
+// ============================================================================
 
 int main()
 {
@@ -1535,6 +1860,10 @@ int main()
     test_clothoid_mutators();
     test_circle_triangles();
     test_biarc_offset_closest_point();
+    test_evaluate_offset_curvature();
+    test_circle_triangles_max_size();
+    test_circle_mutators_cache();
+    test_atanc_derivatives();
   }
   catch ( std::exception const & e )
   {

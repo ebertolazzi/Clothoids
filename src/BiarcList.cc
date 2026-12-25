@@ -961,12 +961,21 @@ namespace G2lib
       m_s0.back() );
 
     auto const i_begin = find_at_s( s_begin );
-    auto const i_end   = find_at_s( s_end );
-    if ( i_begin == i_end ) { m_biarc_list[i_begin].trim( s_begin - m_s0[i_begin], s_end - m_s0[i_begin] ); }
+    auto       i_end   = find_at_s( s_end );
+    // s_end exactly on an interior node k: find_at_s returns the biarc k that starts there,
+    // the last biarc to keep is k-1 (taken whole, a zero-length piece cannot be trimmed)
+    if ( i_end > i_begin && s_end <= m_s0[i_end] ) --i_end;
+    // a piece is trimmed only if it is a proper part of the biarc
+    auto trim_piece = [this]( integer const idx, real_type const a, real_type const b )
+    {
+      Biarc & B{ m_biarc_list[idx] };
+      if ( a > 0 || b < B.length() ) B.trim( a, std::min( b, B.length() ) );
+    };
+    if ( i_begin == i_end ) { trim_piece( i_begin, s_begin - m_s0[i_begin], s_end - m_s0[i_begin] ); }
     else
     {
-      m_biarc_list[i_begin].trim( s_begin - m_s0[i_begin], m_s0[i_begin + 1] - m_s0[i_begin] );
-      m_biarc_list[i_end].trim( 0, s_end - m_s0[i_end] );
+      trim_piece( i_begin, s_begin - m_s0[i_begin], m_biarc_list[i_begin].length() );
+      trim_piece( i_end, 0, s_end - m_s0[i_end] );
     }
     m_biarc_list.erase( m_biarc_list.begin() + i_end + 1, m_biarc_list.end() );
     m_biarc_list.erase( m_biarc_list.begin(), m_biarc_list.begin() + i_begin );
@@ -1259,6 +1268,10 @@ namespace G2lib
 
     integer icurve{ 0 };
     DST = Utils::Inf<real_type>();
+    Utils::Check( !m_biarc_list.empty(), "BiarcList::closest_point_internal, empty list\n" );
+    // outputs are always set (start of the curve), also if no triangle improves DST (e.g. NaN input)
+    s = m_s0.front();
+    m_biarc_list.front().eval_ISO( 0, offs, x, y );
 
     if ( m_aabb_tree.num_tree_nodes() > G2LIB_AABB_MIN_NODES && intersect_with_AABBtree )
     {

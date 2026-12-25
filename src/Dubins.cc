@@ -992,7 +992,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length_ISO( offs );
+      s   = s1 + m_C0.length();  // base abscissa: the closest point of the arcs is not offset
       t   = t1;
       dst = dst1;
       res = res1;
@@ -1002,7 +1002,7 @@ namespace G2lib
     {
       x   = x1;
       y   = y1;
-      s   = s1 + m_C0.length_ISO( offs ) + m_C1.length_ISO( offs );
+      s   = s1 + m_C0.length() + m_C1.length();  // base abscissa
       t   = t1;
       dst = dst1;
       res = res1;

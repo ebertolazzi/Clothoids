@@ -23,6 +23,8 @@ static BaseCurve * get_base_pointer( string const & kind, mxArray const * arg )
     return Utils::mex_convert_mx_to_ptr<ClothoidList>( arg );
   else if ( kind == "dubins" )
     return Utils::mex_convert_mx_to_ptr<Dubins>( arg );
+  else if ( kind == "dubins3p" )
+    return Utils::mex_convert_mx_to_ptr<Dubins3p>( arg );
 
   Utils::mex_assert( false, "in get_base_pointer type '{}' unknown\n", kind );
   return nullptr;
@@ -105,6 +107,10 @@ static void do_build2( int nlhs, mxArray *[], int nrhs, mxArray const * prhs[] )
     ptr0->build( *static_cast<ClothoidList const *>( ptr1 ) );
   else if ( ptr1->type() == CurveType::DUBINS )
     ptr0->build( *static_cast<Dubins const *>( ptr1 ) );
+  else if ( ptr1->type() == CurveType::DUBINS3P )
+    ptr0->build( *static_cast<Dubins3p const *>( ptr1 ) );
+  else
+    Utils::mex_assert( false, CMD "unsupported type '{}' for OBJ1\n", kind );
 
 #undef CMD
 }

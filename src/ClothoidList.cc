@@ -164,6 +164,7 @@ namespace G2lib
     this->reset_last_interval();
     this->init();
     this->push_back( pl );
+    m_curve_is_closed = pl.m_curve_is_closed;  // consistent with copy()
   }
 
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
@@ -281,6 +282,16 @@ namespace G2lib
   // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
   integer ClothoidList::find_at_s( real_type & s ) const
+  { return this->find_at_s_impl( s, m_curve_is_closed ); }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  integer ClothoidList::find_at_s_no_wrap( real_type s ) const
+  { return this->find_at_s_impl( s, false ); }
+
+  // - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+  integer ClothoidList::find_at_s_impl( real_type & s, bool const closed ) const
   {
 #ifdef CLOTHOIDS_USE_THREADS
     std::unique_lock lock( m_last_interval_mutex );
@@ -301,7 +312,7 @@ namespace G2lib
       m_s0.data(),
       s,
       last_interval,
-      m_curve_is_closed,
+      closed,
       true );
     return last_interval;
   }
@@ -325,6 +336,7 @@ namespace G2lib
 
   void ClothoidList::init()
   {
+    m_curve_is_closed = false;  // a new build starts as an open curve
     m_s0.clear();
     m_clothoid_list.clear();
     m_aabb_done = false;
@@ -872,10 +884,14 @@ namespace G2lib
         right_curve->build_G1( x1, y1, theta, x2, y2, theta2 );
         return left_curve->kappa_end() - right_curve->kappa_begin();
       };
+      // the bracket is relative to the current angle theta1 (the angles of the list are
+      // continuous and may be outside [-pi/2,pi/2])
       Utils::AlgoBracket<real_type> solver;
-      real_type const               theta{
-        solver.eval2( theta1 - Utils::m_pi / 20, theta1 + Utils::m_pi / 20, -Utils::m_pi / 2, Utils::m_pi / 2, fun )
+      real_type                     theta{
+        solver.eval2( theta1 - Utils::m_pi / 20, theta1 + Utils::m_pi / 20, theta1 - Utils::m_pi / 2, theta1 + Utils::m_pi / 2, fun )
       };
+      // if the solver does not converge keep the original angle
+      if ( !solver.converged() || !Utils::is_finite( theta ) ) theta = theta1;
       fun( theta );
       return std::abs( dK );
     };
@@ -904,6 +920,9 @@ namespace G2lib
       }
       if ( dK_before < epsi ) break;
     }
+
+    // the angles at the nodes changed: keep them continuous
+    this->adjust_angles();
 
     // the lengths of the curves changed: recompute the abscissa of the nodes
     {
@@ -1659,6 +1678,15 @@ namespace G2lib
 
   void ClothoidList::trim( real_type s_begin, real_type s_end, ClothoidList & newCL ) const
   {
+    if ( &newCL == this )
+    {
+      // newCL.init() would destroy the source before it is read: work on a temporary
+      ClothoidList tmp{ "ClothoidList::trim temporary tmp" };
+      this->trim( s_begin, s_end, tmp );
+      newCL.copy( tmp );
+      return;
+    }
+
     newCL.init();
 
     if ( m_clothoid_list.empty() ) return;
@@ -1668,46 +1696,42 @@ namespace G2lib
     reduce_abscissa( s_begin, L );
     reduce_abscissa( s_end, L );
 
-    integer const n_seg   = static_cast<integer>( m_clothoid_list.size() );
-    integer       i_begin = find_at_s( s_begin );
-    integer const i_end   = find_at_s( s_end );
+    integer const n_seg = static_cast<integer>( m_clothoid_list.size() );
+    // the search must NOT wrap s on a closed curve: s_end = L must stay L (not 0)
+    integer       i_begin = find_at_s_no_wrap( s_begin );
+    integer const i_end   = find_at_s_no_wrap( s_end );
+
+    // append the part [a,b] (abscissa local to the segment) of the segment idx,
+    // an empty or zero-length part (s on a node) is not appended
+    auto push_piece = [&]( integer const idx, real_type a, real_type b )
+    {
+      ClothoidCurve C   = m_clothoid_list[idx];
+      real_type const len = C.length();
+      if ( a < 0 ) a = 0;
+      if ( b > len ) b = len;
+      if ( !( b > a ) ) return;
+      if ( a > 0 || b < len ) C.trim( a, b );
+      newCL.push_back( C );
+    };
+    real_type const inf = Utils::Inf<real_type>();
 
     if ( s_begin < s_end )
     {
       // get initial and final segment
-      if ( i_begin == i_end )
-      {  // stesso segmento
-        real_type const ss0 = m_s0[i_begin];
-        ClothoidCurve   C   = m_clothoid_list[i_begin];
-        C.trim( s_begin - ss0, s_end - ss0 );
-        newCL.push_back( C );
-      }
+      if ( i_begin == i_end ) { push_piece( i_begin, s_begin - m_s0[i_begin], s_end - m_s0[i_begin] ); }
       else
       {
-        ClothoidCurve C0 = m_clothoid_list[i_begin];
-        C0.trim( s_begin - m_s0[i_begin], C0.length() );
-        newCL.push_back( C0 );
-
-        for ( ++i_begin; i_begin < i_end; ++i_begin ) newCL.push_back( m_clothoid_list[i_begin] );
-
-        ClothoidCurve C1 = m_clothoid_list[i_end];
-        C1.trim( 0, s_end - m_s0[i_end] );
-        newCL.push_back( C1 );
+        push_piece( i_begin, s_begin - m_s0[i_begin], inf );
+        for ( ++i_begin; i_begin < i_end; ++i_begin ) push_piece( i_begin, 0, inf );
+        push_piece( i_end, 0, s_end - m_s0[i_end] );
       }
     }
     else
     {
-      ClothoidCurve C0 = m_clothoid_list[i_begin];
-      C0.trim( s_begin - m_s0[i_begin], C0.length() );
-      newCL.push_back( C0 );
-
-      for ( ++i_begin; i_begin < n_seg; ++i_begin ) newCL.push_back( m_clothoid_list[i_begin] );
-
-      for ( i_begin = 0; i_begin < i_end; ++i_begin ) newCL.push_back( m_clothoid_list[i_begin] );
-
-      ClothoidCurve C1 = m_clothoid_list[i_end];
-      C1.trim( 0, s_end - m_s0[i_end] );
-      newCL.push_back( C1 );
+      push_piece( i_begin, s_begin - m_s0[i_begin], inf );
+      for ( ++i_begin; i_begin < n_seg; ++i_begin ) push_piece( i_begin, 0, inf );
+      for ( i_begin = 0; i_begin < i_end; ++i_begin ) push_piece( i_begin, 0, inf );
+      push_piece( i_end, 0, s_end - m_s0[i_end] );
     }
   }
 
@@ -2026,6 +2050,10 @@ namespace G2lib
 
     integer icurve = 0;
     DST            = Utils::Inf<real_type>();
+    Utils::Check( !m_clothoid_list.empty(), "ClothoidList::closest_point_internal, empty list\n" );
+    // outputs are always set (start of the curve), also if no triangle improves DST (e.g. NaN input)
+    s = m_s0.front();
+    m_clothoid_list.front().eval_ISO( 0, offs, x, y );
 
     if ( m_aabb_tree.num_tree_nodes() > G2LIB_AABB_MIN_NODES && intersect_with_AABBtree )
     {
@@ -2310,9 +2338,9 @@ namespace G2lib
     reduce_abscissa( s_begin, this->length() );
     reduce_abscissa( s_end, this->length() );
 
-    // get initial and final segment
-    integer       i_begin = find_at_s( s_begin );
-    integer       i_end   = find_at_s( s_end );
+    // get initial and final segment (no wrap: on a closed curve s_end = L must stay L, not 0)
+    integer       i_begin = find_at_s_no_wrap( s_begin );
+    integer       i_end   = find_at_s_no_wrap( s_end );
     integer const nsegs   = static_cast<integer>( m_clothoid_list.size() );
     integer       res     = 0;
     if ( i_begin == i_end && s_begin <= s_end )
@@ -2336,13 +2364,17 @@ namespace G2lib
       ClothoidCurve   C0  = m_clothoid_list[i_begin];  // crea copia
       ClothoidCurve   C1  = m_clothoid_list[i_end];    // crea copia
 
-      // taglia il segmento
-      C0.trim( s_begin - ss0, C0.length() );
-
-      // calcolo closest point
-      res = C0.closest_point_ISO( qx, qy, x, y, s, t, dst );
-      s += s_begin;
+      // taglia il segmento (a zero-length part, s on a node, is skipped)
+      dst    = Utils::Inf<real_type>();
       icurve = i_begin;
+      if ( s_begin - ss0 < C0.length() )
+      {
+        C0.trim( s_begin - ss0, C0.length() );
+
+        // calcolo closest point
+        res = C0.closest_point_ISO( qx, qy, x, y, s, t, dst );
+        s += s_begin;
+      }
 
       G2LIB_DEBUG_MESSAGE(
         "ClothoidList::closest_point_in_s_range_ISO: first segment {} dst = {} res = {}\n",
@@ -2350,25 +2382,28 @@ namespace G2lib
         dst,
         res );
 
-      C1.trim( 0, s_end - ss1 );
-      integer res1 = C1.closest_point_ISO( qx, qy, x1, y1, s1, t1, dst1 );
-      s1 += ss1;
-
-      G2LIB_DEBUG_MESSAGE(
-        "ClothoidList::closest_point_in_s_range_ISO: last segment {} dst = {} res = {}\n",
-        i_end,
-        dst1,
-        res1 );
-
-      if ( dst1 < dst )
+      if ( s_end - ss1 > 0 )
       {
-        x      = x1;
-        y      = y1;
-        s      = s1;
-        t      = t1;
-        dst    = dst1;
-        res    = res1;
-        icurve = i_end;
+        C1.trim( 0, s_end - ss1 );
+        integer res1 = C1.closest_point_ISO( qx, qy, x1, y1, s1, t1, dst1 );
+        s1 += ss1;
+
+        G2LIB_DEBUG_MESSAGE(
+          "ClothoidList::closest_point_in_s_range_ISO: last segment {} dst = {} res = {}\n",
+          i_end,
+          dst1,
+          res1 );
+
+        if ( dst1 < dst )
+        {
+          x      = x1;
+          y      = y1;
+          s      = s1;
+          t      = t1;
+          dst    = dst1;
+          res    = res1;
+          icurve = i_end;
+        }
       }
 
       // ci sono altri segmenti completi? (strictly between first and last one)
@@ -2378,7 +2413,7 @@ namespace G2lib
       if ( i_first <= i_last )
       {
         integer icurve1;
-        res1 = this->closest_point_in_range_ISO( qx, qy, i_first, i_last, x1, y1, s1, t1, dst1, icurve1 );
+        integer const res1 = this->closest_point_in_range_ISO( qx, qy, i_first, i_last, x1, y1, s1, t1, dst1, icurve1 );
         G2LIB_DEBUG_MESSAGE(
           "ClothoidList::closest_point_in_s_range_ISO: range [{},{}] dst = {} res = {}\n",
           i_first,

@@ -158,40 +158,81 @@ namespace G2lib
     return atan( x ) / x;
   }
 
+  /*
+  // The closed forms of the derivatives of atan(x)/x suffer from cancellation (absolute error ~ eps/x^2 for
+  // Atanc_D/Atanc_DD, ~ eps/x^3 for Atanc_DDD), so that near the origin the Taylor series
+  //
+  //   atan(x)/x = sum_{n>=0} (-1)^n x^(2n)/(2n+1)
+  //
+  // differentiated term by term is used: the terms decrease like x^(2n) and the sum is stopped when
+  // the next terms are below the rounding level.
+  */
   real_type Atanc_D( real_type const x )
   {
-    real_type const x2{ x * x };
-    if ( abs( x ) < 0.03 )
+    if ( abs( x ) < 0.5 )
     {
-      return x *
-             ( -( 2. / 3. ) +
-               x2 * ( ( 4. / 5. ) +
-                      x2 * ( -( 6. / 7. ) + x2 * ( ( 8. / 9. ) + x2 * ( -( 10. / 11. ) + x2 * ( 12. / 13. ) ) ) ) ) );
+      // x * sum_{n>=1} (-1)^n 2n/(2n+1) x^(2n-2)
+      real_type const x2{ x * x };
+      real_type       sum{ 0 };
+      real_type       p{ 1 };  // x^(2n-2)
+      real_type       sg{ -1 };
+      for ( int n = 1; n < 200; ++n )
+      {
+        real_type const t{ sg * ( ( 2.0 * n ) / ( 2.0 * n + 1 ) ) * p };
+        sum += t;
+        if ( abs( t ) <= 1e-18 * abs( sum ) ) break;
+        p *= x2;
+        sg = -sg;
+      }
+      return x * sum;
     }
+    real_type const x2{ x * x };
     return ( 1 / ( 1 + x2 ) - atan( x ) / x ) / x;
   }
 
   real_type Atanc_DD( real_type const x )
   {
-    real_type const x2{ x * x };
-    if ( abs( x ) < 0.02 )
+    if ( abs( x ) < 0.6 )
     {
-      return -2. / 3. +
-             x2 * ( ( 12. / 5. ) +
-                    x2 * ( -( 30. / 7. ) + x2 * ( ( 56. / 9. ) + x2 * ( -( 90. / 11. ) + x2 * ( 132. / 13. ) ) ) ) );
+      // sum_{n>=1} (-1)^n 2n(2n-1)/(2n+1) x^(2n-2)
+      real_type const x2{ x * x };
+      real_type       sum{ 0 };
+      real_type       p{ 1 };  // x^(2n-2)
+      real_type       sg{ -1 };
+      for ( int n = 1; n < 200; ++n )
+      {
+        real_type const t{ sg * ( ( 2.0 * n * ( 2.0 * n - 1 ) ) / ( 2.0 * n + 1 ) ) * p };
+        sum += t;
+        if ( abs( t ) <= 1e-18 * abs( sum ) ) break;
+        p *= x2;
+        sg = -sg;
+      }
+      return sum;
     }
+    real_type const x2{ x * x };
     return ( 2 * atan( x ) / x - ( 4 * x2 + 2 ) / power2( 1 + x2 ) ) / x2;
   }
 
   real_type Atanc_DDD( real_type const x )
   {
-    real_type const x2{ x * x };
-    if ( abs( x ) < 0.02 )
+    if ( abs( x ) < 0.7 )
     {
-      return x *
-             ( 24. / 5. + x2 * ( -120. / 7. +
-                                 x2 * ( 112. / 3. + x2 * ( -720. / 11. + x2 * ( 1320. / 13. - x2 * 728. / 5. ) ) ) ) );
+      // x * sum_{n>=2} (-1)^n 2n(2n-1)(2n-2)/(2n+1) x^(2n-4)
+      real_type const x2{ x * x };
+      real_type       sum{ 0 };
+      real_type       p{ 1 };  // x^(2n-4)
+      real_type       sg{ 1 };
+      for ( int n = 2; n < 200; ++n )
+      {
+        real_type const t{ sg * ( ( 2.0 * n * ( 2.0 * n - 1 ) * ( 2.0 * n - 2 ) ) / ( 2.0 * n + 1 ) ) * p };
+        sum += t;
+        if ( abs( t ) <= 1e-18 * abs( sum ) ) break;
+        p *= x2;
+        sg = -sg;
+      }
+      return x * sum;
     }
+    real_type const x2{ x * x };
     return ( ( ( 18 * x2 + 16 ) * x2 + 6 ) / power3( x2 + 1 ) - 6 * atan( x ) / x ) / ( x2 * x );
   }
 

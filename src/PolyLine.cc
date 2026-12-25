@@ -456,7 +456,10 @@ namespace G2lib
       m_s0.back() );
 
     auto const i_begin = find_at_s( s_begin );
-    auto const i_end   = find_at_s( s_end );
+    auto       i_end   = find_at_s( s_end );
+    // s_end exactly on an interior node k: find_at_s returns the segment k that starts there,
+    // the last segment to keep is k-1 (taken whole, no zero-length segment at the end)
+    if ( i_end > i_begin && s_end <= m_s0[i_end] ) --i_end;
     // LineSegment::trim( a, b ) wants abscissa LOCAL to the segment
     if ( i_begin == i_end )
     {
@@ -464,8 +467,8 @@ namespace G2lib
     }
     else
     {
-      m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], m_s0[i_begin + 1] - m_s0[i_begin] );
-      m_polyline_list[i_end].trim( 0, s_end - m_s0[i_end] );
+      m_polyline_list[i_begin].trim( s_begin - m_s0[i_begin], m_polyline_list[i_begin].length() );
+      if ( s_end < m_s0[i_end + 1] ) m_polyline_list[i_end].trim( 0, s_end - m_s0[i_end] );
     }
     m_polyline_list.erase( m_polyline_list.begin() + static_cast<LS_dist_type>( i_end + 1 ), m_polyline_list.end() );
     m_polyline_list.erase( m_polyline_list.begin(), m_polyline_list.begin() + static_cast<LS_dist_type>( i_begin ) );
@@ -481,6 +484,15 @@ namespace G2lib
 
   void PolyLine::trim( real_type s_begin, real_type s_end, PolyLine & newPL ) const
   {
+    if ( &newPL == this )
+    {
+      // newPL.init() would destroy the source before it is read: work on a temporary
+      PolyLine tmp{ "PolyLine::trim temporary tmp" };
+      this->trim( s_begin, s_end, tmp );
+      newPL.copy( tmp );
+      return;
+    }
+
     newPL.init();
 
     if ( m_polyline_list.empty() ) return;
@@ -494,45 +506,42 @@ namespace G2lib
     integer       i_begin{ find_at_s( s_begin ) };
     integer       i_end{ find_at_s( s_end ) };
 
+    // append the part [a,b] (abscissa local to the segment) of the segment idx,
+    // an empty or zero-length part (s on a node) is not appended
+    auto push_piece = [&]( integer const idx, real_type a, real_type b )
+    {
+      LineSegment S{ m_polyline_list[idx] };
+      real_type const len{ S.length() };
+      if ( a < 0 ) a = 0;
+      if ( b > len ) b = len;
+      if ( !( b > a ) ) return;
+      if ( a > 0 || b < len ) S.trim( a, b );
+      // push_back( LineSegment ) moves the segment to the end point
+      if ( newPL.m_polyline_list.empty() ) newPL.init( S.x_begin(), S.y_begin() );
+      newPL.push_back( S );
+    };
+    real_type const inf{ Utils::Inf<real_type>() };
+
     if ( s_begin < s_end )
     {
       // get initial and final segment
       if ( i_begin == i_end )
       {  // stesso segmento
-        real_type   ss0{ m_s0[i_begin] };
-        LineSegment LL{ m_polyline_list[i_begin] };
-        LL.trim( s_begin - ss0, s_end - ss0 );
-        newPL.init( LL.x_begin(), LL.y_begin() );  // push_back( LineSegment ) moves the segment to the end point
-        newPL.push_back( LL );
+        push_piece( i_begin, s_begin - m_s0[i_begin], s_end - m_s0[i_begin] );
       }
       else
       {
-        LineSegment L0{ m_polyline_list[i_begin] };
-        L0.trim( s_begin - m_s0[i_begin], L0.length() );
-        newPL.init( L0.x_begin(), L0.y_begin() );
-        newPL.push_back( L0 );
-
-        for ( ++i_begin; i_begin < i_end; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
-
-        LineSegment L1{ m_polyline_list[i_end] };
-        L1.trim( 0, s_end - m_s0[i_end] );
-        newPL.push_back( L1 );
+        push_piece( i_begin, s_begin - m_s0[i_begin], inf );
+        for ( ++i_begin; i_begin < i_end; ++i_begin ) push_piece( i_begin, 0, inf );
+        push_piece( i_end, 0, s_end - m_s0[i_end] );
       }
     }
     else
     {
-      LineSegment L0{ m_polyline_list[i_begin] };
-      L0.trim( s_begin - m_s0[i_begin], L0.length() );
-      newPL.init( L0.x_begin(), L0.y_begin() );
-      newPL.push_back( L0 );
-
-      for ( ++i_begin; i_begin < n_seg; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
-
-      for ( i_begin = 0; i_begin < i_end; ++i_begin ) newPL.push_back( m_polyline_list[i_begin] );
-
-      LineSegment L1{ m_polyline_list[i_end] };
-      L1.trim( 0, s_end - m_s0[i_end] );
-      newPL.push_back( L1 );
+      push_piece( i_begin, s_begin - m_s0[i_begin], inf );
+      for ( ++i_begin; i_begin < n_seg; ++i_begin ) push_piece( i_begin, 0, inf );
+      for ( i_begin = 0; i_begin < i_end; ++i_begin ) push_piece( i_begin, 0, inf );
+      push_piece( i_end, 0, s_end - m_s0[i_end] );
     }
   }
 

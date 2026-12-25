@@ -827,7 +827,7 @@ namespace G2lib
       eval_ISO( s, offs, x, y );
       th = theta( s );
       k  = theta_D( s );
-      k /= 1 + offs * k;  // scale curvature
+      k /= 1 - offs * k;  // scale curvature (offset speed is 1 - offs*k)
     }
 
     //!
@@ -851,7 +851,7 @@ namespace G2lib
       eval_SAE( s, offs, x, y );
       th = theta( s );
       k  = theta_D( s );
-      k /= 1 - offs * k;  // scale curvature
+      k /= 1 + offs * k;  // scale curvature (SAE is ISO with -offs)
     }
 
     // . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .

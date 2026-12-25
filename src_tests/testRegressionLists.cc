@@ -31,6 +31,7 @@
 
 #include <cmath>
 #include <functional>
+#include <limits>
 #include <random>
 #include <string>
 #include <vector>
@@ -912,6 +913,490 @@ namespace
     }
   }
 
+
+  // ---------------------------------------------------------------------------
+  // helpers for the trim checks
+  // ---------------------------------------------------------------------------
+
+  // zig-zag through (0,0),(1,1),(2,0),(3,1): 3 pieces, every node is an interior node of the list
+  const real_type g_zx[4]{ 0, 1, 2, 3 };
+  const real_type g_zy[4]{ 0, 1, 0, 1 };
+
+  // expected data of a trim( s_begin, s_end ) of the zig-zag
+  struct trim_case
+  {
+    string    name;
+    real_type s_begin, s_end;  // in units of the length of the first piece
+    int       nseg;            // expected number of pieces after the trim
+    real_type xb, yb, xe, ye;  // expected end points
+  };
+
+  // 3 pieces of the same length L0 (zig-zag): begin/end at nodes and inside the pieces
+  vector<trim_case> zigzag_cases()
+  {
+    return {
+      { "trim(0,L0): end on the first interior node", 0, 1, 1, 0, 0, 1, 1 },
+      { "trim(0,2L0): end on the second interior node", 0, 2, 2, 0, 0, 2, 0 },
+      { "trim(L0,2L0): begin and end on nodes", 1, 2, 1, 1, 1, 2, 0 },
+      { "trim(L0,3L0): begin on a node, end on the last node", 1, 3, 2, 1, 1, 3, 1 },
+      { "trim(2L0,3L0): last piece", 2, 3, 1, 2, 0, 3, 1 },
+      { "trim(0,3L0): whole curve", 0, 3, 3, 0, 0, 3, 1 },
+      { "trim(L0/2,2L0): begin inside, end on a node", 0.5, 2, 2, 0.5, 0.5, 2, 0 },
+      { "trim(L0,2.5L0): begin on a node, end inside", 1, 2.5, 2, 1, 1, 2.5, 0.5 },
+    };
+  }
+
+  // ---------------------------------------------------------------------------
+  // 14. trim with s_begin / s_end exactly on an interior node (a: BiarcList, b: PolyLine, c: ClothoidList)
+  // ---------------------------------------------------------------------------
+  void test_trim_on_nodes_biarclist()
+  {
+    {
+      BiarcList BL0( "bl" );
+      check( BL0.build_G1( 4, g_zx, g_zy ), "BiarcList::build_G1 zig-zag" );
+      check( BL0.num_segments() == 3, "BiarcList: 3 biarcs" );
+      real_type const Lp[3]{ BL0.get( 0 ).length(), BL0.get( 1 ).length(), BL0.get( 2 ).length() };
+      // abscissa of the node k (sum of the lengths of the pieces before it)
+      real_type const node[4]{ 0, Lp[0], Lp[0] + Lp[1], Lp[0] + Lp[1] + Lp[2] };
+      check_near( "BiarcList: total length == sum of the biarcs", BL0.length(), node[3], 1e-13 );
+      // (begin node, end node, expected pieces), pieces are whole biarcs
+      int const nodes[][3]{ { 0, 1, 1 }, { 0, 2, 2 }, { 1, 2, 1 }, { 1, 3, 2 }, { 2, 3, 1 }, { 0, 3, 3 } };
+      for ( auto const & c : nodes )
+      {
+        BiarcList BL( "bl" );
+        BL.build_G1( 4, g_zx, g_zy );
+        string const what = fmt::format( "BiarcList::trim(node {}, node {})", c[0], c[1] );
+        try
+        {
+          BL.trim( node[c[0]], node[c[1]] );
+          check( BL.num_segments() == c[2], fmt::format( "{}: {} biarcs (got {})", what, c[2], BL.num_segments() ) );
+          check_near( what + ": length", BL.length(), node[c[1]] - node[c[0]], 1e-12 );
+          check_near( what + ": x_begin", BL.x_begin(), g_zx[c[0]], 1e-12 );
+          check_near( what + ": y_begin", BL.y_begin(), g_zy[c[0]], 1e-12 );
+          check_near( what + ": x_end", BL.x_end(), g_zx[c[1]], 1e-12 );
+          check_near( what + ": y_end", BL.y_end(), g_zy[c[1]], 1e-12 );
+          bool positive{ true };
+          for ( integer i = 0; i < BL.num_segments(); ++i ) positive = positive && BL.get( i ).length() > 1e-6;
+          check( positive, what + ": no zero-length biarc" );
+        }
+        catch ( std::exception const & e )
+        {
+          check( false, what + fmt::format( ": exception {}", e.what() ) );
+        }
+      }
+      {
+        // begin inside a biarc, end on a node
+        BiarcList BL( "bl" );
+        BL.build_G1( 4, g_zx, g_zy );
+        BL.trim( 0.5 * Lp[0], node[2] );
+        check( BL.num_segments() == 2, "BiarcList::trim(L0/2, node 2): 2 biarcs" );
+        check_near( "BiarcList::trim(L0/2, node 2): length", BL.length(), node[2] - 0.5 * Lp[0], 1e-12 );
+        check_near( "BiarcList::trim(L0/2, node 2): x_end", BL.x_end(), 2, 1e-12 );
+        check_near( "BiarcList::trim(L0/2, node 2): y_end", BL.y_end(), 0, 1e-12 );
+      }
+    }
+  }
+
+  void test_trim_on_nodes_polyline()
+  {
+    // the pieces of the zig-zag have the same length
+    {
+      PolyLine P1( "p1" );
+      P1.build( 2, g_zx, g_zy );
+      real_type const L0 = P1.length();
+      check_near( "PolyLine zig-zag: piece length", L0, std::sqrt( 2.0 ), 1e-14 );
+
+      for ( auto const & c : zigzag_cases() )
+      {
+        string const what = "PolyLine::" + c.name;
+        try
+        {
+          PolyLine P( "p" );
+          P.build( 4, g_zx, g_zy );
+          P.trim( c.s_begin * L0, c.s_end * L0 );
+          check( P.num_segments() == c.nseg, fmt::format( "{}: {} segments (got {})", what, c.nseg, P.num_segments() ) );
+          check_near( what + ": length", P.length(), ( c.s_end - c.s_begin ) * L0, 1e-13 );
+          check_near( what + ": x_begin", P.x_begin(), c.xb, 1e-13 );
+          check_near( what + ": y_begin", P.y_begin(), c.yb, 1e-13 );
+          check_near( what + ": x_end", P.x_end(), c.xe, 1e-13 );
+          check_near( what + ": y_end", P.y_end(), c.ye, 1e-13 );
+          bool positive{ true };
+          for ( integer i = 0; i < P.num_segments(); ++i ) positive = positive && P.getSegment( i ).length() > 1e-6;
+          check( positive, what + ": no zero-length segment" );
+
+          // trim into another object
+          PolyLine P0( "p0" );
+          P0.build( 4, g_zx, g_zy );
+          PolyLine N( "n" );
+          P0.trim( c.s_begin * L0, c.s_end * L0, N );
+          string const what2 = "PolyLine::trim(.,.,new) " + c.name;
+          check( N.num_segments() == c.nseg, fmt::format( "{}: {} segments (got {})", what2, c.nseg, N.num_segments() ) );
+          check_near( what2 + ": length", N.length(), ( c.s_end - c.s_begin ) * L0, 1e-13 );
+          check_near( what2 + ": x_begin", N.x_begin(), c.xb, 1e-13 );
+          check_near( what2 + ": y_end", N.y_end(), c.ye, 1e-13 );
+          bool positive2{ true };
+          for ( integer i = 0; i < N.num_segments(); ++i ) positive2 = positive2 && N.getSegment( i ).length() > 1e-6;
+          check( positive2, what2 + ": no zero-length segment" );
+        }
+        catch ( std::exception const & e )
+        {
+          check( false, what + fmt::format( ": exception {}", e.what() ) );
+        }
+      }
+    }
+  }
+
+  void test_trim_on_nodes_clothoidlist()
+  {
+    {
+      // G1 clothoids through the zig-zag: the pieces have different lengths, use the true nodes
+      ClothoidList CL0( "cl" );
+      check( CL0.build_G1( 4, g_zx, g_zy ), "ClothoidList::build_G1 zig-zag" );
+      check( CL0.num_segments() == 3, "ClothoidList: 3 clothoids" );
+      real_type const Lp[3]{ CL0.get( 0 ).length(), CL0.get( 1 ).length(), CL0.get( 2 ).length() };
+      real_type const node[4]{ 0, Lp[0], Lp[0] + Lp[1], Lp[0] + Lp[1] + Lp[2] };
+      int const       nodes[][3]{ { 0, 1, 1 }, { 0, 2, 2 }, { 1, 2, 1 }, { 1, 3, 2 }, { 2, 3, 1 }, { 0, 3, 3 } };
+      for ( auto const & c : nodes )
+      {
+        string const what = fmt::format( "ClothoidList::trim(node {}, node {})", c[0], c[1] );
+        try
+        {
+          ClothoidList CL( "cl" );
+          CL.build_G1( 4, g_zx, g_zy );
+          CL.trim( node[c[0]], node[c[1]] );
+          check( CL.num_segments() == c[2], fmt::format( "{}: {} clothoids (got {})", what, c[2], CL.num_segments() ) );
+          check_near( what + ": length", CL.length(), node[c[1]] - node[c[0]], 1e-12 );
+          check_near( what + ": x_begin", CL.x_begin(), g_zx[c[0]], 1e-12 );
+          check_near( what + ": y_begin", CL.y_begin(), g_zy[c[0]], 1e-12 );
+          check_near( what + ": x_end", CL.x_end(), g_zx[c[1]], 1e-12 );
+          check_near( what + ": y_end", CL.y_end(), g_zy[c[1]], 1e-12 );
+
+          ClothoidList CL1( "cl1" );
+          CL1.build_G1( 4, g_zx, g_zy );
+          ClothoidList N( "n" );
+          CL1.trim( node[c[0]], node[c[1]], N );
+          string const what2 = fmt::format( "ClothoidList::trim(node {}, node {}, new)", c[0], c[1] );
+          check( N.num_segments() == c[2], fmt::format( "{}: {} clothoids (got {})", what2, c[2], N.num_segments() ) );
+          check_near( what2 + ": length", N.length(), node[c[1]] - node[c[0]], 1e-12 );
+          check_near( what2 + ": x_end", N.x_end(), g_zx[c[1]], 1e-12 );
+          check_near( what2 + ": y_end", N.y_end(), g_zy[c[1]], 1e-12 );
+          bool positive{ true };
+          for ( integer i = 0; i < N.num_segments(); ++i ) positive = positive && N.get( i ).length() > 1e-6;
+          check( positive, what2 + ": no zero-length clothoid" );
+        }
+        catch ( std::exception const & e )
+        {
+          check( false, what + fmt::format( ": exception {}", e.what() ) );
+        }
+      }
+      {
+        ClothoidList CL( "cl" );
+        CL.build_G1( 4, g_zx, g_zy );
+        ClothoidList N( "n" );
+        CL.trim( 0.5 * Lp[0], node[2], N );
+        check( N.num_segments() == 2, "ClothoidList::trim(L0/2, node 2, new): 2 clothoids" );
+        check_near( "ClothoidList::trim(L0/2, node 2, new): length", N.length(), node[2] - 0.5 * Lp[0], 1e-12 );
+        check_near( "ClothoidList::trim(L0/2, node 2, new): x_end", N.x_end(), 2, 1e-12 );
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 15. closed ClothoidList: range functions must not wrap s_end = L to 0
+  // ---------------------------------------------------------------------------
+  void test_closed_list_ranges()
+  {
+    real_type const x[5]{ 1, 0, -1, 0, 1 };
+    real_type const y[5]{ 0, 1, 0, -1, 0 };
+    ClothoidList    CL( "closed" );
+    check( CL.build_G2_cyclic( 5, x, y ), "build_G2_cyclic on the 4 points of the unit circle" );
+    check( CL.is_closed() && CL.num_segments() == 4, "closed list with 4 clothoids" );
+    real_type const L = CL.length();
+
+    real_type const qx = -1.5, qy = 0.1;
+    real_type       x0, y0, s0, t0, d0;
+    CL.closest_point_ISO( qx, qy, x0, y0, s0, t0, d0 );
+    real_type xr, yr, sr, tr, dr;
+    integer   ic;
+    CL.closest_point_in_s_range_ISO( qx, qy, 0, L, xr, yr, sr, tr, dr, ic );
+    fmt::print( "    closest_point_ISO: ({:.6f},{:.6f}) d={:.6f}; in_s_range(0,L): ({:.6f},{:.6f}) d={:.6f}\n", x0, y0, d0, xr, yr, dr );
+    check( d0 < 0.6, fmt::format( "closest_point_ISO distance {:.4f} < 0.6 (true value 0.503)", d0 ) );
+    check_near( "closest_point_in_s_range_ISO(0,L) distance == closest_point_ISO", dr, d0, 1e-9 );
+    check_near( "closest_point_in_s_range_ISO(0,L) x", xr, x0, 1e-8 );
+    check_near( "closest_point_in_s_range_ISO(0,L) y", yr, y0, 1e-8 );
+    // the same range given as [-L, L] or [L, 2L] reduces to the same full turn only for begin/end inside [0,L]
+    // s_end on an interior node: no zero-length piece
+    real_type const sn = CL.get( 0 ).length() + CL.get( 1 ).length();
+    CL.closest_point_in_s_range_ISO( -1.0, 0.0, 0, sn, xr, yr, sr, tr, dr, ic );
+    check_near( "closest_point_in_s_range_ISO(0,node 2): query (-1,0) is the node 2, distance", dr, 0, 1e-6 );
+    check_near( "closest_point_in_s_range_ISO(0,node 2): s", sr, sn, 1e-5 );
+
+    // trim of the whole closed curve: 4 clothoids, same length (no extra zero-length piece)
+    ClothoidList N( "n" );
+    CL.trim( 0, L, N );
+    check( N.num_segments() == 4, fmt::format( "closed list trim(0,L,new): 4 clothoids (got {})", N.num_segments() ) );
+    check_near( "closed list trim(0,L,new): length", N.length(), L, 1e-12 );
+    check_near( "closed list trim(0,L,new): x_end", N.x_end(), 1, 1e-10 );
+    check_near( "closed list trim(0,L,new): y_end", N.y_end(), 0, 1e-10 );
+    check( !N.is_closed(), "closed list trim(0,L,new): the result is open" );
+    ClothoidList C2( CL );
+    C2.trim( 0, L );
+    check( C2.num_segments() == 4, fmt::format( "closed list trim(0,L): 4 clothoids (got {})", C2.num_segments() ) );
+    check_near( "closed list trim(0,L): length", C2.length(), L, 1e-12 );
+    // begin and end on interior nodes of the closed list
+    ClothoidList M( "m" );
+    CL.trim( CL.get( 0 ).length(), sn, M );
+    check( M.num_segments() == 1, fmt::format( "closed list trim(node 1,node 2,new): 1 clothoid (got {})", M.num_segments() ) );
+    check_near( "closed list trim(node 1,node 2,new): x_begin", M.x_begin(), 0, 1e-10 );
+    check_near( "closed list trim(node 1,node 2,new): x_end", M.x_end(), -1, 1e-10 );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 16. Dubins / Dubins3p closest_point_ISO with offset: s is the base abscissa
+  // ---------------------------------------------------------------------------
+  template <typename Curve> void check_closest_with_offset( string const & tag, Curve const & D, vector<std::pair<real_type, real_type>> const & Q )
+  {
+    real_type const L = D.length();
+    for ( real_type const offs : { 0.5, -0.5 } )
+    {
+      // dense sampling of the offset curve, independent of closest_point_ISO
+      int const         N = 40000;
+      vector<real_type> sx( N + 1 ), sy( N + 1 );
+      for ( int i = 0; i <= N; ++i ) D.eval_ISO( L * i / N, offs, sx[i], sy[i] );
+      for ( auto const & q : Q )
+      {
+        real_type x, y, s, t, dst;
+        integer const res = D.closest_point_ISO( q.first, q.second, offs, x, y, s, t, dst );
+        (void) res;
+        real_type xe, ye;
+        D.eval_ISO( s, offs, xe, ye );
+        real_type best{ 1e300 };
+        for ( int i = 0; i <= N; ++i ) best = std::min( best, std::hypot( sx[i] - q.first, sy[i] - q.second ) );
+        string const what = fmt::format( "{} closest_point_ISO(({},{}), offs={})", tag, q.first, q.second, offs );
+        check_near( what + ": |eval_ISO(s,offs)-(x,y)|", std::hypot( xe - x, ye - y ), 0, 1e-9 );
+        check_near( what + ": dst == |q-(x,y)|", dst, std::hypot( q.first - x, q.second - y ), 1e-9 );
+        check_near( what + ": dst vs brute force sampling", dst, best, 1e-5 );
+        check( s >= -1e-12 && s <= L + 1e-12, fmt::format( "{}: s={:.6f} in [0,L={:.6f}]", what, s, L ) );
+
+        // SAE: offset with the opposite sign
+        integer const res_sae = D.closest_point_SAE( q.first, q.second, -offs, x, y, s, t, dst );
+        (void) res_sae;
+        D.eval_SAE( s, -offs, xe, ye );
+        check_near( what + " (SAE): |eval_SAE(s,-offs)-(x,y)|", std::hypot( xe - x, ye - y ), 0, 1e-9 );
+      }
+    }
+  }
+
+  void test_dubins_closest_offset()
+  {
+    Dubins D( "d" );
+    check( D.build( 0, 0, 0, 10, 5, 0, 1 ), "Dubins::build(0,0,0,10,5,0,kmax=1)" );
+    check_closest_with_offset( "Dubins", D, { { 5, 3 }, { 1, 1 }, { 9, 4.5 }, { 5, -3 }, { 11, 6 } } );
+  }
+
+  void test_dubins3p_closest_offset()
+  {
+    Dubins3p P( "p" );
+    check( P.build( 0, 0, 0, 2, 2, 4, 0, 0, 1.0, Dubins3pBuildType::PATTERN_SEARCH ), "Dubins3p::build (pattern search)" );
+    check_closest_with_offset( "Dubins3p", P, { { 1, 3 }, { 3, 1 }, { 0.5, -1 }, { 4, 1.5 }, { 2, 2.5 }, { 5, 0 } } );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 17. init() resets the closed flag, build( ClothoidList ) copies it
+  // ---------------------------------------------------------------------------
+  void test_closed_flag_reset()
+  {
+    real_type const cx[5]{ 1, 0, -1, 0, 1 };
+    real_type const cy[5]{ 0, 1, 0, -1, 0 };
+    real_type const ox[4]{ 0, 1, 2, 3 };
+    real_type const oy[4]{ 0, 1, 0, 1 };
+
+    ClothoidList CL( "c" );
+    check( CL.build_G2_cyclic( 5, cx, cy ), "build_G2_cyclic" );
+    check( CL.is_closed(), "closed after build_G2_cyclic" );
+    CL.build_G1( 4, ox, oy );
+    check( !CL.is_closed(), "build_G1 after build_G2_cyclic: is_closed() == false" );
+
+    CL.build_G2_cyclic( 5, cx, cy );
+    CL.build_G2( 4, ox, oy, 0.0, 0.0 );  // fixed initial/final angle
+    check( !CL.is_closed(), "build_G2 after build_G2_cyclic: is_closed() == false" );
+
+    CL.build_G2_cyclic( 5, cx, cy );
+    CL.init();
+    check( !CL.is_closed(), "init() resets the closed flag" );
+
+    CL.build_G2_cyclic( 5, cx, cy );
+    CL.build( make_line( 0, 0, 1, 0 ) );
+    check( !CL.is_closed(), "build(LineSegment) after build_G2_cyclic: is_closed() == false" );
+
+    // build( ClothoidList ) and operator= behave like copy()
+    ClothoidList Closed( "closed" );
+    Closed.build_G2_cyclic( 5, cx, cy );
+    ClothoidList A( "a" );
+    A.build( Closed );
+    check( A.is_closed(), "build(ClothoidList closed): is_closed() == true" );
+    ClothoidList B( "b" );
+    B.copy( Closed );
+    check( B.is_closed() == A.is_closed(), "build(ClothoidList) and copy() agree on the closed flag" );
+    ClothoidList Open( "open" );
+    Open.build_G1( 4, ox, oy );
+    A.build( Open );
+    check( !A.is_closed(), "build(ClothoidList open) on a closed list: is_closed() == false" );
+    ClothoidList C( "c" );
+    C = Closed;
+    check( C.is_closed(), "operator= copies the closed flag" );
+    C = Open;
+    check( !C.is_closed(), "operator= (open source) clears the closed flag" );
+  }
+
+  // ---------------------------------------------------------------------------
+  // 18. trim( a, b, out ) with out == *this
+  // ---------------------------------------------------------------------------
+  void test_trim_into_this()
+  {
+    real_type const ox[5]{ 0, 1, 2, 3, 4 };
+    real_type const oy[5]{ 0, 1, 0, 1, 0 };
+    {
+      PolyLine P( "p" ), R( "r" ), N( "n" );
+      P.build( 5, ox, oy );
+      R.build( 5, ox, oy );
+      R.trim( 0.7, 2.9, N );
+      P.trim( 0.7, 2.9, P );
+      check( P.num_segments() == N.num_segments(), fmt::format( "PolyLine trim into *this: {} segments (separate: {})", P.num_segments(), N.num_segments() ) );
+      check_near( "PolyLine trim into *this: length", P.length(), N.length(), 1e-14 );
+      check_near( "PolyLine trim into *this: x_begin", P.x_begin(), N.x_begin(), 1e-14 );
+      check_near( "PolyLine trim into *this: y_begin", P.y_begin(), N.y_begin(), 1e-14 );
+      check_near( "PolyLine trim into *this: x_end", P.x_end(), N.x_end(), 1e-14 );
+      check_near( "PolyLine trim into *this: y_end", P.y_end(), N.y_end(), 1e-14 );
+      check_near( "PolyLine trim into *this: X at the middle", P.X( 0.5 * P.length() ), N.X( 0.5 * N.length() ), 1e-14 );
+      // a further push_back must start from the new end point
+      P.push_back( 10, 10 );
+      check_near( "PolyLine trim into *this: push_back continues from the end", P.length(), N.length() + std::hypot( 10 - N.x_end(), 10 - N.y_end() ), 1e-12 );
+    }
+    {
+      ClothoidList CL( "c" ), R( "r" ), N( "n" );
+      CL.build_G1( 5, ox, oy );
+      R.build_G1( 5, ox, oy );
+      real_type const L = R.length();
+      R.trim( 0.3 * L, 0.8 * L, N );
+      CL.trim( 0.3 * L, 0.8 * L, CL );
+      check( CL.num_segments() == N.num_segments(), fmt::format( "ClothoidList trim into *this: {} clothoids (separate: {})", CL.num_segments(), N.num_segments() ) );
+      check_near( "ClothoidList trim into *this: length", CL.length(), N.length(), 1e-13 );
+      check_near( "ClothoidList trim into *this: length value", CL.length(), 0.5 * L, 1e-12 );
+      check_near( "ClothoidList trim into *this: x_begin", CL.x_begin(), N.x_begin(), 1e-13 );
+      check_near( "ClothoidList trim into *this: x_end", CL.x_end(), N.x_end(), 1e-13 );
+      check_near( "ClothoidList trim into *this: y_end", CL.y_end(), N.y_end(), 1e-13 );
+      check_near( "ClothoidList trim into *this: X at the middle", CL.X( 0.5 * CL.length() ), N.X( 0.5 * N.length() ), 1e-13 );
+    }
+    {
+      // closed list: the result is open, as when trimming into a separate object
+      real_type const x[5]{ 1, 0, -1, 0, 1 };
+      real_type const y[5]{ 0, 1, 0, -1, 0 };
+      ClothoidList    CL( "c" ), N( "n" );
+      CL.build_G2_cyclic( 5, x, y );
+      CL.trim( 0.1, 3.0, N );
+      CL.trim( 0.1, 3.0, CL );
+      check( CL.num_segments() == N.num_segments(), "closed ClothoidList trim into *this: same segments as trim into another object" );
+      check_near( "closed ClothoidList trim into *this: length", CL.length(), N.length(), 1e-13 );
+      check( CL.is_closed() == N.is_closed(), "closed ClothoidList trim into *this: same closed flag" );
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 19. closest point with a NaN query: outputs are always initialised
+  // ---------------------------------------------------------------------------
+  void test_closest_nan_query()
+  {
+    real_type const nan = std::numeric_limits<real_type>::quiet_NaN();
+    for ( int n : { 4, 200 } )  // few segments: no AABB candidates, many: AABB tree
+    {
+      vector<real_type> x( n ), y( n );
+      for ( int i = 0; i < n; ++i )
+      {
+        x[i] = i;
+        y[i] = ( i % 2 ) != 0 ? 1 : 0;
+      }
+      {
+        ClothoidList CL( "c" );
+        CL.build_G1( n, x.data(), y.data() );
+        real_type xx{ 1e300 }, yy{ 1e300 }, ss{ 1e300 }, tt{ 1e300 }, dd{ 1e300 };
+        try
+        {
+          CL.closest_point_ISO( nan, nan, xx, yy, ss, tt, dd );
+          check( Utils::is_finite( xx ) && Utils::is_finite( yy ) && Utils::is_finite( ss ), fmt::format( "ClothoidList({} pts) closest_point_ISO(NaN): x, y, s are initialised (s={})", n, ss ) );
+          check( ss >= 0 && ss <= CL.length(), "ClothoidList closest_point_ISO(NaN): s in [0,L]" );
+        }
+        catch ( std::exception const & e )
+        {
+          // a clear exception is acceptable, undefined values are not
+          check( true, fmt::format( "ClothoidList({} pts) closest_point_ISO(NaN) throws: {}", n, e.what() ) );
+        }
+      }
+      {
+        BiarcList BL( "b" );
+        BL.build_G1( n, x.data(), y.data() );
+        real_type xx{ 1e300 }, yy{ 1e300 }, ss{ 1e300 }, tt{ 1e300 }, dd{ 1e300 };
+        try
+        {
+          BL.closest_point_ISO( nan, nan, xx, yy, ss, tt, dd );
+          check( Utils::is_finite( xx ) && Utils::is_finite( yy ) && Utils::is_finite( ss ), fmt::format( "BiarcList({} pts) closest_point_ISO(NaN): x, y, s are initialised (s={})", n, ss ) );
+          check( ss >= 0 && ss <= BL.length(), "BiarcList closest_point_ISO(NaN): s in [0,L]" );
+        }
+        catch ( std::exception const & e )
+        {
+          check( true, fmt::format( "BiarcList({} pts) closest_point_ISO(NaN) throws: {}", n, e.what() ) );
+        }
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 20. smooth_quasi_G2 on a curve whose angles are outside [-pi/2,pi/2]
+  // ---------------------------------------------------------------------------
+  void test_smooth_quasi_G2_large_angles()
+  {
+    // open curves (8 points) whose angles leave [-pi/2,pi/2]: the bracket of the angle solver
+    // must be relative to the current angle, the solver result must be checked and the angles
+    // of the list must be continuous after the smoothing
+    struct curve_data
+    {
+      string    name;
+      real_type x[8], y[8];
+    };
+    vector<curve_data> const curves{
+      { "A", { 0.0000, -0.1561, 0.4713, 1.4672, 2.4228, 2.8405, 3.4828, 4.4766 }, { 0.0000, -0.9877, -1.7665, -1.6762, -1.3817, -0.4731, 0.2933, 0.1824 } },
+      { "B", { 0.0000, 0.9525, 1.7925, 2.0435, 1.4037, 1.1757, 0.5287, 0.2517 }, { 0.0000, -0.3046, -0.8471, -1.8151, -2.5836, -3.5573, -4.3198, -5.2807 } },
+      { "C", { 0.0000, 0.9449, 1.9363, 2.8652, 3.4251, 3.9940, 4.9932, 5.8808 }, { 0.0000, 0.3275, 0.4577, 0.8283, 1.6568, 2.4792, 2.5195, 2.9802 } },
+      { "D", { 0.0, -0.9, -1.7, -2.2, -2.4, -2.1, -1.5, -0.6 }, { 0.0, 0.5, 1.2, 2.0, 3.0, 3.9, 4.6, 5.0 } },  // heading ~ 2.6 rad
+    };
+    for ( auto const & cd : curves )
+    {
+      int const n = 8;
+      ClothoidList CL( "c" );
+      CL.build_G1( n, cd.x, cd.y );
+      real_type max_dK0{ 0 }, theta_max{ 0 };
+      for ( integer i = 0; i < CL.num_segments(); ++i )
+      {
+        theta_max = std::max( theta_max, std::abs( CL.get( i ).theta_begin() ) );
+        if ( i > 0 ) max_dK0 = std::max( max_dK0, std::abs( CL.get( i - 1 ).kappa_end() - CL.get( i ).kappa_begin() ) );
+      }
+      real_type max_dK{ -1 };
+      bool const   ok = CL.smooth_quasi_G2( 200, 1e-8, max_dK );
+      string const tag = "smooth_quasi_G2 (curve " + cd.name + ")";
+      fmt::print( "    {}: max |theta|={:.3f} ok={} jump before={:.3e} after={:.3e}\n", tag, theta_max, ok, max_dK0, max_dK );
+      check( ok, tag + ": converged" );
+      check( max_dK < 1e-6, fmt::format( "{}: curvature jump {:.3e} < 1e-6", tag, max_dK ) );
+      // the nodes are not moved and the angles stay continuous
+      real_type maxpos{ 0 }, maxang{ 0 };
+      for ( int i = 0; i < n - 1; ++i ) maxpos = std::max( maxpos, std::hypot( CL.get( i ).x_begin() - cd.x[i], CL.get( i ).y_begin() - cd.y[i] ) );
+      maxpos = std::max( maxpos, std::hypot( CL.x_end() - cd.x[n - 1], CL.y_end() - cd.y[n - 1] ) );
+      for ( integer i = 1; i < CL.num_segments(); ++i )
+        maxang = std::max( maxang, std::abs( CL.get( i - 1 ).theta_end() - CL.get( i ).theta_begin() ) );
+      check_near( tag + ": the nodes do not move", maxpos, 0, 1e-9 );
+      check_near( tag + ": theta_end(i-1) == theta_begin(i) (adjust_angles)", maxang, 0, 1e-9 );
+    }
+  }
+
 }  // namespace
 
 int main( int argc, char ** argv )
@@ -934,6 +1419,16 @@ int main( int argc, char ** argv )
   section( "13. Dubins3p ELLIPSE with concentric circles", test_dubins3p_ellipse_concentric );
   section( "smooth_quasi_G2", test_smooth_quasi_G2 );
   section( "empty lists", test_empty_lists );
+  section( "14a. BiarcList::trim with s_begin / s_end on interior nodes", test_trim_on_nodes_biarclist );
+  section( "14b. PolyLine::trim with s_begin / s_end on interior nodes", test_trim_on_nodes_polyline );
+  section( "14c. ClothoidList::trim with s_begin / s_end on interior nodes", test_trim_on_nodes_clothoidlist );
+  section( "15. closed ClothoidList: ranges with s_end = L", test_closed_list_ranges );
+  section( "16a. Dubins closest_point_ISO with offset", test_dubins_closest_offset );
+  section( "16b. Dubins3p closest_point_ISO with offset", test_dubins3p_closest_offset );
+  section( "17. closed flag reset by init() / build", test_closed_flag_reset );
+  section( "18. trim( a, b, *this )", test_trim_into_this );
+  section( "19. closest point with NaN query", test_closest_nan_query );
+  section( "20. smooth_quasi_G2 with angles > pi/2", test_smooth_quasi_G2_large_angles );
 
   fmt::print( "\n{} checks, {} failed\n", g_nchecks, g_nfail );
   return g_nfail == 0 ? 0 : 1;
