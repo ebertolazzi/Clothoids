@@ -36,8 +36,13 @@ namespace {
   //                   |a|/N^2 <= A_PIECE and the series is used on each piece (evalXYaSplit),
   //                   unless more than N_PIECE_MAX pieces would be needed.
   constexpr double A_SERIES         = 10;
+  // Only X_0, Y_0 (nk = 1 and the scalar version, i.e. the clothoid positions): evalXYaLarge is
+  // used from |a| >= A_SERIES_X0, faster than the series there (~60-90 ns against ~200-260 ns).  Its error
+  // on X_0, Y_0 is a few ulps for |b| <= 40, ~2e-13 for |b| = 1000; X_0, Y_0 then differ from
+  // those of nk > 1 by that much for |a| in [A_SERIES_X0, A_SERIES).
+  constexpr double A_SERIES_X0      = 1;
   constexpr double A_PIECE          = 4;
-  constexpr int    N_PIECE_MAX      = 64;
+  constexpr int    N_PIECE_MAX      = 1024;  // |a| <= 4*1024^2 ~ 4.2e6 (beyond, |b| > |a| is not accurate)
   constexpr int    A_SERIE_SIZE_MAX = 20;                        // max order of the series in a
   constexpr int    NKK_MAX          = 5 + 4 * A_SERIE_SIZE_MAX + 2;  // moments of a = 0 it needs: 87
 
@@ -178,6 +183,13 @@ namespace G2lib
   {
     constexpr real_type eps = 1E-15;
     real_type const     x   = y > 0 ? y : -y;
+
+    // f, g < 1/(pi x) < 1e-150: C = S = 1/2 to working precision (x*x would overflow beyond 1e154)
+    if ( x > 1e150 )
+    {
+      C = S = y > 0 ? 0.5 : -0.5;
+      return;
+    }
 
     if ( x < 1.0 )
     {
@@ -361,7 +373,7 @@ namespace G2lib
     real_type const absa = abs( a );
     real_type const z    = m_1_sqrt_pi * sqrt( absa );
     real_type const ell  = s * b * m_1_sqrt_pi / sqrt( absa );
-    real_type const g    = -0.5 * s * ( b * b ) / absa;
+    real_type const g    = -0.5 * s * b * ( b / absa );  // not (b*b)/absa: b*b may overflow
     real_type       cg   = cos( g ) / z;
     real_type       sg   = sin( g ) / z;
 
@@ -465,8 +477,10 @@ namespace G2lib
     }
     else
     {
-      X[0] = sb / b;
-      Y[0] = ( 1 - cb ) / b;
+      // (1-cos b)/b = 2 sin(b/2)^2/b: 1-cb would carry the rounding error of cb, ~eps/|b| relative
+      real_type const s2 = sin( b / 2 );
+      X[0]               = sb / b;
+      Y[0]               = 2 * s2 * s2 / b;
     }
     // Forward recurrence  X_k = (sin b - k Y_{k-1})/b,  Y_k = (k X_{k-1} - cos b)/b:
     //   the error is multiplied by k/|b| at each step, stable for k <= |b|.
@@ -639,16 +653,16 @@ namespace G2lib
 
   // -------------------------------------------------------------------------
   //
-  // X_k(a,b), Y_k(a,b), k = 0..nk-1: the same choice for every nk (scalar version included), so
-  // X_0, Y_0 do not depend on how many moments are requested.
+  // X_k(a,b), Y_k(a,b), k = 0..nk-1.  The same choice for every nk except the series threshold,
+  // A_SERIES_X0 for nk = 1 (scalar version included) and A_SERIES for nk > 1.
   //
   static void evalXY( integer const nk, real_type const a, real_type const b, real_type X[], real_type Y[] )
   {
     Utils::Check( nk > 0 && nk <= 5, "nk = {} must be in 1..5\n", nk );
     real_type const absa{ abs( a ) };
-    if ( absa < A_SERIES )
+    if ( absa < ( nk == 1 ? A_SERIES_X0 : A_SERIES ) )
       evalXYaSmall( nk, a, b, series_order( absa ), X, Y );
-    else if ( abs( b ) > absa && absa <= A_PIECE * N_PIECE_MAX * N_PIECE_MAX )
+    else if ( absa >= A_SERIES && abs( b ) > absa && absa <= A_PIECE * N_PIECE_MAX * N_PIECE_MAX )
       evalXYaSplit( nk, a, b, static_cast<integer>( ceil( sqrt( absa / A_PIECE ) ) ), X, Y );
     else
       evalXYaLarge( nk, a, b, X, Y );  // also for NaN
