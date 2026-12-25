@@ -979,9 +979,10 @@ void test_generalized_fresnel()
   // Test 4: Consistency between small and large a methods
   {
     total_tests++;
-    fmt::print( Style::INFO, "\n    📊 Test 4: Consistency across threshold (|a| = 0.01)\n" );
+    fmt::print( Style::INFO, "\n    📊 Test 4: Consistency around |a| = 0.01\n" );
 
-    // Test near the threshold A_THRESOLD = 0.01
+    // |a| = 0.01 was the switch between the series in a and evalXYaLarge; the switch is now at
+    // |a| = 10 (see Fresnel.cc and testRegressionPrimitives, section 1b)
     vector<real_type> a_values = { 0.009, 0.01, 0.011 };  // Around threshold
     real_type         b        = 1.0;
     real_type         c        = 0.5;

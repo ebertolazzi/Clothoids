@@ -21,7 +21,9 @@
 // Regression tests for the primitives (Fresnel, ClothoidCurve, CircleArc, LineSegment,
 // G2lib helpers, curve promotion).  Every check is compared with an INDEPENDENT reference:
 // composite Gauss-Legendre quadrature in long double, analytic formulas, finite differences
-// or brute force sampling.  The program prints what is checked and returns a non-zero exit
+// or brute force sampling.  Where long double is only double (e.g. arm64 macOS, MSVC) the
+// quadrature is good to ~1e-14 only: the tight checks of the Fresnel moments use instead the
+// 45-digit table in fresnel_moments_ref.hxx.  The program prints what is checked and returns a non-zero exit
 // status if any check fails (so that ctest catches it).
 //
 
@@ -29,11 +31,15 @@
 #include "Clothoids_fmt.hh"
 #include "Utils.hh"
 
+#include "fresnel_moments_ref.hxx"
+
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <cmath>
 #include <functional>
 #include <string>
+#include <string_view>
 #include <vector>
 
 using namespace std;
@@ -174,7 +180,7 @@ static void test_fresnel()
   check( worst < 1e-12, fmt::format( "GeneralizedFresnelCS(scalar) max error {:.2e} < 1e-12", worst ) );
 
   // moments k = 1..4 for |a| >= 0.01: the |a| >= 0.01 branch lost accuracy like eps*(|b|/|a|)^k
-  // (k=4, a=0.01, b=3: ~1e-5; a=1, b=100: ~1e-8)
+  // (k=4, a=0.01, b=3: ~1e-5; a=1, b=100: ~1e-8; a=10, b=1000: ~3e-9)
   worst = 0;
   ncase = 0;
   for ( double const a0 : { 0.01, 0.0178, 0.1, 0.5, 1.0, 3.0, 5.0, 9.99, 10.0, 20.0, 50.0, 100.0 } )
@@ -184,7 +190,6 @@ static void test_fresnel()
         {
           double const a{ sa * a0 };
           double const b{ sb * b0 };
-          if ( a0 >= 10 && b0 > 30 ) continue;  // |b| >> |a| >= 10: not covered by the fix
           real_type X[5], Y[5];
           GeneralizedFresnelCS( 5, a, b, 0.7, X, Y );
           long double RX[5], RY[5];
@@ -198,6 +203,103 @@ static void test_fresnel()
           ++ncase;
         }
   check( worst < 1e-13, fmt::format( "GeneralizedFresnelCS(nk=5): {} cases (|a| in [0.01,100]) max error {:.2e} < 1e-13", ncase, worst ) );
+}
+
+// ============================================================================
+// 1b. Fresnel moments against the 45-digit table (one group per correction)
+// ============================================================================
+
+static void test_fresnel_table()
+{
+  section( "1b. Fresnel: generalized moments against a 45-digit reference" );
+
+  constexpr double tol{ 4e-15 };  // absolute; the moments are bounded by 1/(k+1)
+
+  struct Group
+  {
+    char const * id;
+    char const * what;
+  };
+  Group const groups[]{
+    { "T1", "evalXYazero, forward/backward recurrence switch at |b| (a = 0, and nkk up to 87)" },
+    { "T2", "series in a with order chosen from |a|, |a| in [0.01,10)" },
+    { "T3", "scalar and nk = 1, |a| in [0.01,10) (old error up to 1e-11)" },
+    { "T4", "|a| >= 10, |b| > |a|: interval splitting (old error up to 3e-9)" },
+    { "T5", "|a| >= 10, |b| <= |a|: evalXYaLarge" },
+    { "T6", "points across the switches |a| = 10 and |b| = |a|" } };
+
+  // error of nk = 5, nk = 1 and scalar against the table, and spread of X_0, Y_0 among the three
+  double spread{ 0 };
+  for ( Group const & g : groups )
+  {
+    double e5{ 0 }, e1{ 0 }, es{ 0 };
+    int    n{ 0 };
+    for ( FresnelMomentRef const & r : fresnel_moment_ref )
+    {
+      if ( std::string_view( r.group ) != g.id ) continue;
+      real_type X[5], Y[5], X1, Y1, Xs, Ys;
+      GeneralizedFresnelCS( 5, r.a, r.b, 0, X, Y );
+      GeneralizedFresnelCS( 1, r.a, r.b, 0, &X1, &Y1 );
+      GeneralizedFresnelCS( r.a, r.b, 0, Xs, Ys );
+      auto err = []( double v, double ref ) { return std::isfinite( v ) ? std::abs( v - ref ) : 1e300; };
+      for ( int k = 0; k < 5; ++k ) e5 = std::max( { e5, err( X[k], r.X[k] ), err( Y[k], r.Y[k] ) } );
+      e1     = std::max( { e1, err( X1, r.X[0] ), err( Y1, r.Y[0] ) } );
+      es     = std::max( { es, err( Xs, r.X[0] ), err( Ys, r.Y[0] ) } );
+      spread = std::max( { spread, err( X1, X[0] ), err( Y1, Y[0] ), err( Xs, X[0] ), err( Ys, Y[0] ) } );
+      ++n;
+    }
+    check( n > 0 && e5 <= tol, fmt::format( "{} {}: {} cases, nk=5 max error {:.2e} <= {:.0e}", g.id, g.what, n, e5, tol ) );
+    check( n > 0 && e1 <= tol && es <= tol,
+           fmt::format( "{} same cases, nk=1 max error {:.2e}, scalar max error {:.2e} <= {:.0e}", g.id, e1, es, tol ) );
+  }
+
+  // X_0, Y_0 must not depend on how many moments are requested (build_G1 and G2solve3arc mix
+  // nk = 1 or the scalar version with nk = 3 inside the same Newton iteration)
+  check( spread <= 4e-16, fmt::format( "X_0,Y_0 from scalar, nk=1 and nk=5 agree: max difference {:.2e} <= 4e-16", spread ) );
+
+  // continuity across the switches: between adjacent doubles the moments may change only by
+  // |da|/(2(k+3)) + |db|/(k+2) (bounds of their derivatives); what exceeds it must be rounding
+  {
+    double jump{ 0 };
+    auto   J = [&]( double a0, double b0, double a1, double b1 ) {
+      real_type X0[5], Y0[5], X1[5], Y1[5];
+      GeneralizedFresnelCS( 5, a0, b0, 0.3, X0, Y0 );
+      GeneralizedFresnelCS( 5, a1, b1, 0.3, X1, Y1 );
+      for ( int k = 0; k < 5; ++k )
+      {
+        double const allowed{ std::abs( a1 - a0 ) / ( 2 * ( k + 3 ) ) + std::abs( b1 - b0 ) / ( k + 2 ) };
+        jump = std::max( { jump, std::abs( X0[k] - X1[k] ) - allowed, std::abs( Y0[k] - Y1[k] ) - allowed } );
+      }
+    };
+    for ( double const s : { 1.0, -1.0 } )
+      for ( double const b : { 0.0, 3.0, 9.99, 50.0, 1000.0 } )
+      {
+        J( s * std::nextafter( 10.0, 0.0 ), b, s * 10.0, b );  // series <-> evalXYaLarge or splitting
+        J( s * std::nextafter( 10.0, 0.0 ), -b, s * 10.0, -b );
+      }
+    for ( double const a : { 10.0, 20.0, 300.0, -40.0 } )
+      for ( double const s : { 1.0, -1.0 } )
+        J( a, s * std::abs( a ), a, s * std::nextafter( std::abs( a ), 1e9 ) );  // evalXYaLarge <-> splitting
+    check( jump <= 4e-15,
+           fmt::format( "jump across |a| = 10 and |b| = |a| (adjacent doubles, beyond the change of the moments): {:.2e} <= 4e-15", jump ) );
+  }
+
+  // the series branch used to cost up to ~20 times evalXYaLarge (one Lommel series per moment);
+  // printed for information only, timings depend on the machine and on the build type
+  {
+    real_type      X[5], Y[5], acc{ 0 };
+    int const      N{ 20000 };
+    auto           t0{ std::chrono::steady_clock::now() };
+    for ( int i = 0; i < N; ++i )
+    {
+      double const a{ 0.01 + 9.98 * ( i % 997 ) / 997.0 };    // build_G1 regime: a = 2A,
+      double const b{ -6.0 + 12.0 * ( i % 101 ) / 101.0 };   // b = delta - A
+      GeneralizedFresnelCS( 3, ( i & 1 ) ? a : -a, b, 0.1, X, Y );
+      acc += X[2];
+    }
+    double const ns{ std::chrono::duration<double, std::nano>( std::chrono::steady_clock::now() - t0 ).count() / N };
+    fmt::print( "  [INFO] GeneralizedFresnelCS(nk=3), |a| in [0.01,10), |b| <= 6: {:.0f} ns/call (checksum {:.3f})\n", ns, acc );
+  }
 }
 
 // ============================================================================
@@ -1342,6 +1444,7 @@ int main()
   try
   {
     test_fresnel();
+    test_fresnel_table();
     test_derivatives();
     test_jerk_snap();
     test_offset_scale();

@@ -23,16 +23,24 @@
 #include "PolynomialRoots.hh"
 
 namespace {
-  // File-local series-expansion tuning constants (internal linkage).
-  constexpr double A_THRESOLD   = 0.01;
-  constexpr int    A_SERIE_SIZE = 10;
-  // Moments X_k, Y_k with k >= 1 (nk > 1).  The |a| >= threshold branch (evalXYaLarge) builds them
-  // from differences of Fresnel integrals expanded around ell = b/sqrt(pi*|a|): its absolute error
-  // grows roughly like eps*max(1,|b|/|a|)^k, e.g. ~1e-5 for k=4, a=0.01, b=3.  The series in a
-  // has no such growth and, with an order chosen from |a|, stays at a few ulps up to |a| ~ 10
-  // (cancellation among its terms, of size up to exp(|a|/2), limits it beyond that).
-  constexpr double A_THRESOLD_MOMENTS = 10;
-  constexpr int    A_SERIE_SIZE_MAX   = 20;
+  // File-local tuning constants of the generalized Fresnel moments
+  //   X_k(a,b) = int_0^1 t^k cos(a t^2/2 + b t) dt,   Y_k(a,b) = int_0^1 t^k sin(a t^2/2 + b t) dt
+  // (see evalXY).
+  //
+  // |a| <  A_SERIES:  series in a (evalXYaSmall) with its order chosen from |a| (series_order).
+  //                   Its terms are of size up to cosh(|a|/2), which bounds the cancellation: a few
+  //                   ulps up to |a| ~ 10.
+  // |a| >= A_SERIES:  evalXYaLarge, differences of Fresnel integrals expanded around
+  //                   ell = b/sqrt(pi*|a|).  Its absolute error grows like eps*max(1,|b|/|a|)^k, so
+  //                   for |b| > |a| the interval [0,1] is split instead in N pieces with
+  //                   |a|/N^2 <= A_PIECE and the series is used on each piece (evalXYaSplit),
+  //                   unless more than N_PIECE_MAX pieces would be needed.
+  constexpr double A_SERIES         = 10;
+  constexpr double A_PIECE          = 4;
+  constexpr int    N_PIECE_MAX      = 64;
+  constexpr int    A_SERIE_SIZE_MAX = 20;                        // max order of the series in a
+  constexpr int    NKK_MAX          = 5 + 4 * A_SERIE_SIZE_MAX + 2;  // moments of a = 0 it needs: 87
+
 }
 
 #ifdef __GNUC__
@@ -342,27 +350,6 @@ namespace G2lib
   // -------------------------------------------------------------------------
   // -------------------------------------------------------------------------
 
-  static void evalXYaLarge( real_type const a, real_type const b, real_type & X, real_type & Y )
-  {
-    real_type const s    = a > 0 ? +1 : -1;
-    real_type const absa = abs( a );
-    real_type const z    = m_1_sqrt_pi * sqrt( absa );
-    real_type const ell  = s * b * m_1_sqrt_pi / sqrt( absa );
-    real_type const g    = -0.5 * s * ( b * b ) / absa;
-    real_type const cg   = cos( g ) / z;
-    real_type const sg   = sin( g ) / z;
-
-    real_type Cl, Sl, Cz, Sz;
-    FresnelCS( ell, Cl, Sl );
-    FresnelCS( ell + z, Cz, Sz );
-
-    real_type const dC0 = Cz - Cl;
-    real_type const dS0 = Sz - Sl;
-
-    X = cg * dC0 - s * sg * dS0;
-    Y = sg * dC0 + s * cg * dS0;
-  }
-
   // -------------------------------------------------------------------------
   // nk max 5
 
@@ -442,14 +429,28 @@ namespace G2lib
     {
       tmp *= ( -b / ( 2 * n + mu - nu + 1 ) ) * ( b / ( 2 * n + mu + nu + 1 ) );
       res += tmp;
-      // evalXYazero calls this only with mu > |b|: the terms decrease in modulus and alternate in
-      // sign, so the neglected tail is below |tmp| (the former 1e-50 only added useless iterations)
+      // evalXYazero calls this only with mu >= nk-1/2 > |b|: the terms decrease in modulus and
+      // alternate in sign, so the neglected tail is below |tmp|
       if ( abs( tmp ) < abs( res ) * 1e-17 ) break;
     }
     return res;
   }
 
   // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+
+  // 1/j, j = 0..NKK_MAX-1 (entry 0 unused)
+  struct InvIntTable
+  {
+    real_type v[NKK_MAX];
+    constexpr InvIntTable() : v{}
+    {
+      for ( integer j = 1; j < NKK_MAX; ++j ) v[j] = 1 / static_cast<real_type>( j );
+    }
+    constexpr real_type operator[]( integer j ) const { return v[j]; }
+  };
+  static constexpr InvIntTable inv_int{};
+
   // -------------------------------------------------------------------------
 
   static void evalXYazero( integer const nk, real_type const b, real_type X[], real_type Y[] )
@@ -467,74 +468,47 @@ namespace G2lib
       X[0] = sb / b;
       Y[0] = ( 1 - cb ) / b;
     }
-    // use recurrence in the stable part
-    // The forward recurrence is stable for k < |b|, the Lommel series converges quickly for
-    // k >= 2|b|.  The switch must depend on |b|, not on b (for b < 0 the Lommel series was used
-    // for every k, and it diverges numerically for large |b|).  When |b| >= nk-1 the recurrence is
-    // stable for every k < nk and the Lommel series (capped at 100 terms) must not be used at all.
+    // Forward recurrence  X_k = (sin b - k Y_{k-1})/b,  Y_k = (k X_{k-1} - cos b)/b:
+    //   the error is multiplied by k/|b| at each step, stable for k <= |b|.
+    // Backward recurrence X_{k-1} = (b Y_k + cos b)/k,  Y_{k-1} = (sin b - b X_k)/k:
+    //   the error is multiplied by |b|/k, stable for k > |b|.  It starts from X_{nk-1}, Y_{nk-1}
+    //   given by the Lommel series, which converges fast because mu = nk-1/2 > |b|.
+    // The switch depends on |b|, not on b (for b < 0 the Lommel series was used for every k).
     real_type const ab = abs( b );
-    integer         m;
+    integer         m;  // forward for 1 <= k < m, backward for m <= k < nk
     if ( !( ab < static_cast<real_type>( nk - 1 ) ) )
-      m = nk;  // also catches NaN
+      m = nk;  // forward recurrence stable for every k < nk (also catches NaN)
     else
-    {
-      m = static_cast<integer>( floor( 2 * ab ) );  // 0 <= m < 2*nk
-      if ( m >= nk ) m = nk - 1;
-      if ( m < 1 ) m = 1;
-    }
+      m = static_cast<integer>( floor( ab ) ) + 1;  // 1 <= m <= nk-1 and k < m implies k <= |b|
+    // reciprocals instead of divisions: the recurrences are a chain of dependent operations
+    real_type const ib{ 1 / b };
     for ( integer k = 1; k < m; ++k )
     {
-      X[k] = ( sb - k * Y[k - 1] ) / b;
-      Y[k] = ( k * X[k - 1] - cb ) / b;
+      X[k] = ( sb - k * Y[k - 1] ) * ib;
+      Y[k] = ( k * X[k - 1] - cb ) * ib;
     }
-    //  use Lommel for the unstable part
     if ( m < nk )
     {
+      integer const   k   = nk - 1;
       real_type const A   = b * sb;
       real_type const D   = sb - b * cb;
       real_type const B   = b * D;
       real_type const C   = -b2 * sb;
-      real_type       rLa = LommelReduced( m + 0.5, 1.5, b );
-      real_type       rLd = LommelReduced( m + 0.5, 0.5, b );
-      for ( integer k = m; k < nk; ++k )
+      real_type const rLa = LommelReduced( k + 0.5, 1.5, b );
+      real_type const rLb = LommelReduced( k + 1.5, 0.5, b );
+      real_type const rLc = LommelReduced( k + 1.5, 1.5, b );
+      real_type const rLd = LommelReduced( k + 0.5, 0.5, b );
+      X[k]                = ( k * A * rLa + B * rLb + cb ) / ( 1 + k );
+      Y[k]                = ( C * rLc + sb ) / ( 2 + k ) + D * rLd;
+      for ( integer j = k; j > m; --j )
       {
-        real_type const rLb = LommelReduced( k + 1.5, 0.5, b );
-        real_type const rLc = LommelReduced( k + 1.5, 1.5, b );
-        X[k]                = ( k * A * rLa + B * rLb + cb ) / ( 1 + k );
-        Y[k]                = ( C * rLc + sb ) / ( 2 + k ) + D * rLd;
-        rLa                 = rLc;
-        rLd                 = rLb;
+        X[j - 1] = ( b * Y[j] + cb ) * inv_int[j];
+        Y[j - 1] = ( sb - b * X[j] ) * inv_int[j];
       }
     }
   }
 
   // -------------------------------------------------------------------------
-  // -------------------------------------------------------------------------
-
-  static void evalXYaSmall( real_type const a, real_type const b, integer const p, real_type & X, real_type & Y )
-  {
-    Utils::Check( p < 11 && p > 0, "In evalXYaSmall p = {} must be in 1..10\n", p );
-
-    real_type X0[43], Y0[43];
-
-    integer const nkk = 4 * p + 3;  // max 43
-    evalXYazero( nkk, b, X0, Y0 );
-
-    X = X0[0] - ( a / 2 ) * Y0[2];
-    Y = Y0[0] + ( a / 2 ) * X0[2];
-
-    real_type       t  = 1;
-    real_type const aa = -( a * a ) / 4;  // controllare!
-    for ( integer n = 1; n <= p; ++n )
-    {
-      t *= aa / ( 2 * n * ( 2 * n - 1 ) );
-      real_type const bf = a / ( 4 * n + 2 );
-      integer const   jj = 4 * n;
-      X += t * ( X0[jj] - bf * Y0[jj + 2] );
-      Y += t * ( Y0[jj] + bf * X0[jj + 2] );
-    }
-  }
-
   // -------------------------------------------------------------------------
 
   static void evalXYaSmall(
@@ -545,16 +519,17 @@ namespace G2lib
     real_type       X[],
     real_type       Y[] )
   {
-    integer   nkk = nk + 4 * p + 2;  // max 5 + 4*A_SERIE_SIZE_MAX + 2 = 87
-    real_type X0[88], Y0[88];
+    integer const nkk = nk + 4 * p + 2;
+    real_type     X0[NKK_MAX], Y0[NKK_MAX];
 
     Utils::Check(
-      nkk <= 87,
+      nk > 0 && nk <= 5 && p > 0 && nkk <= NKK_MAX,
       "In evalXYaSmall (nk,p) = ({},{})\n"
-      "nk + 4*p + 2 = {} must be at most 87\n",
+      "nk + 4*p + 2 = {} must be at most {}\n",
       nk,
       p,
-      nkk );
+      nkk,
+      NKK_MAX );
 
     evalXYazero( nkk, b, X0, Y0 );
 
@@ -565,7 +540,9 @@ namespace G2lib
     }
 
     real_type       t  = 1;
-    real_type const aa = -a * a / 4;  // controllare!
+    // cos/sin(a t^2/2 + b t) expanded in a: the term n carries (-1)^n (a/2)^(2n)/(2n)! with the
+    // moments of index 4n+j, and (-1)^n (a/2)^(2n+1)/(2n+1)! = t * a/(4n+2) with those of index 4n+j+2
+    real_type const aa = -a * a / 4;
     for ( integer n = 1; n <= p; ++n )
     {
       t *= aa / ( 2 * n * ( 2 * n - 1 ) );
@@ -582,6 +559,104 @@ namespace G2lib
   // -------------------------------------------------------------------------
   // -------------------------------------------------------------------------
 
+  //
+  // Order p of the series in a: the first neglected term is bounded by (|a|/2)^(2p+2)/(2p+2)! times
+  // a moment of index >= 4p+4, which is at most 1/(4p+5); stop when it is below 1e-17.
+  //
+  static integer series_order( real_type const absa )
+  {
+    real_type const h2{ absa * absa / 4 };
+    real_type       term{ h2 * h2 / 24 };  // (|a|/2)^4/4!, p = 1
+    integer         p{ 1 };
+    while ( term > 1e-17 * ( 4 * p + 5 ) && p < A_SERIE_SIZE_MAX )
+    {
+      ++p;
+      term *= h2 / ( ( 2 * p + 1 ) * ( 2 * p + 2 ) );
+    }
+    return p;
+  }
+
+  // -------------------------------------------------------------------------
+  //
+  // [0,1] split in N pieces [j h, (j+1) h], h = 1/N.  With t = j h + h u:
+  //   a t^2/2 + b t = c_j + b_j u + a_j u^2/2,   a_j = a h^2,  b_j = (a t_j + b) h,  c_j = t_j (a t_j/2 + b)
+  //   t^k dt = h sum_m binom(k,m) t_j^(k-m) h^m u^m du
+  // so every piece needs the moments of (a_j, b_j), |a_j| <= A_PIECE, from the series in a.
+  // The weights t_j^(k-m) h^m are positive and sum to at most 2^k: no cancellation is introduced.
+  //
+  static void evalXYaSplit(
+    integer const   nk,
+    real_type const a,
+    real_type const b,
+    integer const   N,
+    real_type       X[],
+    real_type       Y[] )
+  {
+    static constexpr real_type binom[5][5]{
+      { 1, 0, 0, 0, 0 }, { 1, 1, 0, 0, 0 }, { 1, 2, 1, 0, 0 }, { 1, 3, 3, 1, 0 }, { 1, 4, 6, 4, 1 } };
+
+    real_type const h{ 1 / static_cast<real_type>( N ) };
+    real_type const aj{ a * h * h };
+    integer const   p{ series_order( abs( aj ) ) };
+
+    std::fill_n( X, nk, real_type( 0 ) );
+    std::fill_n( Y, nk, real_type( 0 ) );
+
+    for ( integer j = 0; j < N; ++j )
+    {
+      real_type const tj{ j * h };
+      real_type const bj{ ( a * tj + b ) * h };
+      real_type const cj{ tj * ( a * tj / 2 + b ) };
+      real_type       Xj[5], Yj[5];
+      evalXYaSmall( nk, aj, bj, p, Xj, Yj );
+
+      real_type const cc{ cos( cj ) };
+      real_type const sc{ sin( cj ) };
+      real_type       Zr[5], Zi[5], tp[5];
+      real_type       hm{ h };  // h^(m+1)
+      tp[0] = 1;
+      for ( integer m = 0; m < nk; ++m )
+      {
+        Zr[m] = ( Xj[m] * cc - Yj[m] * sc ) * hm;
+        Zi[m] = ( Xj[m] * sc + Yj[m] * cc ) * hm;
+        hm *= h;
+        if ( m > 0 ) tp[m] = tp[m - 1] * tj;
+      }
+      for ( integer k = 0; k < nk; ++k )
+      {
+        real_type sx{ 0 }, sy{ 0 };
+        for ( integer m = 0; m <= k; ++m )
+        {
+          real_type const w{ binom[k][m] * tp[k - m] };
+          sx += w * Zr[m];
+          sy += w * Zi[m];
+        }
+        X[k] += sx;
+        Y[k] += sy;
+      }
+    }
+  }
+
+  // -------------------------------------------------------------------------
+  //
+  // X_k(a,b), Y_k(a,b), k = 0..nk-1: the same choice for every nk (scalar version included), so
+  // X_0, Y_0 do not depend on how many moments are requested.
+  //
+  static void evalXY( integer const nk, real_type const a, real_type const b, real_type X[], real_type Y[] )
+  {
+    Utils::Check( nk > 0 && nk <= 5, "nk = {} must be in 1..5\n", nk );
+    real_type const absa{ abs( a ) };
+    if ( absa < A_SERIES )
+      evalXYaSmall( nk, a, b, series_order( absa ), X, Y );
+    else if ( abs( b ) > absa && absa <= A_PIECE * N_PIECE_MAX * N_PIECE_MAX )
+      evalXYaSplit( nk, a, b, static_cast<integer>( ceil( sqrt( absa / A_PIECE ) ) ), X, Y );
+    else
+      evalXYaLarge( nk, a, b, X, Y );  // also for NaN
+  }
+
+  // -------------------------------------------------------------------------
+  // -------------------------------------------------------------------------
+
   void GeneralizedFresnelCS(
     real_type const a,
     real_type const b,
@@ -590,10 +665,7 @@ namespace G2lib
     real_type &     intS )
   {
     real_type xx, yy;
-    if ( abs( a ) < A_THRESOLD )
-      evalXYaSmall( a, b, A_SERIE_SIZE, xx, yy );
-    else
-      evalXYaLarge( a, b, xx, yy );
+    evalXY( 1, a, b, &xx, &yy );
 
     real_type const cosc = cos( c );
     real_type const sinc = sin( c );
@@ -613,33 +685,7 @@ namespace G2lib
     real_type       intC[],
     real_type       intS[] )
   {
-    Utils::Check( nk > 0 && nk <= 5, "nk = {} must be in 1..5\n", nk );
-
-    real_type const absa{ abs( a ) };
-    if ( nk == 1 )
-    {
-      // only X_0, Y_0: same choice as the scalar version
-      if ( absa < A_THRESOLD )
-        evalXYaSmall( nk, a, b, A_SERIE_SIZE, intC, intS );
-      else
-        evalXYaLarge( nk, a, b, intC, intS );
-    }
-    else if ( absa < A_THRESOLD_MOMENTS )
-    {
-      // order of the series in a: the first neglected term is bounded by (|a|/2)^(2p+2)/(2p+2)!
-      // (the moments are bounded by 1), stop when it is below 1e-18
-      real_type const h2{ absa * absa / 4 };
-      real_type       term{ h2 * h2 / 24 };  // (|a|/2)^4/4!, p = 1
-      integer         p{ 1 };
-      while ( term > 1e-18 && p < A_SERIE_SIZE_MAX )
-      {
-        ++p;
-        term *= h2 / ( ( 2 * p + 1 ) * ( 2 * p + 2 ) );
-      }
-      evalXYaSmall( nk, a, b, p, intC, intS );
-    }
-    else
-      evalXYaLarge( nk, a, b, intC, intS );
+    evalXY( nk, a, b, intC, intS );
 
     real_type const cosc = cos( c );
     real_type const sinc = sin( c );
