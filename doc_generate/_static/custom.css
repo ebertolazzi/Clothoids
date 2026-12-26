@@ -90,3 +90,10 @@ html[data-theme="dark"] img.spl-logo {
 .doxygen-content #titlearea {
   display: none;
 }
+
+/* doxysphinx appends `div.memitem div.memdoc dl dt { color: black !important }`
+   to doxygen.css: the section titles of a member (Parameters, Returns, Note, ...)
+   become black and unreadable on the dark theme. Follow the theme text colour. */
+html .doxygen-content div.memitem div.memdoc dl dt {
+  color: var(--pst-color-text-base) !important;
+}
