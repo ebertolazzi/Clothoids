@@ -1,0 +1,1771 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: Pipal::ProblemWrapper&amp;lt; Real &amp;gt; Class Template Reference &#8212; Clothoids</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_pipal_1_1_problem_wrapper';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: Pipal::ProblemWrapper&amp;lt; Real &amp;gt; Class Template Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="problemwrapper-lt-real-gt-class-template-reference">
+<h1>ProblemWrapper&amp;lt; Real &amp;gt; Class Template Reference<a class="headerlink" href="#problemwrapper-lt-real-gt-class-template-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clothoids: Pipal::ProblemWrapper&lt; Real &gt; Class Template Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Clothoids
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_pipal.html">Pipal</a></li><li class="navelem"><a href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="class_pipal_1_1_problem_wrapper-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">Pipal::ProblemWrapper&lt; Real &gt; Class Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Wrapper class for the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_problem_8hxx_source.html">Pipal/Problem.hxx</a>&gt;</code></p>
+<div class="dynheader">
+Inheritance diagram for Pipal::ProblemWrapper&lt; Real &gt;:</div>
+<div class="dyncontent">
+ <div class="center">
+  <img src="class_pipal_1_1_problem_wrapper.png" usemap="#Pipal_3A_3AProblemWrapper_3C_20Real_20_3E_map" alt=""/>
+  <map id="Pipal_3A_3AProblemWrapper_3C_20Real_20_3E_map" name="Pipal_3A_3AProblemWrapper_3C_20Real_20_3E_map">
+<area href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library." alt="Pipal::Problem&lt; Real &gt;" shape="rect" coords="0,0,190,24"/>
+  </map>
+</div></div>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a4f4cc4a2445531b0411b3d0ddd8c0bd1" id="r_a4f4cc4a2445531b0411b3d0ddd8c0bd1"><td class="memItemLeft"><a id="a4f4cc4a2445531b0411b3d0ddd8c0bd1" name="a4f4cc4a2445531b0411b3d0ddd8c0bd1"></a>
+using&#160;</td><td class="memItemRight"><b>ObjectiveFunc</b> = std::function&lt;bool( Vector&lt;Real&gt; const &amp;, Real &amp; )&gt;</td></tr>
+<tr class="memitem:a644669f3ca923e6210ec77768d6e2915" id="r_a644669f3ca923e6210ec77768d6e2915"><td class="memItemLeft"><a id="a644669f3ca923e6210ec77768d6e2915" name="a644669f3ca923e6210ec77768d6e2915"></a>
+using&#160;</td><td class="memItemRight"><b>ConstraintsFunc</b> = std::function&lt;bool( Vector&lt;Real&gt; const &amp;, Vector&lt;Real&gt; &amp; )&gt;</td></tr>
+<tr class="memitem:ab31a464eaa59618262bcf379dc87e11d" id="r_ab31a464eaa59618262bcf379dc87e11d"><td class="memItemLeft"><a id="ab31a464eaa59618262bcf379dc87e11d" name="ab31a464eaa59618262bcf379dc87e11d"></a>
+using&#160;</td><td class="memItemRight"><b>ObjectiveGradientFunc</b> = std::function&lt;bool( Vector&lt;Real&gt; const &amp;, Vector&lt;Real&gt; &amp; )&gt;</td></tr>
+<tr class="memitem:a10ed89012b676897166cdd4398ad1855" id="r_a10ed89012b676897166cdd4398ad1855"><td class="memItemLeft"><a id="a10ed89012b676897166cdd4398ad1855" name="a10ed89012b676897166cdd4398ad1855"></a>
+using&#160;</td><td class="memItemRight"><b>ConstraintsJacobianFunc</b> = std::function&lt;bool( Vector&lt;Real&gt; const &amp;, SparseMatrix&lt;Real&gt; &amp; )&gt;</td></tr>
+<tr class="memitem:a8caefcf586e05afeeea110b34950285b" id="r_a8caefcf586e05afeeea110b34950285b"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a8caefcf586e05afeeea110b34950285b">LagrangianHessianFunc</a></td></tr>
+<tr class="memitem:a88cf6e3d4e52d9c1432fce444890c747" id="r_a88cf6e3d4e52d9c1432fce444890c747"><td class="memItemLeft"><a id="a88cf6e3d4e52d9c1432fce444890c747" name="a88cf6e3d4e52d9c1432fce444890c747"></a>
+using&#160;</td><td class="memItemRight"><b>BoundsFunc</b> = std::function&lt;bool( Vector&lt;Real&gt; &amp; )&gt;</td></tr>
+<tr class="inherit_header pub_types_class_pipal_1_1_problem"><td colspan="2">Public Types inherited from <a class="el" href="class_pipal_1_1_problem.html">Pipal::Problem&lt; Real &gt;</a></td></tr>
+<tr class="memitem:a253cb3e6dc4fcd339323ab4a33b4c05f pub_types_class_pipal_1_1_problem" id="r_a253cb3e6dc4fcd339323ab4a33b4c05f"><td class="memItemLeft">
+using&#160;</td><td class="memItemRight"><b>UniquePtr</b> = std::unique_ptr&lt;<a class="el" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a>&gt;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a82f9ea956bd235cbb56efafdd0ed0323" id="r_a82f9ea956bd235cbb56efafdd0ed0323"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a82f9ea956bd235cbb56efafdd0ed0323">ProblemWrapper</a> (std::string const &amp;t_name, ObjectiveFunc const &amp;t_objective, ObjectiveGradientFunc const &amp;t_objective_gradient, ConstraintsFunc const &amp;t_constraints, ConstraintsJacobianFunc const &amp;t_constraints_jacobian, LagrangianHessianFunc const &amp;t_lagrangian_hessian, BoundsFunc const &amp;t_primal_lower_bounds, BoundsFunc const &amp;t_primal_upper_bounds, BoundsFunc const &amp;t_constraints_lower_bounds, BoundsFunc const &amp;t_constraints_upper_bounds)</td></tr>
+<tr class="memdesc:a82f9ea956bd235cbb56efafdd0ed0323"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for the <a class="el" href="class_pipal_1_1_problem_wrapper.html" title="Wrapper class for the Problem class.">ProblemWrapper</a> class (without the Hessian of the Lagrangian).  <br /></td></tr>
+<tr class="memitem:a9f36a55911dd82defc3fc9c36e1fd675" id="r_a9f36a55911dd82defc3fc9c36e1fd675"><td class="memItemLeft"><a id="a9f36a55911dd82defc3fc9c36e1fd675" name="a9f36a55911dd82defc3fc9c36e1fd675"></a>
+&#160;</td><td class="memItemRight"><b>~ProblemWrapper</b> () override</td></tr>
+<tr class="memdesc:a9f36a55911dd82defc3fc9c36e1fd675"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default destructor for the <a class="el" href="class_pipal_1_1_problem_wrapper.html" title="Wrapper class for the Problem class.">ProblemWrapper</a> class. <br /></td></tr>
+<tr class="memitem:a964de0c9fffbb79cacdeaeb670f88ad0" id="r_a964de0c9fffbb79cacdeaeb670f88ad0"><td class="memItemLeft">ObjectiveFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a964de0c9fffbb79cacdeaeb670f88ad0">objective</a> ()</td></tr>
+<tr class="memdesc:a964de0c9fffbb79cacdeaeb670f88ad0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the objective function.  <br /></td></tr>
+<tr class="memitem:ab1e5e27b8ebf51b65c9f3be5574eb0f1" id="r_ab1e5e27b8ebf51b65c9f3be5574eb0f1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab1e5e27b8ebf51b65c9f3be5574eb0f1">objective</a> (ObjectiveFunc const &amp;objective)</td></tr>
+<tr class="memdesc:ab1e5e27b8ebf51b65c9f3be5574eb0f1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the objective function.  <br /></td></tr>
+<tr class="memitem:aaf1a601b2f07c5d5f74a32e776c1d0bd" id="r_aaf1a601b2f07c5d5f74a32e776c1d0bd"><td class="memItemLeft">ObjectiveGradientFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aaf1a601b2f07c5d5f74a32e776c1d0bd">objective_gradient</a> ()</td></tr>
+<tr class="memdesc:aaf1a601b2f07c5d5f74a32e776c1d0bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the gradient of the objective function.  <br /></td></tr>
+<tr class="memitem:a213996cfe218a6966382ac5fe4581ee1" id="r_a213996cfe218a6966382ac5fe4581ee1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a213996cfe218a6966382ac5fe4581ee1">objective_gradient</a> (ObjectiveGradientFunc const &amp;objective_gradient)</td></tr>
+<tr class="memdesc:a213996cfe218a6966382ac5fe4581ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the gradient of the objective function.  <br /></td></tr>
+<tr class="memitem:af2587d77f864838a6222b5939332e556" id="r_af2587d77f864838a6222b5939332e556"><td class="memItemLeft">ConstraintsFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af2587d77f864838a6222b5939332e556">constraints</a> ()</td></tr>
+<tr class="memdesc:af2587d77f864838a6222b5939332e556"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the constraints function.  <br /></td></tr>
+<tr class="memitem:a71f376fcf7cc287907796afa22a0ec0d" id="r_a71f376fcf7cc287907796afa22a0ec0d"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a71f376fcf7cc287907796afa22a0ec0d">constraints</a> (ConstraintsFunc const &amp;constraints)</td></tr>
+<tr class="memdesc:a71f376fcf7cc287907796afa22a0ec0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the constraints function.  <br /></td></tr>
+<tr class="memitem:ab3523826899cb5804189890c81d33e16" id="r_ab3523826899cb5804189890c81d33e16"><td class="memItemLeft">ConstraintsJacobianFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab3523826899cb5804189890c81d33e16">constraints_jacobian</a> ()</td></tr>
+<tr class="memdesc:ab3523826899cb5804189890c81d33e16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the Jacobian of the constraints function.  <br /></td></tr>
+<tr class="memitem:a75d79ace71a796d86537e48e5a5d15ee" id="r_a75d79ace71a796d86537e48e5a5d15ee"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a75d79ace71a796d86537e48e5a5d15ee">constraints_jacobian</a> (ConstraintsJacobianFunc const &amp;constraints_jacobian)</td></tr>
+<tr class="memdesc:a75d79ace71a796d86537e48e5a5d15ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the Jacobian of the constraints function.  <br /></td></tr>
+<tr class="memitem:adb257967d0b354296856859fa819caec" id="r_adb257967d0b354296856859fa819caec"><td class="memItemLeft">BoundsFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#adb257967d0b354296856859fa819caec">primal_lower_bounds</a> ()</td></tr>
+<tr class="memdesc:adb257967d0b354296856859fa819caec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the lower bounds on the primal variables function.  <br /></td></tr>
+<tr class="memitem:a0478665a272f7bca3944351a3c17204f" id="r_a0478665a272f7bca3944351a3c17204f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0478665a272f7bca3944351a3c17204f">primal_lower_bounds</a> (BoundsFunc const &amp;primal_lower_bounds)</td></tr>
+<tr class="memdesc:a0478665a272f7bca3944351a3c17204f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the lower bounds on the primal variables function.  <br /></td></tr>
+<tr class="memitem:ad86f8cd99b9d47a5bb593818ffd601b8" id="r_ad86f8cd99b9d47a5bb593818ffd601b8"><td class="memItemLeft">BoundsFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad86f8cd99b9d47a5bb593818ffd601b8">primal_upper_bounds</a> ()</td></tr>
+<tr class="memdesc:ad86f8cd99b9d47a5bb593818ffd601b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the upper bounds on the primal variables function.  <br /></td></tr>
+<tr class="memitem:ab65a2dc0bad727cdd3026ae562734ee1" id="r_ab65a2dc0bad727cdd3026ae562734ee1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ab65a2dc0bad727cdd3026ae562734ee1">primal_upper_bounds</a> (BoundsFunc const &amp;primal_upper_bounds)</td></tr>
+<tr class="memdesc:ab65a2dc0bad727cdd3026ae562734ee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the upper bounds on the primal variables function.  <br /></td></tr>
+<tr class="memitem:a05990389301771657ea18eaa4e2c8f2b" id="r_a05990389301771657ea18eaa4e2c8f2b"><td class="memItemLeft">BoundsFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a05990389301771657ea18eaa4e2c8f2b">constraints_lower_bounds</a> ()</td></tr>
+<tr class="memdesc:a05990389301771657ea18eaa4e2c8f2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the lower bounds on the constraints function.  <br /></td></tr>
+<tr class="memitem:a64038eded24bd69c303a260a99942277" id="r_a64038eded24bd69c303a260a99942277"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a64038eded24bd69c303a260a99942277">constraints_lower_bounds</a> (BoundsFunc const &amp;constraints_lower_bounds)</td></tr>
+<tr class="memdesc:a64038eded24bd69c303a260a99942277"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the lower bounds on the constraints function.  <br /></td></tr>
+<tr class="memitem:ad3cc0b1c826912b10a3ae70596894970" id="r_ad3cc0b1c826912b10a3ae70596894970"><td class="memItemLeft">BoundsFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ad3cc0b1c826912b10a3ae70596894970">constraints_upper_bounds</a> ()</td></tr>
+<tr class="memdesc:ad3cc0b1c826912b10a3ae70596894970"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the upper bounds on the constraints function.  <br /></td></tr>
+<tr class="memitem:a05a32b19db233fcdc81cfffb005add8e" id="r_a05a32b19db233fcdc81cfffb005add8e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a05a32b19db233fcdc81cfffb005add8e">constraints_upper_bounds</a> (BoundsFunc const &amp;constraints_upper_bounds)</td></tr>
+<tr class="memdesc:a05a32b19db233fcdc81cfffb005add8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the upper bounds on the constraints function.  <br /></td></tr>
+<tr class="memitem:abce2cb2564550989d3cab81c52b38ddd" id="r_abce2cb2564550989d3cab81c52b38ddd"><td class="memItemLeft">LagrangianHessianFunc &amp;&#160;</td><td class="memItemRight"><a class="el" href="#abce2cb2564550989d3cab81c52b38ddd">lagrangian_hessian</a> ()</td></tr>
+<tr class="memdesc:abce2cb2564550989d3cab81c52b38ddd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the Hessian of the Lagrangian function.  <br /></td></tr>
+<tr class="memitem:a451f40caf7a30a68523042ab42a9d059" id="r_a451f40caf7a30a68523042ab42a9d059"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a451f40caf7a30a68523042ab42a9d059">lagrangian_hessian</a> (LagrangianHessianFunc const &amp;lagrangian_hessian)</td></tr>
+<tr class="memdesc:a451f40caf7a30a68523042ab42a9d059"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the Hessian of the Lagrangian function.  <br /></td></tr>
+<tr class="memitem:af9c4118fd13070cc8ee966fd2dd11914" id="r_af9c4118fd13070cc8ee966fd2dd11914"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af9c4118fd13070cc8ee966fd2dd11914">objective</a> (Vector&lt; Real &gt; const &amp;x, Real &amp;out) const override</td></tr>
+<tr class="memdesc:af9c4118fd13070cc8ee966fd2dd11914"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the objective function.  <br /></td></tr>
+<tr class="memitem:ae8f7a5f08d3e0c6554df469cf03a9f16" id="r_ae8f7a5f08d3e0c6554df469cf03a9f16"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae8f7a5f08d3e0c6554df469cf03a9f16">objective_gradient</a> (Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:ae8f7a5f08d3e0c6554df469cf03a9f16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the gradient of the objective function.  <br /></td></tr>
+<tr class="memitem:aba316516f087147b7bdf148db6b82e24" id="r_aba316516f087147b7bdf148db6b82e24"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aba316516f087147b7bdf148db6b82e24">constraints</a> (Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:aba316516f087147b7bdf148db6b82e24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the constraints function.  <br /></td></tr>
+<tr class="memitem:a4f5fb6c050f04521ce7e8db73a6a1567" id="r_a4f5fb6c050f04521ce7e8db73a6a1567"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a4f5fb6c050f04521ce7e8db73a6a1567">constraints_jacobian</a> (Vector&lt; Real &gt; const &amp;x, SparseMatrix&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:a4f5fb6c050f04521ce7e8db73a6a1567"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the Jacobian of the constraints function.  <br /></td></tr>
+<tr class="memitem:a62b58d6c700ee62ffa49216c50dc8fe8" id="r_a62b58d6c700ee62ffa49216c50dc8fe8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a62b58d6c700ee62ffa49216c50dc8fe8">lagrangian_hessian</a> (Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; const &amp;l, SparseMatrix&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:a62b58d6c700ee62ffa49216c50dc8fe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Evaluate the Hessian of the Lagrangian function.  <br /></td></tr>
+<tr class="memitem:a47ee509bd3a911a3098ec25d7a746726" id="r_a47ee509bd3a911a3098ec25d7a746726"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a47ee509bd3a911a3098ec25d7a746726">primal_lower_bounds</a> (Vector&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:a47ee509bd3a911a3098ec25d7a746726"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lower bounds on the primal variables.  <br /></td></tr>
+<tr class="memitem:afc53161e878dd58ead7bcb6f84af77fa" id="r_afc53161e878dd58ead7bcb6f84af77fa"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#afc53161e878dd58ead7bcb6f84af77fa">primal_upper_bounds</a> (Vector&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:afc53161e878dd58ead7bcb6f84af77fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper bounds on the primal variables.  <br /></td></tr>
+<tr class="memitem:a1d2b52971808871806b4f3833a72e223" id="r_a1d2b52971808871806b4f3833a72e223"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a1d2b52971808871806b4f3833a72e223">constraints_lower_bounds</a> (Vector&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:a1d2b52971808871806b4f3833a72e223"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lower bounds on the constraints.  <br /></td></tr>
+<tr class="memitem:a0165ac5927265dee8fd1608ebe255036" id="r_a0165ac5927265dee8fd1608ebe255036"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a0165ac5927265dee8fd1608ebe255036">constraints_upper_bounds</a> (Vector&lt; Real &gt; &amp;out) const override</td></tr>
+<tr class="memdesc:a0165ac5927265dee8fd1608ebe255036"><td class="mdescLeft">&#160;</td><td class="mdescRight">Upper bounds on the constraints.  <br /></td></tr>
+<tr class="inherit_header pub_methods_class_pipal_1_1_problem"><td colspan="2">Public Member Functions inherited from <a class="el" href="class_pipal_1_1_problem.html">Pipal::Problem&lt; Real &gt;</a></td></tr>
+<tr class="memitem:adca4611908092835d82a56c167e9dda1 pub_methods_class_pipal_1_1_problem" id="r_adca4611908092835d82a56c167e9dda1"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> ()=default</td></tr>
+<tr class="memdesc:adca4611908092835d82a56c167e9dda1 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor.  <br /></td></tr>
+<tr class="memitem:a624edfa6b48d5875f64f85ac6833af69 pub_methods_class_pipal_1_1_problem" id="r_a624edfa6b48d5875f64f85ac6833af69"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#a624edfa6b48d5875f64f85ac6833af69">Problem</a> (std::string t_name)</td></tr>
+<tr class="memdesc:a624edfa6b48d5875f64f85ac6833af69 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> constructor.  <br /></td></tr>
+<tr class="memitem:ac269b23eaf78f8d72bf6a97a234c7dc8 pub_methods_class_pipal_1_1_problem" id="r_ac269b23eaf78f8d72bf6a97a234c7dc8"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#ac269b23eaf78f8d72bf6a97a234c7dc8">Problem</a> (Problem const &amp;)=delete</td></tr>
+<tr class="memdesc:ac269b23eaf78f8d72bf6a97a234c7dc8 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted copy constructor.  <br /></td></tr>
+<tr class="memitem:a6a45850267f913a81ba8276ea5e0bf83 pub_methods_class_pipal_1_1_problem" id="r_a6a45850267f913a81ba8276ea5e0bf83"><td class="memItemLeft"><a class="el" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#a6a45850267f913a81ba8276ea5e0bf83">operator=</a> (<a class="el" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:a6a45850267f913a81ba8276ea5e0bf83 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted assignment operator.  <br /></td></tr>
+<tr class="memitem:ab34dec6c8a6cb3a2220c2287f8750a53 pub_methods_class_pipal_1_1_problem" id="r_ab34dec6c8a6cb3a2220c2287f8750a53"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#ab34dec6c8a6cb3a2220c2287f8750a53">Problem</a> (Problem &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:ab34dec6c8a6cb3a2220c2287f8750a53 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted move constructor.  <br /></td></tr>
+<tr class="memitem:adc9727c83348943e2149d2b2d84dedd2 pub_methods_class_pipal_1_1_problem" id="r_adc9727c83348943e2149d2b2d84dedd2"><td class="memItemLeft"><a class="el" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#adc9727c83348943e2149d2b2d84dedd2">operator=</a> (<a class="el" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:adc9727c83348943e2149d2b2d84dedd2 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted move assignment operator.  <br /></td></tr>
+<tr class="memitem:a0a891d7ae61e53df1ca479280b086c78 pub_methods_class_pipal_1_1_problem" id="r_a0a891d7ae61e53df1ca479280b086c78"><td class="memItemLeft">
+virtual&#160;</td><td class="memItemRight"><b>~Problem</b> ()=default</td></tr>
+<tr class="memdesc:a0a891d7ae61e53df1ca479280b086c78 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default destructor. <br /></td></tr>
+<tr class="memitem:adcc5ed78fcff43dcdf3f5f57f55b8348 pub_methods_class_pipal_1_1_problem" id="r_adcc5ed78fcff43dcdf3f5f57f55b8348"><td class="memItemLeft">std::string const &amp;&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#adcc5ed78fcff43dcdf3f5f57f55b8348">name</a> () const</td></tr>
+<tr class="memdesc:adcc5ed78fcff43dcdf3f5f57f55b8348 pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the name of the optimization problem.  <br /></td></tr>
+<tr class="memitem:a609c95afa02ee066db995e125f6bf7ce pub_methods_class_pipal_1_1_problem" id="r_a609c95afa02ee066db995e125f6bf7ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html#a609c95afa02ee066db995e125f6bf7ce">name</a> (std::string const &amp;t_name)</td></tr>
+<tr class="memdesc:a609c95afa02ee066db995e125f6bf7ce pub_methods_class_pipal_1_1_problem"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the name of the optimization problem.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Real&gt;<br />
+class Pipal::ProblemWrapper&lt; Real &gt;</div><p>Wrapper class for the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class. </p>
+<p>The <a class="el" href="class_pipal_1_1_problem_wrapper.html" title="Wrapper class for the Problem class.">ProblemWrapper</a> class is a simple wrapper around the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class. It inherits from the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class and can be used to define optimization problems through function handles. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Real</td><td>The real number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Member Typedef Documentation</h2>
+<a id="a8caefcf586e05afeeea110b34950285b" name="a8caefcf586e05afeeea110b34950285b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8caefcf586e05afeeea110b34950285b">&#9670;&#160;</a></span>LagrangianHessianFunc</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::LagrangianHessianFunc</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"> </div>
+<div class="line">std::function&lt;bool( Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, SparseMatrix&lt;Real&gt; &amp; )&gt;</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a82f9ea956bd235cbb56efafdd0ed0323" name="a82f9ea956bd235cbb56efafdd0ed0323"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82f9ea956bd235cbb56efafdd0ed0323">&#9670;&#160;</a></span>ProblemWrapper()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::ProblemWrapper </td>
+          <td>(</td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ObjectiveFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_objective</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ObjectiveGradientFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_objective_gradient</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConstraintsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_constraints</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConstraintsJacobianFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_constraints_jacobian</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LagrangianHessianFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_lagrangian_hessian</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_primal_lower_bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_primal_upper_bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_constraints_lower_bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>t_constraints_upper_bounds</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructor for the <a class="el" href="class_pipal_1_1_problem_wrapper.html" title="Wrapper class for the Problem class.">ProblemWrapper</a> class (without the Hessian of the Lagrangian). </p>
+<p>Initializes the problem with the provided objective, gradient, constraints, and Jacobian functions. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_name</td><td>Name of the optimization problem. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_objective</td><td>Objective function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_objective_gradient</td><td>Gradient of the objective function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_constraints</td><td>Constraints function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_constraints_jacobian</td><td>Jacobian of the constraints function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_lagrangian_hessian</td><td>Hessian of the Lagrangian function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_primal_lower_bounds</td><td>Lower bounds on the primal variables function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_primal_upper_bounds</td><td>Upper bounds on the primal variables function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_constraints_lower_bounds</td><td>Lower bounds on the constraints function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_constraints_upper_bounds</td><td>Upper bounds on the constraints function handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="af2587d77f864838a6222b5939332e556" name="af2587d77f864838a6222b5939332e556"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af2587d77f864838a6222b5939332e556">&#9670;&#160;</a></span>constraints() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ConstraintsFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the constraints function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The constraints function. </dd></dl>
+
+</div>
+</div>
+<a id="a71f376fcf7cc287907796afa22a0ec0d" name="a71f376fcf7cc287907796afa22a0ec0d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71f376fcf7cc287907796afa22a0ec0d">&#9670;&#160;</a></span>constraints() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints </td>
+          <td>(</td>
+          <td class="paramtype">ConstraintsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the constraints function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints</td><td>The constraints function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aba316516f087147b7bdf148db6b82e24" name="aba316516f087147b7bdf148db6b82e24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba316516f087147b7bdf148db6b82e24">&#9670;&#160;</a></span>constraints() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Evaluate the constraints function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Primal variables. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The value of the constraints function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#aa31435389ab16e7fa8ce559de9f63166">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="ab3523826899cb5804189890c81d33e16" name="ab3523826899cb5804189890c81d33e16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3523826899cb5804189890c81d33e16">&#9670;&#160;</a></span>constraints_jacobian() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ConstraintsJacobianFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_jacobian </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the Jacobian of the constraints function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The Jacobian of the constraints function. </dd></dl>
+
+</div>
+</div>
+<a id="a75d79ace71a796d86537e48e5a5d15ee" name="a75d79ace71a796d86537e48e5a5d15ee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75d79ace71a796d86537e48e5a5d15ee">&#9670;&#160;</a></span>constraints_jacobian() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_jacobian </td>
+          <td>(</td>
+          <td class="paramtype">ConstraintsJacobianFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints_jacobian</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the Jacobian of the constraints function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints_jacobian</td><td>The Jacobian of the constraints function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4f5fb6c050f04521ce7e8db73a6a1567" name="a4f5fb6c050f04521ce7e8db73a6a1567"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4f5fb6c050f04521ce7e8db73a6a1567">&#9670;&#160;</a></span>constraints_jacobian() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_jacobian </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SparseMatrix&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Evaluate the Jacobian of the constraints function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Primal variables. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The Jacobian matrix of the constraints function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#ac7e8fda6a27f09fa1f4a14d87a5b9b43">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a05990389301771657ea18eaa4e2c8f2b" name="a05990389301771657ea18eaa4e2c8f2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05990389301771657ea18eaa4e2c8f2b">&#9670;&#160;</a></span>constraints_lower_bounds() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">BoundsFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_lower_bounds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the lower bounds on the constraints function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The lower bounds on the constraints function. </dd></dl>
+
+</div>
+</div>
+<a id="a64038eded24bd69c303a260a99942277" name="a64038eded24bd69c303a260a99942277"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a64038eded24bd69c303a260a99942277">&#9670;&#160;</a></span>constraints_lower_bounds() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_lower_bounds </td>
+          <td>(</td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints_lower_bounds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the lower bounds on the constraints function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints_lower_bounds</td><td>The lower bounds on the constraints function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1d2b52971808871806b4f3833a72e223" name="a1d2b52971808871806b4f3833a72e223"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d2b52971808871806b4f3833a72e223">&#9670;&#160;</a></span>constraints_lower_bounds() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_lower_bounds </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lower bounds on the constraints. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The lower bounds on the constraints. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#a8e36a44394e6555abc0e5a33f12b4b02">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="ad3cc0b1c826912b10a3ae70596894970" name="ad3cc0b1c826912b10a3ae70596894970"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3cc0b1c826912b10a3ae70596894970">&#9670;&#160;</a></span>constraints_upper_bounds() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">BoundsFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_upper_bounds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the upper bounds on the constraints function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The upper bounds on the constraints function. </dd></dl>
+
+</div>
+</div>
+<a id="a05a32b19db233fcdc81cfffb005add8e" name="a05a32b19db233fcdc81cfffb005add8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05a32b19db233fcdc81cfffb005add8e">&#9670;&#160;</a></span>constraints_upper_bounds() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_upper_bounds </td>
+          <td>(</td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints_upper_bounds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the upper bounds on the constraints function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints_upper_bounds</td><td>The upper bounds on the constraints function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a0165ac5927265dee8fd1608ebe255036" name="a0165ac5927265dee8fd1608ebe255036"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0165ac5927265dee8fd1608ebe255036">&#9670;&#160;</a></span>constraints_upper_bounds() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::constraints_upper_bounds </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Upper bounds on the constraints. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The upper bounds on the constraints. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#a9dd0cd10c4b59950b87abc1c6af8775c">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="abce2cb2564550989d3cab81c52b38ddd" name="abce2cb2564550989d3cab81c52b38ddd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abce2cb2564550989d3cab81c52b38ddd">&#9670;&#160;</a></span>lagrangian_hessian() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">LagrangianHessianFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::lagrangian_hessian </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the Hessian of the Lagrangian function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The Hessian of the Lagrangian function. </dd></dl>
+
+</div>
+</div>
+<a id="a451f40caf7a30a68523042ab42a9d059" name="a451f40caf7a30a68523042ab42a9d059"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a451f40caf7a30a68523042ab42a9d059">&#9670;&#160;</a></span>lagrangian_hessian() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::lagrangian_hessian </td>
+          <td>(</td>
+          <td class="paramtype">LagrangianHessianFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>lagrangian_hessian</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the Hessian of the Lagrangian function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">lagrangian_hessian</td><td>The Hessian of the Lagrangian function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a62b58d6c700ee62ffa49216c50dc8fe8" name="a62b58d6c700ee62ffa49216c50dc8fe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62b58d6c700ee62ffa49216c50dc8fe8">&#9670;&#160;</a></span>lagrangian_hessian() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::lagrangian_hessian </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>l</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">SparseMatrix&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Evaluate the Hessian of the Lagrangian function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Primal variables. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">l</td><td>Dual variables. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The Hessian matrix of the Lagrangian function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#a17a09a4f7e33fe51351ffc9527fd17e3">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="a964de0c9fffbb79cacdeaeb670f88ad0" name="a964de0c9fffbb79cacdeaeb670f88ad0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a964de0c9fffbb79cacdeaeb670f88ad0">&#9670;&#160;</a></span>objective() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ObjectiveFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::objective </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the objective function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The objective function. </dd></dl>
+
+</div>
+</div>
+<a id="ab1e5e27b8ebf51b65c9f3be5574eb0f1" name="ab1e5e27b8ebf51b65c9f3be5574eb0f1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab1e5e27b8ebf51b65c9f3be5574eb0f1">&#9670;&#160;</a></span>objective() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::objective </td>
+          <td>(</td>
+          <td class="paramtype">ObjectiveFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>objective</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the objective function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">objective</td><td>The objective function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af9c4118fd13070cc8ee966fd2dd11914" name="af9c4118fd13070cc8ee966fd2dd11914"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af9c4118fd13070cc8ee966fd2dd11914">&#9670;&#160;</a></span>objective() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::objective </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Real &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Evaluate the objective function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Primal variables. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The objective function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#a975d102522783557d6df7eb4ae51c3af">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="aaf1a601b2f07c5d5f74a32e776c1d0bd" name="aaf1a601b2f07c5d5f74a32e776c1d0bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaf1a601b2f07c5d5f74a32e776c1d0bd">&#9670;&#160;</a></span>objective_gradient() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">ObjectiveGradientFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::objective_gradient </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the gradient of the objective function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The gradient of the objective function. </dd></dl>
+
+</div>
+</div>
+<a id="a213996cfe218a6966382ac5fe4581ee1" name="a213996cfe218a6966382ac5fe4581ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a213996cfe218a6966382ac5fe4581ee1">&#9670;&#160;</a></span>objective_gradient() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::objective_gradient </td>
+          <td>(</td>
+          <td class="paramtype">ObjectiveGradientFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>objective_gradient</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the gradient of the objective function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">objective_gradient</td><td>The gradient of the objective function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae8f7a5f08d3e0c6554df469cf03a9f16" name="ae8f7a5f08d3e0c6554df469cf03a9f16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8f7a5f08d3e0c6554df469cf03a9f16">&#9670;&#160;</a></span>objective_gradient() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::objective_gradient </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Evaluate the gradient of the objective function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>Primal variables. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The gradient of the objective function. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#af7f73cf7913eb5d1da02079546a9106d">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="adb257967d0b354296856859fa819caec" name="adb257967d0b354296856859fa819caec"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb257967d0b354296856859fa819caec">&#9670;&#160;</a></span>primal_lower_bounds() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">BoundsFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::primal_lower_bounds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the lower bounds on the primal variables function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The lower bounds on the primal variables function. </dd></dl>
+
+</div>
+</div>
+<a id="a0478665a272f7bca3944351a3c17204f" name="a0478665a272f7bca3944351a3c17204f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0478665a272f7bca3944351a3c17204f">&#9670;&#160;</a></span>primal_lower_bounds() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::primal_lower_bounds </td>
+          <td>(</td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>primal_lower_bounds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the lower bounds on the primal variables function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">primal_lower_bounds</td><td>The lower bounds on the primal variables function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a47ee509bd3a911a3098ec25d7a746726" name="a47ee509bd3a911a3098ec25d7a746726"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a47ee509bd3a911a3098ec25d7a746726">&#9670;&#160;</a></span>primal_lower_bounds() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::primal_lower_bounds </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lower bounds on the primal variables. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The lower bounds on the primal variables. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#a006fe563cfa33baea45665fc268df371">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<a id="ad86f8cd99b9d47a5bb593818ffd601b8" name="ad86f8cd99b9d47a5bb593818ffd601b8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad86f8cd99b9d47a5bb593818ffd601b8">&#9670;&#160;</a></span>primal_upper_bounds() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">BoundsFunc &amp; <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::primal_upper_bounds </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the upper bounds on the primal variables function. </p>
+<dl class="section return"><dt>Returns</dt><dd>The upper bounds on the primal variables function. </dd></dl>
+
+</div>
+</div>
+<a id="ab65a2dc0bad727cdd3026ae562734ee1" name="ab65a2dc0bad727cdd3026ae562734ee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab65a2dc0bad727cdd3026ae562734ee1">&#9670;&#160;</a></span>primal_upper_bounds() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::primal_upper_bounds </td>
+          <td>(</td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>primal_upper_bounds</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the upper bounds on the primal variables function. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">primal_upper_bounds</td><td>The upper bounds on the primal variables function to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afc53161e878dd58ead7bcb6f84af77fa" name="afc53161e878dd58ead7bcb6f84af77fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afc53161e878dd58ead7bcb6f84af77fa">&#9670;&#160;</a></span>primal_upper_bounds() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_problem_wrapper.html">Pipal::ProblemWrapper</a>&lt; Real &gt;::primal_upper_bounds </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>out</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel override">override</span><span class="mlabel virtual">virtual</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Upper bounds on the primal variables. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">out</td><td>The upper bounds on the primal variables. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the evaluation was successful, false otherwise. </dd></dl>
+
+<p>Implements <a class="el" href="class_pipal_1_1_problem.html#a9286997812db11c48626a29da725858a">Pipal::Problem&lt; Real &gt;</a>.</p>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following file:<ul>
+<li>include/Pipal/<a class="el" href="_problem_8hxx_source.html">Problem.hxx</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

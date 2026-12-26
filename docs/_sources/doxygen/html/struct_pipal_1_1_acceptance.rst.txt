@@ -1,0 +1,14 @@
+.. meta::cebb6f462e885bec728484b9c8a41cce93f9167ae2b324d29c524cae3c49467ffc491f8f0f354d1c65ab479f9014389f6d6b1bedc0ad21f2a45e401f812486e8
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Acceptance&lt; Real &gt; Struct Template Reference
+
+Acceptance&lt; Real &gt; Struct Template Reference
+==================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_pipal_1_1_acceptance.html

@@ -1,0 +1,1449 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: Pipal::Solver&amp;lt; Real &amp;gt; Class Template Reference &#8212; Clothoids</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_pipal_1_1_solver';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: Pipal::Solver&amp;lt; Real &amp;gt; Class Template Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="solver-lt-real-gt-class-template-reference">
+<h1>Solver&amp;lt; Real &amp;gt; Class Template Reference<a class="headerlink" href="#solver-lt-real-gt-class-template-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clothoids: Pipal::Solver&lt; Real &gt; Class Template Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Clothoids
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_pipal.html">Pipal</a></li><li class="navelem"><a href="class_pipal_1_1_solver.html">Solver</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-types">Public Types</a> &#124;
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="class_pipal_1_1_solver-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">Pipal::Solver&lt; Real &gt; Class Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p><a class="el" href="class_pipal_1_1_solver.html" title="Solver class for the Pipal library.">Solver</a> class for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> library.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_solver_8hxx_source.html">Pipal/Solver.hxx</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-types" class="groupheader"><a id="pub-types" name="pub-types"></a>
+Public Types</h2></td></tr>
+<tr class="memitem:a7abd1d7c8ad73a5d431cbb17facd038f" id="r_a7abd1d7c8ad73a5d431cbb17facd038f"><td class="memItemLeft"><a id="a7abd1d7c8ad73a5d431cbb17facd038f" name="a7abd1d7c8ad73a5d431cbb17facd038f"></a>
+using&#160;</td><td class="memItemRight"><b>ProblemPtr</b> = typename <a class="el" href="class_pipal_1_1_problem.html">Problem</a>&lt;Real&gt;::UniquePtr</td></tr>
+<tr class="memitem:afe741207a9e2d14d4b63b3c6449da86a" id="r_afe741207a9e2d14d4b63b3c6449da86a"><td class="memItemLeft"><a id="afe741207a9e2d14d4b63b3c6449da86a" name="afe741207a9e2d14d4b63b3c6449da86a"></a>
+using&#160;</td><td class="memItemRight"><b>ObjectiveFunc</b> = typename <a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a>&lt;Real&gt;::ObjectiveFunc</td></tr>
+<tr class="memitem:a7a4a10bb74969e3a265dd70ea9dc89bc" id="r_a7a4a10bb74969e3a265dd70ea9dc89bc"><td class="memItemLeft"><a id="a7a4a10bb74969e3a265dd70ea9dc89bc" name="a7a4a10bb74969e3a265dd70ea9dc89bc"></a>
+using&#160;</td><td class="memItemRight"><b>ObjectiveGradientFunc</b> = typename <a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a>&lt;Real&gt;::ObjectiveGradientFunc</td></tr>
+<tr class="memitem:a93c83da28e75338e2b91579885f5271f" id="r_a93c83da28e75338e2b91579885f5271f"><td class="memItemLeft"><a id="a93c83da28e75338e2b91579885f5271f" name="a93c83da28e75338e2b91579885f5271f"></a>
+using&#160;</td><td class="memItemRight"><b>ConstraintsFunc</b> = typename <a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a>&lt;Real&gt;::ConstraintsFunc</td></tr>
+<tr class="memitem:a9e6d2eae70b09420e3182d4312fd24d2" id="r_a9e6d2eae70b09420e3182d4312fd24d2"><td class="memItemLeft"><a id="a9e6d2eae70b09420e3182d4312fd24d2" name="a9e6d2eae70b09420e3182d4312fd24d2"></a>
+using&#160;</td><td class="memItemRight"><b>ConstraintsJacobianFunc</b> = typename <a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a>&lt;Real&gt;::ConstraintsJacobianFunc</td></tr>
+<tr class="memitem:ad2b023a861bc1fe2dfa292dcaac30c85" id="r_ad2b023a861bc1fe2dfa292dcaac30c85"><td class="memItemLeft"><a id="ad2b023a861bc1fe2dfa292dcaac30c85" name="ad2b023a861bc1fe2dfa292dcaac30c85"></a>
+using&#160;</td><td class="memItemRight"><b>LagrangianHessianFunc</b> = typename <a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a>&lt;Real&gt;::LagrangianHessianFunc</td></tr>
+<tr class="memitem:ad2c6d23eecc52661c4b1d3499c573687" id="r_ad2c6d23eecc52661c4b1d3499c573687"><td class="memItemLeft"><a id="ad2c6d23eecc52661c4b1d3499c573687" name="ad2c6d23eecc52661c4b1d3499c573687"></a>
+using&#160;</td><td class="memItemRight"><b>BoundsFunc</b> = typename <a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a>&lt;Real&gt;::BoundsFunc</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a15f3d2b04ffd71385716265b5396e337" id="r_a15f3d2b04ffd71385716265b5396e337"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> ()=default</td></tr>
+<tr class="memdesc:a15f3d2b04ffd71385716265b5396e337"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class.  <br /></td></tr>
+<tr class="memitem:a240999c5883be6f5b93d52aad437eb23" id="r_a240999c5883be6f5b93d52aad437eb23"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a240999c5883be6f5b93d52aad437eb23">Solver</a> (std::string const &amp;name, ObjectiveFunc const &amp;objective, ObjectiveGradientFunc const &amp;objective_gradient, ConstraintsFunc const &amp;constraints, ConstraintsJacobianFunc const &amp;constraints_jacobian, LagrangianHessianFunc const &amp;lagrangian_hessian, BoundsFunc const &amp;primal_lower_bounds, BoundsFunc const &amp;primal_upper_bounds, BoundsFunc const &amp;constraints_lower_bounds, BoundsFunc const &amp;constraints_upper_bounds)</td></tr>
+<tr class="memdesc:a240999c5883be6f5b93d52aad437eb23"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class.  <br /></td></tr>
+<tr class="memitem:afaf952aa14029dff36e17af3b2d24369" id="r_afaf952aa14029dff36e17af3b2d24369"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#afaf952aa14029dff36e17af3b2d24369">Solver</a> (ProblemPtr &amp;&amp;problem)</td></tr>
+<tr class="memdesc:afaf952aa14029dff36e17af3b2d24369"><td class="mdescLeft">&#160;</td><td class="mdescRight">Constructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class (with a unique pointer to a <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> object).  <br /></td></tr>
+<tr class="memitem:af0d4a77e31cca17d9bef48afbf6c6575" id="r_af0d4a77e31cca17d9bef48afbf6c6575"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#af0d4a77e31cca17d9bef48afbf6c6575">Solver</a> (Solver const &amp;)=delete</td></tr>
+<tr class="memdesc:af0d4a77e31cca17d9bef48afbf6c6575"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted copy constructor.  <br /></td></tr>
+<tr class="memitem:ab6b0c28387f21eea4dd7ef87bb7986dd" id="r_ab6b0c28387f21eea4dd7ef87bb7986dd"><td class="memItemLeft"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ab6b0c28387f21eea4dd7ef87bb7986dd">operator=</a> (<a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:ab6b0c28387f21eea4dd7ef87bb7986dd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted assignment operator.  <br /></td></tr>
+<tr class="memitem:a428bc2573556ebeffb5c86a382bb2cdb" id="r_a428bc2573556ebeffb5c86a382bb2cdb"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a428bc2573556ebeffb5c86a382bb2cdb">Solver</a> (Solver &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:a428bc2573556ebeffb5c86a382bb2cdb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted move constructor.  <br /></td></tr>
+<tr class="memitem:afecfc78d1de378b8d4574e6e89c003fe" id="r_afecfc78d1de378b8d4574e6e89c003fe"><td class="memItemLeft"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#afecfc78d1de378b8d4574e6e89c003fe">operator=</a> (<a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> &amp;&amp;)=delete</td></tr>
+<tr class="memdesc:afecfc78d1de378b8d4574e6e89c003fe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Deleted move assignment operator.  <br /></td></tr>
+<tr class="memitem:a53168dbf79e03d7a6c78040ccb9cc85f" id="r_a53168dbf79e03d7a6c78040ccb9cc85f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a53168dbf79e03d7a6c78040ccb9cc85f">~Solver</a> ()=default</td></tr>
+<tr class="memdesc:a53168dbf79e03d7a6c78040ccb9cc85f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class.  <br /></td></tr>
+<tr class="memitem:a940bf063ee747a5712b4669e49fcdb1f" id="r_a940bf063ee747a5712b4669e49fcdb1f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a940bf063ee747a5712b4669e49fcdb1f">problem</a> (ProblemPtr &amp;&amp;problem)</td></tr>
+<tr class="memdesc:a940bf063ee747a5712b4669e49fcdb1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the problem to be solved using a unique pointer.  <br /></td></tr>
+<tr class="memitem:a43364c20c27301e578ddeb365464962f" id="r_a43364c20c27301e578ddeb365464962f"><td class="memItemLeft"><a class="el" href="class_pipal_1_1_problem.html">Problem</a>&lt; Real &gt; const &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a43364c20c27301e578ddeb365464962f">problem</a> () const</td></tr>
+<tr class="memdesc:a43364c20c27301e578ddeb365464962f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the problem being solved.  <br /></td></tr>
+<tr class="memitem:aef9a0441b1ca2e917b02fefe2f5f53f0" id="r_aef9a0441b1ca2e917b02fefe2f5f53f0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aef9a0441b1ca2e917b02fefe2f5f53f0">verbose_mode</a> () const</td></tr>
+<tr class="memdesc:aef9a0441b1ca2e917b02fefe2f5f53f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the verbose mode.  <br /></td></tr>
+<tr class="memitem:a36f28d583bc107769a0e22124641a582" id="r_a36f28d583bc107769a0e22124641a582"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a36f28d583bc107769a0e22124641a582">verbose_mode</a> (bool const t_verbose)</td></tr>
+<tr class="memdesc:a36f28d583bc107769a0e22124641a582"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the verbose mode.  <br /></td></tr>
+<tr class="memitem:ae826dba910ff66c4ff5600bc0ecf665e" id="r_ae826dba910ff66c4ff5600bc0ecf665e"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#ae826dba910ff66c4ff5600bc0ecf665e">bfgs</a> () const</td></tr>
+<tr class="memdesc:ae826dba910ff66c4ff5600bc0ecf665e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the BFGS mode.  <br /></td></tr>
+<tr class="memitem:a50f52d26b7e86870bf116f2a05aba9a3" id="r_a50f52d26b7e86870bf116f2a05aba9a3"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a50f52d26b7e86870bf116f2a05aba9a3">bfgs</a> (bool const t_bfgs)</td></tr>
+<tr class="memdesc:a50f52d26b7e86870bf116f2a05aba9a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the BFGS mode.  <br /></td></tr>
+<tr class="memitem:a0b4412ac2708298047edbf4b964979b1" id="r_a0b4412ac2708298047edbf4b964979b1"><td class="memItemLeft"><a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354">Algorithm</a>&#160;</td><td class="memItemRight"><a class="el" href="#a0b4412ac2708298047edbf4b964979b1">algorithm</a> () const</td></tr>
+<tr class="memdesc:a0b4412ac2708298047edbf4b964979b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the algorithm mode.  <br /></td></tr>
+<tr class="memitem:a2c04526d5a88d89bc59fc9b51581947e" id="r_a2c04526d5a88d89bc59fc9b51581947e"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a2c04526d5a88d89bc59fc9b51581947e">algorithm</a> (<a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354">Algorithm</a> const t_algorithm)</td></tr>
+<tr class="memdesc:a2c04526d5a88d89bc59fc9b51581947e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the algorithm mode.  <br /></td></tr>
+<tr class="memitem:af8150c88c8d92c20eb943efa11967471" id="r_af8150c88c8d92c20eb943efa11967471"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af8150c88c8d92c20eb943efa11967471">tolerance</a> (Real const t_tolerance)</td></tr>
+<tr class="memdesc:af8150c88c8d92c20eb943efa11967471"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the convergence tolerance for the solver.  <br /></td></tr>
+<tr class="memitem:a4a4196e16e218ddfe05a1a97cef8d7ca" id="r_a4a4196e16e218ddfe05a1a97cef8d7ca"><td class="memItemLeft">Real&#160;</td><td class="memItemRight"><a class="el" href="#a4a4196e16e218ddfe05a1a97cef8d7ca">tolerance</a> () const</td></tr>
+<tr class="memdesc:a4a4196e16e218ddfe05a1a97cef8d7ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the tolerance for convergence.  <br /></td></tr>
+<tr class="memitem:a020c285ab04c50c19b34a6b8d7758a29" id="r_a020c285ab04c50c19b34a6b8d7758a29"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a020c285ab04c50c19b34a6b8d7758a29">max_iterations</a> (<a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> const t_max_iterations)</td></tr>
+<tr class="memdesc:a020c285ab04c50c19b34a6b8d7758a29"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the maximum number of iterations for the solver.  <br /></td></tr>
+<tr class="memitem:a3e75b7257e485187358b30d0def909c4" id="r_a3e75b7257e485187358b30d0def909c4"><td class="memItemLeft"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3e75b7257e485187358b30d0def909c4">max_iterations</a> () const</td></tr>
+<tr class="memdesc:a3e75b7257e485187358b30d0def909c4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the maximum number of iterations.  <br /></td></tr>
+<tr class="memitem:a2c91034057845222c188465fed48f3d0" id="r_a2c91034057845222c188465fed48f3d0"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a2c91034057845222c188465fed48f3d0">optimize</a> (Vector&lt; Real &gt; const &amp;x_guess, Vector&lt; Real &gt; &amp;x_sol)</td></tr>
+<tr class="memdesc:a2c91034057845222c188465fed48f3d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Solves the optimization problem using the interior-point method.  <br /></td></tr>
+<tr class="memitem:a923f10ff90103357b5b817ed31e32238" id="r_a923f10ff90103357b5b817ed31e32238"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a923f10ff90103357b5b817ed31e32238">getSolution</a> (Vector&lt; Real &gt; &amp;x, Vector&lt; Real &gt; &amp;l)</td></tr>
+<tr class="memdesc:a923f10ff90103357b5b817ed31e32238"><td class="mdescLeft">&#160;</td><td class="mdescRight">Extract a primal-dual solution in original ordering.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Real&gt;<br />
+class Pipal::Solver&lt; Real &gt;</div><p><a class="el" href="class_pipal_1_1_solver.html" title="Solver class for the Pipal library.">Solver</a> class for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> library. </p>
+<p>The <a class="el" href="class_pipal_1_1_solver.html" title="Solver class for the Pipal library.">Solver</a> class provides an interface for solving the optimization problems using Frank E. Curtis <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> algorithm. It utilizes the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class to define the optimization problem and implements various methods for solving it. </p><dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Real</td><td>The floating-point type used for computations (e.g., float, double). </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a15f3d2b04ffd71385716265b5396e337" name="a15f3d2b04ffd71385716265b5396e337"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15f3d2b04ffd71385716265b5396e337">&#9670;&#160;</a></span>Solver() <span class="overload">[1/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::Solver </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Default constructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class. </p>
+<p>Initializes the solver with default values for the objective, gradient, constraints, and Jacobian functions. </p>
+
+</div>
+</div>
+<a id="a240999c5883be6f5b93d52aad437eb23" name="a240999c5883be6f5b93d52aad437eb23"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a240999c5883be6f5b93d52aad437eb23">&#9670;&#160;</a></span>Solver() <span class="overload">[2/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::Solver </td>
+          <td>(</td>
+          <td class="paramtype">std::string const &amp;</td>          <td class="paramname"><span class="paramname"><em>name</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ObjectiveFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>objective</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ObjectiveGradientFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>objective_gradient</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConstraintsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">ConstraintsJacobianFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints_jacobian</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">LagrangianHessianFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>lagrangian_hessian</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>primal_lower_bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>primal_upper_bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints_lower_bounds</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">BoundsFunc const &amp;</td>          <td class="paramname"><span class="paramname"><em>constraints_upper_bounds</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class. </p>
+<p>Initializes the solver with the provided objective, gradient, constraints, and Jacobian functions. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">name</td><td>Name of the optimization problem. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">objective</td><td>Objective function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">objective_gradient</td><td>Gradient of the objective function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints</td><td>Constraints function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints_jacobian</td><td>Jacobian of the constraints function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">lagrangian_hessian</td><td>Hessian of the Lagrangian function handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">primal_lower_bounds</td><td>Lower bounds on the primal variables handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">primal_upper_bounds</td><td>Upper bounds on the primal variables handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints_lower_bounds</td><td>Lower bounds on the constraints handle. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">constraints_upper_bounds</td><td>Upper bounds on the constraints handle. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afaf952aa14029dff36e17af3b2d24369" name="afaf952aa14029dff36e17af3b2d24369"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afaf952aa14029dff36e17af3b2d24369">&#9670;&#160;</a></span>Solver() <span class="overload">[3/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::Solver </td>
+          <td>(</td>
+          <td class="paramtype">ProblemPtr &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Constructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class (with a unique pointer to a <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> object). </p>
+<p>Initializes the solver with the provided unique pointer to a <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> object. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">problem</td><td>The unique pointer to the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> object to use. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section warning"><dt>Warning</dt><dd>The pointer is moved into the solver, so it should not be used after this call. </dd></dl>
+
+</div>
+</div>
+<a id="af0d4a77e31cca17d9bef48afbf6c6575" name="af0d4a77e31cca17d9bef48afbf6c6575"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0d4a77e31cca17d9bef48afbf6c6575">&#9670;&#160;</a></span>Solver() <span class="overload">[4/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::Solver </td>
+          <td>(</td>
+          <td class="paramtype">Solver&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deleted copy constructor. </p>
+<dl class="section note"><dt>Note</dt><dd>This class is not copyable. </dd></dl>
+
+</div>
+</div>
+<a id="a428bc2573556ebeffb5c86a382bb2cdb" name="a428bc2573556ebeffb5c86a382bb2cdb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a428bc2573556ebeffb5c86a382bb2cdb">&#9670;&#160;</a></span>Solver() <span class="overload">[5/5]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::Solver </td>
+          <td>(</td>
+          <td class="paramtype">Solver&lt; Real &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deleted move constructor. </p>
+<dl class="section note"><dt>Note</dt><dd>This class is not movable. </dd></dl>
+
+</div>
+</div>
+<a id="a53168dbf79e03d7a6c78040ccb9cc85f" name="a53168dbf79e03d7a6c78040ccb9cc85f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a53168dbf79e03d7a6c78040ccb9cc85f">&#9670;&#160;</a></span>~Solver()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::~<a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel default">default</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Destructor for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> class. </p>
+<p>Cleans up resources used by the solver. </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a0b4412ac2708298047edbf4b964979b1" name="a0b4412ac2708298047edbf4b964979b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b4412ac2708298047edbf4b964979b1">&#9670;&#160;</a></span>algorithm() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354">Algorithm</a> <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::algorithm </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the algorithm mode. </p>
+<dl class="section return"><dt>Returns</dt><dd>The algorithm mode. </dd></dl>
+
+</div>
+</div>
+<a id="a2c04526d5a88d89bc59fc9b51581947e" name="a2c04526d5a88d89bc59fc9b51581947e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c04526d5a88d89bc59fc9b51581947e">&#9670;&#160;</a></span>algorithm() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::algorithm </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354">Algorithm</a> const</td>          <td class="paramname"><span class="paramname"><em>t_algorithm</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the algorithm mode. </p>
+<p>This method allows the user to specify the algorithm mode, which can be either <code>CONSERVATIVE</code> or <code>ADAPTIVE</code>. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_algorithm</td><td>The algorithm mode. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ae826dba910ff66c4ff5600bc0ecf665e" name="ae826dba910ff66c4ff5600bc0ecf665e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae826dba910ff66c4ff5600bc0ecf665e">&#9670;&#160;</a></span>bfgs() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::bfgs </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the BFGS mode. </p>
+<dl class="section return"><dt>Returns</dt><dd>The BFGS mode. </dd></dl>
+
+</div>
+</div>
+<a id="a50f52d26b7e86870bf116f2a05aba9a3" name="a50f52d26b7e86870bf116f2a05aba9a3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a50f52d26b7e86870bf116f2a05aba9a3">&#9670;&#160;</a></span>bfgs() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::bfgs </td>
+          <td>(</td>
+          <td class="paramtype">bool const</td>          <td class="paramname"><span class="paramname"><em>t_bfgs</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the BFGS mode. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_bfgs</td><td>The BFGS mode. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a923f10ff90103357b5b817ed31e32238" name="a923f10ff90103357b5b817ed31e32238"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a923f10ff90103357b5b817ed31e32238">&#9670;&#160;</a></span>getSolution()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::getSolution </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>l</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Extract a primal-dual solution in original ordering. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Real</td><td>Floating-point type used by the algorithm. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">x</td><td>Vector to store primal variables in original space. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">l</td><td>Vector to store multipliers in original space. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a3e75b7257e485187358b30d0def909c4" name="a3e75b7257e485187358b30d0def909c4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e75b7257e485187358b30d0def909c4">&#9670;&#160;</a></span>max_iterations() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::max_iterations </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the maximum number of iterations. </p>
+<dl class="section return"><dt>Returns</dt><dd>The maximum number of iterations. </dd></dl>
+
+</div>
+</div>
+<a id="a020c285ab04c50c19b34a6b8d7758a29" name="a020c285ab04c50c19b34a6b8d7758a29"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a020c285ab04c50c19b34a6b8d7758a29">&#9670;&#160;</a></span>max_iterations() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::max_iterations </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> const</td>          <td class="paramname"><span class="paramname"><em>t_max_iterations</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the maximum number of iterations for the solver. </p>
+<p>This method allows the user to specify the maximum number of iterations the solver will perform before stopping.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_max_iterations</td><td>The maximum number of iterations. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="afecfc78d1de378b8d4574e6e89c003fe" name="afecfc78d1de378b8d4574e6e89c003fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afecfc78d1de378b8d4574e6e89c003fe">&#9670;&#160;</a></span>operator=() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> &amp; <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a>&lt; Real &gt; &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deleted move assignment operator. </p>
+<dl class="section note"><dt>Note</dt><dd>This class is not movable. </dd></dl>
+
+</div>
+</div>
+<a id="ab6b0c28387f21eea4dd7ef87bb7986dd" name="ab6b0c28387f21eea4dd7ef87bb7986dd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab6b0c28387f21eea4dd7ef87bb7986dd">&#9670;&#160;</a></span>operator=() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a> &amp; <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#a15f3d2b04ffd71385716265b5396e337">Solver</a>&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel delete">delete</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Deleted assignment operator. </p>
+<dl class="section note"><dt>Note</dt><dd>This class is not assignable. </dd></dl>
+
+</div>
+</div>
+<a id="a2c91034057845222c188465fed48f3d0" name="a2c91034057845222c188465fed48f3d0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c91034057845222c188465fed48f3d0">&#9670;&#160;</a></span>optimize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::optimize </td>
+          <td>(</td>
+          <td class="paramtype">Vector&lt; Real &gt; const &amp;</td>          <td class="paramname"><span class="paramname"><em>x_guess</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">Vector&lt; Real &gt; &amp;</td>          <td class="paramname"><span class="paramname"><em>x_sol</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Solves the optimization problem using the interior-point method. </p>
+<p>This method implements the interior-point algorithm to solve the optimization problem defined by the objective function, constraints, and their respective gradients and Jacobians. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x_guess</td><td>Initial guess for the optimization variables. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">x_sol</td><td>Solution vector. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the optimization was successful, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a43364c20c27301e578ddeb365464962f" name="a43364c20c27301e578ddeb365464962f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a43364c20c27301e578ddeb365464962f">&#9670;&#160;</a></span>problem() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="class_pipal_1_1_problem.html">Problem</a>&lt; Real &gt; const  &amp; <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::problem </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the problem being solved. </p>
+<dl class="section return"><dt>Returns</dt><dd>A reference to the problem. </dd></dl>
+
+</div>
+</div>
+<a id="a940bf063ee747a5712b4669e49fcdb1f" name="a940bf063ee747a5712b4669e49fcdb1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a940bf063ee747a5712b4669e49fcdb1f">&#9670;&#160;</a></span>problem() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::problem </td>
+          <td>(</td>
+          <td class="paramtype">ProblemPtr &amp;&amp;</td>          <td class="paramname"><span class="paramname"><em>problem</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the problem to be solved using a unique pointer. </p>
+<p>This method allows the user to specify the problem to be solved using a unique pointer. </p><dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">problem</td><td>The unique pointer to the problem to set. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4a4196e16e218ddfe05a1a97cef8d7ca" name="a4a4196e16e218ddfe05a1a97cef8d7ca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a4196e16e218ddfe05a1a97cef8d7ca">&#9670;&#160;</a></span>tolerance() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::tolerance </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the tolerance for convergence. </p>
+<dl class="section return"><dt>Returns</dt><dd>The tolerance for convergence. </dd></dl>
+
+</div>
+</div>
+<a id="af8150c88c8d92c20eb943efa11967471" name="af8150c88c8d92c20eb943efa11967471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af8150c88c8d92c20eb943efa11967471">&#9670;&#160;</a></span>tolerance() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::tolerance </td>
+          <td>(</td>
+          <td class="paramtype">Real const</td>          <td class="paramname"><span class="paramname"><em>t_tolerance</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the convergence tolerance for the solver. </p>
+<p>This method allows the user to specify the tolerance for convergence. The solver will stop when the residuals are below this tolerance.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_tolerance</td><td>The convergence tolerance. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aef9a0441b1ca2e917b02fefe2f5f53f0" name="aef9a0441b1ca2e917b02fefe2f5f53f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aef9a0441b1ca2e917b02fefe2f5f53f0">&#9670;&#160;</a></span>verbose_mode() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::verbose_mode </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the verbose mode. </p>
+<dl class="section return"><dt>Returns</dt><dd>The verbose mode. </dd></dl>
+
+</div>
+</div>
+<a id="a36f28d583bc107769a0e22124641a582" name="a36f28d583bc107769a0e22124641a582"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a36f28d583bc107769a0e22124641a582">&#9670;&#160;</a></span>verbose_mode() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void <a class="el" href="class_pipal_1_1_solver.html">Pipal::Solver</a>&lt; Real &gt;::verbose_mode </td>
+          <td>(</td>
+          <td class="paramtype">bool const</td>          <td class="paramname"><span class="paramname"><em>t_verbose</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the verbose mode. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t_verbose</td><td>The verbose mode. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<hr/>The documentation for this class was generated from the following files:<ul>
+<li>include/Pipal/<a class="el" href="_solver_8hxx_source.html">Solver.hxx</a></li>
+<li>include/Pipal/<a class="el" href="_acceptance_8hxx_source.html">Acceptance.hxx</a></li>
+<li>include/Pipal/<a class="el" href="_direction_8hxx_source.html">Direction.hxx</a></li>
+<li>include/Pipal/<a class="el" href="_input_8hxx_source.html">Input.hxx</a></li>
+<li>include/Pipal/<a class="el" href="_iterate_8hxx_source.html">Iterate.hxx</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

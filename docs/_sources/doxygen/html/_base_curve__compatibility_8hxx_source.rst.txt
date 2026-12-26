@@ -1,11 +1,11 @@
-.. meta::14072c0e1eb161782b8907f80115fde6c1f4e75c1732d79b0866ac43f33df99a359d7dad7248fcd76ac0c4555ac10b97d8a756421decbe0f7f57ce6e1b24bcf1
+.. meta::709b19d73367eed9e40044bd4ce3da49f57a95dd0252c368fe2838b20edeec5d8bfb9fa2c7a31a073f4ce698aaea02788d6f793cc26ddae30820324bb192ff44
 
 :orphan:
 
-.. title:: Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/BaseCurve_compatibility.hxx Source File
+.. title:: Clothoids: include/Clothoids/BaseCurve_compatibility.hxx Source File
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/BaseCurve\_compatibility.hxx Source File
-==========================================================================================================================================
+include/Clothoids/BaseCurve\_compatibility.hxx Source File
+==========================================================
 
 .. container:: doxygen-content
 

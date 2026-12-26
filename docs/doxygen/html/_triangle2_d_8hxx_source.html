@@ -1,170 +1,457 @@
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Triangle2D.hxx Source File &mdash; Clothoids</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-rtd-theme-custom.css?v=76d57d84" />
 
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: include/Clothoids/Triangle2D.hxx Source File &#8212; Clothoids</title>
   
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
   
-        <script src="../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-        <script src="../../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-        <script src="../../_static/copybutton.js?v=f281be69"></script>
-        <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-        <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <script src="../../_static/js/theme.js"></script>
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_triangle2_d_8hxx_source';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-</head>
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="../../index.html" class="icon icon-home">
-            Clothoids
-              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
-          </a>
-              <div class="version">
-                2.0.13
-
-              </div>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../README.html">Clothoids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_func.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_type.html">Typedefs</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="functions_all.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_func_functions.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_type.html">Typedefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_rela.html">Related Symbols</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
 
-        </div>
-      </div>
-    </nav>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">Clothoids</a>
-      </nav>
+  
+    
+  
 
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Triangle2D.hxx Source File</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/doxygen/html/_triangle2_d_8hxx_source.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
   </ul>
-  <hr/>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
-  <section id="users-enrico-ricerca-develop-pins-pins-mechatronix-libsources-submodules-clothoids-src-clothoids-triangle2d-hxx-source-file">
-<h1>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Triangle2D.hxx Source File<a class="headerlink" href="#users-enrico-ricerca-develop-pins-pins-mechatronix-libsources-submodules-clothoids-src-clothoids-triangle2d-hxx-source-file" title="Link to this heading"></a></h1>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: include/Clothoids/Triangle2D.hxx Source File</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="include-clothoids-triangle2d-hxx-source-file">
+<h1>include/Clothoids/Triangle2D.hxx Source File<a class="headerlink" href="#include-clothoids-triangle2d-hxx-source-file" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Triangle2D.hxx Source File</title>
+<title>Clothoids: include/Clothoids/Triangle2D.hxx Source File</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
-<script type="text/javascript">
-window.MathJax = {
-  options: {
-    ignoreHtmlClass: 'tex2jax_ignore',
-    processHtmlClass: 'tex2jax_process'
-  }
-};
-</script>
-<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <link href="doxygen.css" rel="stylesheet" type="text/css" />
 <link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
 </head>
@@ -183,30 +470,34 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_8cd12074276c6cad95ab77d33f11f7e2.html">Clothoids</a></li>  </ul>
+<li class="navelem"><b>include</b></li><li class="navelem"><b>Clothoids</b></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
@@ -214,7 +505,7 @@ $(function(){ initResizable(false); });
   <div class="headertitle"><div class="title">Triangle2D.hxx</div></div>
 </div><!--header-->
 <div class="contents">
-<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*--------------------------------------------------------------------------*\</span></div>
+<a href="_triangle2_d_8hxx.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/*--------------------------------------------------------------------------*\</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> |                                                                          |</span></div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> |  Copyright (C) 2017                                                      |</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> |                                                                          |</span></div>
@@ -232,219 +523,321 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="comment"> |      email: enrico.bertolazzi@unitn.it                                   |</span></div>
 <div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="comment"> |                                                                          |</span></div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span><span class="comment">\*--------------------------------------------------------------------------*/</span></div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_g2lib.html">G2lib</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span></div>
 <div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="comment">/*\</span></div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="comment">   |   _____     _                   _      ____  ____</span></div>
-<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span><span class="comment">   |  |_   _| __(_) __ _ _ __   __ _| | ___|___ \|  _ \</span></div>
-<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span><span class="comment">   |    | || &#39;__| |/ _` | &#39;_ \ / _` | |/ _ \ __) | | | |</span></div>
-<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">   |    | || |  | | (_| | | | | (_| | |  __// __/| |_| |</span></div>
-<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">   |    |_||_|  |_|\__,_|_| |_|\__, |_|\___|_____|____/</span></div>
-<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">   |                           |___/</span></div>
-<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">  \*/</span></div>
-<div class="foldopen" id="foldopen00037" data-start="{" data-end="};">
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html">   37</a></span>  <span class="keyword">class </span><a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> {</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno">   38</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_p1[2], m_p2[2], m_p3[2];</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_s0;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_s1;</div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>   m_icurve;</div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span> </div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keyword">public</span>:</div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span> </div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span>    <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a>( <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> <span class="keyword">const</span> &amp; t )</div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span>    { *<span class="keyword">this</span> = t; }</div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>    <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a>( ) {</div>
-<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>      m_p1[0]  = m_p1[1] = m_p2[0] = m_p2[1] = m_p3[0] = m_p3[1] = 0;</div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>      m_s0     = 0;</div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>      m_s1     = 0;</div>
-<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>      m_icurve = 0;</div>
-<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    }</div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span> </div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span>    <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a>(</div>
-<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1,</div>
-<div class="line"><a id="l00057" name="l00057"></a><span class="lineno">   57</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2,</div>
-<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x3, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y3,</div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1,</div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>   icurve</div>
-<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span>    ) {</div>
-<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span>      m_p1[0]  = x1; m_p1[1] = y1;</div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span>      m_p2[0]  = x2; m_p2[1] = y2;</div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span>      m_p3[0]  = x3; m_p3[1] = y3;</div>
-<div class="line"><a id="l00065" name="l00065"></a><span class="lineno">   65</span>      m_s0     = s0;</div>
-<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>      m_s1     = s1;</div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>      m_icurve = icurve;</div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>    }</div>
-<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span> </div>
-<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>    <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a>(</div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p1[2],</div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p2[2],</div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p3[2],</div>
-<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>       s0,</div>
-<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>       s1,</div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>         icurve</div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span>    ) {</div>
-<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>      m_p1[0] = p1[0]; m_p1[1] = p1[1];</div>
-<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>      m_p2[0] = p2[0]; m_p2[1] = p2[1];</div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>      m_p3[0] = p3[0]; m_p3[1] = p3[1];</div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span>      m_s0     = s0;</div>
-<div class="line"><a id="l00082" name="l00082"></a><span class="lineno">   82</span>      m_s1     = s1;</div>
-<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span>      m_icurve = icurve;</div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span>    }</div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00086" name="l00086"></a><span class="lineno">   86</span>    <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">~Triangle2D</a>() {}</div>
-<div class="line"><a id="l00087" name="l00087"></a><span class="lineno">   87</span> </div>
-<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>    <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> <span class="keyword">const</span> &amp;</div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>    operator = ( <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> <span class="keyword">const</span> &amp; t ) {</div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>      m_p1[0] = t.m_p1[0]; m_p1[1] = t.m_p1[1];</div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>      m_p2[0] = t.m_p2[0]; m_p2[1] = t.m_p2[1];</div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>      m_p3[0] = t.m_p3[0]; m_p3[1] = t.m_p3[1];</div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      m_s0     = t.m_s0;</div>
-<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      m_s1     = t.m_s1;</div>
-<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>      m_icurve = t.m_icurve;</div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
-<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>    }</div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>    build(</div>
-<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p1[2],</div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p2[2],</div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p3[2],</div>
-<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>       s0,</div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>       s1,</div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>         icurve</div>
-<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>    ) {</div>
-<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>      m_p1[0] = p1[0]; m_p1[1] = p1[1];</div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span>      m_p2[0] = p2[0]; m_p2[1] = p2[1];</div>
-<div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>      m_p3[0] = p3[0]; m_p3[1] = p3[1];</div>
-<div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>      m_s0     = s0;</div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span>      m_s1     = s1;</div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span>      m_icurve = icurve;</div>
-<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span>    }</div>
-<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span>    build(</div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1,</div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2,</div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x3, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y3,</div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0,</div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1,</div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>   icurve</div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    ) {</div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>      m_p1[0] = x1; m_p1[1] = y1;</div>
-<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>      m_p2[0] = x2; m_p2[1] = y2;</div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>      m_p3[0] = x3; m_p3[1] = y3;</div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>      m_s0     = s0;</div>
-<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>      m_s1     = s1;</div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>      m_icurve = icurve;</div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>    }</div>
-<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span> </div>
-<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> Icurve()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_icurve; }</div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span> </div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p1[0]; }</div>
-<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p1[1]; }</div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno">  137</span> </div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p2[0]; }</div>
-<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p2[1]; }</div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno">  140</span> </div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x3()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p3[0]; }</div>
-<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y3()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p3[1]; }</div>
-<div class="line"><a id="l00143" name="l00143"></a><span class="lineno">  143</span> </div>
-<div class="line"><a id="l00144" name="l00144"></a><span class="lineno">  144</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> S0()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_s0; }</div>
-<div class="line"><a id="l00145" name="l00145"></a><span class="lineno">  145</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> S1()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_s1; }</div>
-<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span> </div>
-<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>    translate( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> tx, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> ty ) {</div>
-<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>      m_p1[0] += tx; m_p2[0] += tx; m_p3[0] += tx;</div>
-<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>      m_p1[1] += ty; m_p2[1] += ty; m_p3[1] += ty;</div>
-<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>    }</div>
-<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
-<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>    rotate( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> angle, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> cx, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> cy );</div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span> </div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>    scale( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> sc ) {</div>
-<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>      m_p1[0] *= sc; m_p1[1] *= sc;</div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span>      m_p2[0] *= sc; m_p2[1] *= sc;</div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span>      m_p3[0] *= sc; m_p3[1] *= sc;</div>
-<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>    }</div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00164" name="l00164"></a><span class="lineno">  164</span>    bbox(</div>
-<div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; xmin, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; ymin,</div>
-<div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; xmax, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; ymax</div>
-<div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>    )<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>      <a class="code hl_function" href="namespace_g2lib.html#adcb636fc9381075c0ce6750a07f15a41">minmax3</a>( m_p1[0], m_p2[0], m_p3[0], xmin, xmax );</div>
-<div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>      <a class="code hl_function" href="namespace_g2lib.html#adcb636fc9381075c0ce6750a07f15a41">minmax3</a>( m_p1[1], m_p2[1], m_p3[1], ymin, ymax );</div>
-<div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>    }</div>
-<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span> </div>
-<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> baricenter_x()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (m_p1[0]+m_p2[0]+m_p3[0])/3; }</div>
-<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> baricenter_y()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> (m_p1[1]+m_p2[1]+m_p3[1])/3; }</div>
-<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> * P1()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p1; }</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> * P2()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p2; }</div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> * P3()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p3; }</div>
-<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span> </div>
-<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keywordtype">bool</span> overlap( <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> <span class="keyword">const</span> &amp; ) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
-<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a></div>
-<div class="foldopen" id="foldopen00187" data-start="{" data-end="}">
-<div class="line"><a id="l00187" name="l00187"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a7fbd51b5a6a6d96a603bd7579b53ba07">  187</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7fbd51b5a6a6d96a603bd7579b53ba07">is_counter_clockwise</a>()<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_g2lib.html#ad3c5023a04f337642bc61cb95c51915f">G2lib::is_counter_clockwise</a>( m_p1, m_p2, m_p3 );</div>
-<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    }</div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_g2lib.html">G2lib</a></div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span>{</div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span> </div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  <span class="comment">/*\</span></div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="comment">   |   _____     _                   _      ____  ____</span></div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="comment">   |  |_   _| __(_) __ _ _ __   __ _| | ___|___ \|  _ \</span></div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span><span class="comment">   |    | || &#39;__| |/ _` | &#39;_ \ / _` | |/ _ \ __) | | | |</span></div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span><span class="comment">   |    | || |  | | (_| | | | | (_| | |  __// __/| |_| |</span></div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span><span class="comment">   |    |_||_|  |_|\__,_|_| |_|\__, |_|\___|_____|____/</span></div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span><span class="comment">   |                           |___/</span></div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno">   36</span><span class="comment">  \*/</span></div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno">   37</span></div>
+<div class="foldopen" id="foldopen00047" data-start="{" data-end="};">
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html">   47</a></span>  <span class="keyword">class </span><a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno">   48</span>  {</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_p1[2];   </div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_p2[2];   </div>
+<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_p3[2];   </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno">   52</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_s0;      </div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> m_s1;      </div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno">   54</span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>   m_icurve;  </div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
+<div class="line"><a id="l00056" name="l00056"></a><span class="lineno">   56</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00059" name="l00059"></a><span class="lineno">   59</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">   62</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a>( <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> <span class="keyword">const</span> &amp; t ) { *<span class="keyword">this</span> = t; }</div>
+<div class="line"><a id="l00063" name="l00063"></a><span class="lineno">   63</span></div>
+<div class="foldopen" id="foldopen00065" data-start="{" data-end="}">
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a00a32f58b377acd241ce77bda50ad75a">   65</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a00a32f58b377acd241ce77bda50ad75a">Triangle2D</a>()</div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span>    {</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span>      m_p1[0]  = 0;</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span>      m_p1[1]  = 0;</div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span>      m_p2[0]  = 0;</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span>      m_p2[1]  = 0;</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>      m_p3[0]  = 0;</div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>      m_p3[1]  = 0;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>      m_s0     = 0;</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>      m_s1     = 0;</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>      m_icurve = 0;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span>    }</div>
 </div>
-<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
-<div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a></div>
-<div class="foldopen" id="foldopen00197" data-start="{" data-end="}">
-<div class="line"><a id="l00197" name="l00197"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#aeaa605bda8c25c79121daa3cc193ddde">  197</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#aeaa605bda8c25c79121daa3cc193ddde">is_inside</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y )<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00198" name="l00198"></a><span class="lineno">  198</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> pt[2] = {x,y};</div>
-<div class="line"><a id="l00199" name="l00199"></a><span class="lineno">  199</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_g2lib.html#a8d51c016d161587c62d437f0658347bf">is_point_in_triangle</a>( pt, m_p1, m_p2, m_p3 );</div>
-<div class="line"><a id="l00200" name="l00200"></a><span class="lineno">  200</span>    }</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span></div>
+<div class="foldopen" id="foldopen00088" data-start="{" data-end="}">
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a1c26f9839d625d8930699e204dcde222">   88</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a1c26f9839d625d8930699e204dcde222">Triangle2D</a>(</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">x1</a>,</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">y1</a>,</div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">x2</a>,</div>
+<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">y2</a>,</div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">x3</a>,</div>
+<div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">y3</a>,</div>
+<div class="line"><a id="l00095" name="l00095"></a><span class="lineno">   95</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s0,</div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno">   96</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s1,</div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <span class="keyword">const</span>   icurve )</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span>    {</div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>      m_p1[0]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">x1</a>;</div>
+<div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>      m_p1[1]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">y1</a>;</div>
+<div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span>      m_p2[0]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">x2</a>;</div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span>      m_p2[1]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">y2</a>;</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span>      m_p3[0]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">x3</a>;</div>
+<div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>      m_p3[1]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">y3</a>;</div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>      m_s0     = s0;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span>      m_s1     = s1;</div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span>      m_icurve = icurve;</div>
+<div class="line"><a id="l00108" name="l00108"></a><span class="lineno">  108</span>    }</div>
 </div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span> </div>
-<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a></div>
-<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#aeaa605bda8c25c79121daa3cc193ddde">is_inside</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> pt[2] )<span class="keyword"> const </span>{</div>
-<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_g2lib.html#a8d51c016d161587c62d437f0658347bf">is_point_in_triangle</a>( pt, m_p1, m_p2, m_p3 );</div>
-<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>    }</div>
-<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span> </div>
-<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a></div>
-<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>    dist_min( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y ) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span> </div>
-<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a></div>
-<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>    dist_max( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y ) <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span> </div>
-<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>    <span class="keywordtype">string</span> info() <span class="keyword">const</span>;</div>
-<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span> </div>
-<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>    <span class="keywordtype">void</span></div>
-<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>    info( <a class="code hl_typedef" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp; stream )<span class="keyword"> const</span></div>
-<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span><span class="keyword">    </span>{ stream &lt;&lt; this-&gt;info(); }</div>
-<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span> </div>
-<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>    <span class="keyword">friend</span></div>
-<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    <a class="code hl_typedef" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;</div>
-<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>    <a class="code hl_friend" href="class_g2lib_1_1_triangle2_d.html#ae7de5a3897272969a8c3bd2539fb02ad">operator &lt;&lt; </a>( <a class="code hl_typedef" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp; stream, Triangle2D <span class="keyword">const</span> &amp; c );</div>
-<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span> </div>
-<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>  };</div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno">  109</span></div>
+<div class="foldopen" id="foldopen00117" data-start="{" data-end="}">
+<div class="line"><a id="l00117" name="l00117"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#ad533722bbf9e1e4f479aa4f655c3421f">  117</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#ad533722bbf9e1e4f479aa4f655c3421f">Triangle2D</a>(</div>
+<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p1[2],</div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p2[2],</div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p3[2],</div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s0,</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s1,</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <span class="keyword">const</span>   icurve )</div>
+<div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span>    {</div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span>      m_p1[0]  = p1[0];</div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span>      m_p1[1]  = p1[1];</div>
+<div class="line"><a id="l00127" name="l00127"></a><span class="lineno">  127</span>      m_p2[0]  = p2[0];</div>
+<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span>      m_p2[1]  = p2[1];</div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno">  129</span>      m_p3[0]  = p3[0];</div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span>      m_p3[1]  = p3[1];</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      m_s0     = s0;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span>      m_s1     = s1;</div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span>      m_icurve = icurve;</div>
+<div class="line"><a id="l00134" name="l00134"></a><span class="lineno">  134</span>    }</div>
 </div>
-<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span> </div>
-<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>}</div>
-<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span> </div>
-<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html">G2lib::Triangle2D</a></div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:37</div></div>
-<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a7fbd51b5a6a6d96a603bd7579b53ba07"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a7fbd51b5a6a6d96a603bd7579b53ba07">G2lib::Triangle2D::is_counter_clockwise</a></div><div class="ttdeci">integer is_counter_clockwise() const</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:187</div></div>
-<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_ae7de5a3897272969a8c3bd2539fb02ad"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#ae7de5a3897272969a8c3bd2539fb02ad">G2lib::Triangle2D::operator&lt;&lt;</a></div><div class="ttdeci">friend ostream_type &amp; operator&lt;&lt;(ostream_type &amp;stream, Triangle2D const &amp;c)</div><div class="ttdef"><b>Definition</b> Triangle2D.cc:316</div></div>
-<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_aeaa605bda8c25c79121daa3cc193ddde"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#aeaa605bda8c25c79121daa3cc193ddde">G2lib::Triangle2D::is_inside</a></div><div class="ttdeci">integer is_inside(real_type x, real_type y) const</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:197</div></div>
-<div class="ttc" id="anamespace_g2lib_html"><div class="ttname"><a href="namespace_g2lib.html">G2lib</a></div><div class="ttdef"><b>Definition</b> BBox.cc:42</div></div>
-<div class="ttc" id="anamespace_g2lib_html_a3beb82d20ee75367fbcf9cf79d908ed7"><div class="ttname"><a href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">G2lib::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">output streaming</div><div class="ttdef"><b>Definition</b> Clothoids.hh:78</div></div>
-<div class="ttc" id="anamespace_g2lib_html_a8d51c016d161587c62d437f0658347bf"><div class="ttname"><a href="namespace_g2lib.html#a8d51c016d161587c62d437f0658347bf">G2lib::is_point_in_triangle</a></div><div class="ttdeci">integer is_point_in_triangle(real_type const point[], real_type const P1[], real_type const P2[], real_type const P3[])</div></div>
-<div class="ttc" id="anamespace_g2lib_html_ad3c5023a04f337642bc61cb95c51915f"><div class="ttname"><a href="namespace_g2lib.html#ad3c5023a04f337642bc61cb95c51915f">G2lib::is_counter_clockwise</a></div><div class="ttdeci">integer is_counter_clockwise(real_type const P1[], real_type const P2[], real_type const P3[])</div></div>
-<div class="ttc" id="anamespace_g2lib_html_adcb636fc9381075c0ce6750a07f15a41"><div class="ttname"><a href="namespace_g2lib.html#adcb636fc9381075c0ce6750a07f15a41">G2lib::minmax3</a></div><div class="ttdeci">void minmax3(real_type a, real_type b, real_type c, real_type &amp;vmin, real_type &amp;vmax)</div><div class="ttdef"><b>Definition</b> G2lib.hxx:118</div></div>
-<div class="ttc" id="anamespace_g2lib_html_ae423292c032f3d4aa336b13bf317cac9"><div class="ttname"><a href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">G2lib::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">real type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:79</div></div>
-<div class="ttc" id="anamespace_g2lib_html_affd533209e1ea0ddab7324812690f0b8"><div class="ttname"><a href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">G2lib::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">integer type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:80</div></div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span></div>
+<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a881e9070ac85af0bbb60bde0a7b7d541">  137</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a881e9070ac85af0bbb60bde0a7b7d541">~Triangle2D</a>() {}</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span></div>
+<div class="foldopen" id="foldopen00146" data-start="{" data-end="}">
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a3a66624dd419be3052f8746dc2b713bb">  146</a></span>    <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a3a66624dd419be3052f8746dc2b713bb">operator=</a>( <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> <span class="keyword">const</span> &amp; t )</div>
+<div class="line"><a id="l00147" name="l00147"></a><span class="lineno">  147</span>    {</div>
+<div class="line"><a id="l00148" name="l00148"></a><span class="lineno">  148</span>      m_p1[0]  = t.m_p1[0];</div>
+<div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>      m_p1[1]  = t.m_p1[1];</div>
+<div class="line"><a id="l00150" name="l00150"></a><span class="lineno">  150</span>      m_p2[0]  = t.m_p2[0];</div>
+<div class="line"><a id="l00151" name="l00151"></a><span class="lineno">  151</span>      m_p2[1]  = t.m_p2[1];</div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span>      m_p3[0]  = t.m_p3[0];</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span>      m_p3[1]  = t.m_p3[1];</div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span>      m_s0     = t.m_s0;</div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span>      m_s1     = t.m_s1;</div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span>      m_icurve = t.m_icurve;</div>
+<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span>      <span class="keywordflow">return</span> *<span class="keyword">this</span>;</div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno">  158</span>    }</div>
+</div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span></div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span></div>
+<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span></div>
+<div class="foldopen" id="foldopen00171" data-start="{" data-end="}">
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a271cfe6d30561ed3de00074c4e8d7ba4">  171</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a271cfe6d30561ed3de00074c4e8d7ba4">build</a>(</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p1[2],</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p2[2],</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> p3[2],</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s0,</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s1,</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <span class="keyword">const</span>   icurve )</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>    {</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>      m_p1[0]  = p1[0];</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span>      m_p1[1]  = p1[1];</div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>      m_p2[0]  = p2[0];</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>      m_p2[1]  = p2[1];</div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>      m_p3[0]  = p3[0];</div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>      m_p3[1]  = p3[1];</div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>      m_s0     = s0;</div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>      m_s1     = s1;</div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>      m_icurve = icurve;</div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span>    }</div>
+</div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span></div>
+<div class="foldopen" id="foldopen00200" data-start="{" data-end="}">
+<div class="line"><a id="l00200" name="l00200"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#ad3e8036463d916523e553404c8ab42be">  200</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#ad3e8036463d916523e553404c8ab42be">build</a>(</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno">  201</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">x1</a>,</div>
+<div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">y1</a>,</div>
+<div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">x2</a>,</div>
+<div class="line"><a id="l00204" name="l00204"></a><span class="lineno">  204</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">y2</a>,</div>
+<div class="line"><a id="l00205" name="l00205"></a><span class="lineno">  205</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">x3</a>,</div>
+<div class="line"><a id="l00206" name="l00206"></a><span class="lineno">  206</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">y3</a>,</div>
+<div class="line"><a id="l00207" name="l00207"></a><span class="lineno">  207</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s0,</div>
+<div class="line"><a id="l00208" name="l00208"></a><span class="lineno">  208</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> s1,</div>
+<div class="line"><a id="l00209" name="l00209"></a><span class="lineno">  209</span>      <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <span class="keyword">const</span>   icurve )</div>
+<div class="line"><a id="l00210" name="l00210"></a><span class="lineno">  210</span>    {</div>
+<div class="line"><a id="l00211" name="l00211"></a><span class="lineno">  211</span>      m_p1[0]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">x1</a>;</div>
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno">  212</span>      m_p1[1]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">y1</a>;</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>      m_p2[0]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">x2</a>;</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>      m_p2[1]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">y2</a>;</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>      m_p3[0]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">x3</a>;</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>      m_p3[1]  = <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">y3</a>;</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>      m_s0     = s0;</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>      m_s1     = s1;</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>      m_icurve = icurve;</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>    }</div>
+</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span></div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span></div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span></div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#ad3b07b8f6bbfd6767369040fde62ef35">  228</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#ad3b07b8f6bbfd6767369040fde62ef35">Icurve</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_icurve; }</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span></div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">  232</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">x1</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p1[0]; }</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span></div>
+<div class="line"><a id="l00236" name="l00236"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">  236</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">y1</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p1[1]; }</div>
+<div class="line"><a id="l00237" name="l00237"></a><span class="lineno">  237</span></div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">  240</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">x2</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p2[0]; }</div>
+<div class="line"><a id="l00241" name="l00241"></a><span class="lineno">  241</span></div>
+<div class="line"><a id="l00244" name="l00244"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">  244</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">y2</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p2[1]; }</div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno">  245</span></div>
+<div class="line"><a id="l00248" name="l00248"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">  248</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">x3</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p3[0]; }</div>
+<div class="line"><a id="l00249" name="l00249"></a><span class="lineno">  249</span></div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">  252</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">y3</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p3[1]; }</div>
+<div class="line"><a id="l00253" name="l00253"></a><span class="lineno">  253</span></div>
+<div class="line"><a id="l00256" name="l00256"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a7108ea6ba7e14dd2ad27fce4acb642b0">  256</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7108ea6ba7e14dd2ad27fce4acb642b0">S0</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_s0; }</div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno">  257</span></div>
+<div class="line"><a id="l00260" name="l00260"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a904d3d86a46a577567dc7c20e41139df">  260</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a904d3d86a46a577567dc7c20e41139df">S1</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_s1; }</div>
+<div class="line"><a id="l00261" name="l00261"></a><span class="lineno">  261</span></div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a390301395046798f296b5f5003991f46">  264</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> * <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a390301395046798f296b5f5003991f46">P1</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p1; }</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
+<div class="line"><a id="l00268" name="l00268"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a2cbbd4c358d927e7896a0c1b61c89a88">  268</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> * <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a2cbbd4c358d927e7896a0c1b61c89a88">P2</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p2; }</div>
+<div class="line"><a id="l00269" name="l00269"></a><span class="lineno">  269</span></div>
+<div class="line"><a id="l00272" name="l00272"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a6b91aa4e946399a3dab6b4b1995e4d32">  272</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> * <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a6b91aa4e946399a3dab6b4b1995e4d32">P3</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> m_p3; }</div>
+<div class="line"><a id="l00274" name="l00274"></a><span class="lineno">  274</span></div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="foldopen" id="foldopen00281" data-start="{" data-end="}">
+<div class="line"><a id="l00281" name="l00281"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#af0f8b190ac870263b146ce75b41bb6e5">  281</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#af0f8b190ac870263b146ce75b41bb6e5">translate</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> tx, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> ty )</div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno">  282</span>    {</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span>      m_p1[0] += tx;</div>
+<div class="line"><a id="l00284" name="l00284"></a><span class="lineno">  284</span>      m_p2[0] += tx;</div>
+<div class="line"><a id="l00285" name="l00285"></a><span class="lineno">  285</span>      m_p3[0] += tx;</div>
+<div class="line"><a id="l00286" name="l00286"></a><span class="lineno">  286</span>      m_p1[1] += ty;</div>
+<div class="line"><a id="l00287" name="l00287"></a><span class="lineno">  287</span>      m_p2[1] += ty;</div>
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno">  288</span>      m_p3[1] += ty;</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    }</div>
+</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno">  295</span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#aad36a2044bbf47c2a75ba67e65abea30">rotate</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> angle, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> cx, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> cy );</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span></div>
+<div class="foldopen" id="foldopen00299" data-start="{" data-end="}">
+<div class="line"><a id="l00299" name="l00299"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#ac85f28838cd0f0786fed85e995eeeee1">  299</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#ac85f28838cd0f0786fed85e995eeeee1">scale</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> sc )</div>
+<div class="line"><a id="l00300" name="l00300"></a><span class="lineno">  300</span>    {</div>
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno">  301</span>      m_p1[0] *= sc;</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>      m_p1[1] *= sc;</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span>      m_p2[0] *= sc;</div>
+<div class="line"><a id="l00304" name="l00304"></a><span class="lineno">  304</span>      m_p2[1] *= sc;</div>
+<div class="line"><a id="l00305" name="l00305"></a><span class="lineno">  305</span>      m_p3[0] *= sc;</div>
+<div class="line"><a id="l00306" name="l00306"></a><span class="lineno">  306</span>      m_p3[1] *= sc;</div>
+<div class="line"><a id="l00307" name="l00307"></a><span class="lineno">  307</span>    }</div>
+</div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno">  308</span></div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="line"><a id="l00312" name="l00312"></a><span class="lineno">  312</span></div>
+<div class="foldopen" id="foldopen00318" data-start="{" data-end="}">
+<div class="line"><a id="l00318" name="l00318"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#aac6787fd7260a0956dab7c9555b826ce">  318</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#aac6787fd7260a0956dab7c9555b826ce">bbox</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; xmin, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; ymin, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; xmax, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp; ymax )<span class="keyword"> const</span></div>
+<div class="line"><a id="l00319" name="l00319"></a><span class="lineno">  319</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00320" name="l00320"></a><span class="lineno">  320</span>      <a class="code hl_function" href="namespace_g2lib.html#adcb636fc9381075c0ce6750a07f15a41">minmax3</a>( m_p1[0], m_p2[0], m_p3[0], xmin, xmax );</div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno">  321</span>      <a class="code hl_function" href="namespace_g2lib.html#adcb636fc9381075c0ce6750a07f15a41">minmax3</a>( m_p1[1], m_p2[1], m_p3[1], ymin, ymax );</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span>    }</div>
+</div>
+<div class="line"><a id="l00323" name="l00323"></a><span class="lineno">  323</span></div>
+<div class="line"><a id="l00326" name="l00326"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a2042e9e9b2919559d641f4798de0dfd8">  326</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a2042e9e9b2919559d641f4798de0dfd8">baricenter_x</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> ( m_p1[0] + m_p2[0] + m_p3[0] ) / 3; }</div>
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno">  327</span></div>
+<div class="line"><a id="l00330" name="l00330"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a2f6879177a24f7187482bd4ce2f518fc">  330</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a2f6879177a24f7187482bd4ce2f518fc">baricenter_y</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> ( m_p1[1] + m_p2[1] + m_p3[1] ) / 3; }</div>
+<div class="line"><a id="l00331" name="l00331"></a><span class="lineno">  331</span></div>
+<div class="foldopen" id="foldopen00338" data-start="{" data-end="}">
+<div class="line"><a id="l00338" name="l00338"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a89f5d4d71b71c499aa5b9e87a4efd0c3">  338</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a89f5d4d71b71c499aa5b9e87a4efd0c3">area</a>()<span class="keyword"> const</span></div>
+<div class="line"><a id="l00339" name="l00339"></a><span class="lineno">  339</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno">  340</span>      <span class="keywordflow">return</span> 0.5 *</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>             std::abs( ( m_p2[0] - m_p1[0] ) * ( m_p3[1] - m_p1[1] ) - ( m_p3[0] - m_p1[0] ) * ( m_p2[1] - m_p1[1] ) );</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    }</div>
+</div>
+<div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span></div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abd64e2cf95b14ee1372e0786da022bd8">overlap</a>( <a class="code hl_class" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> <span class="keyword">const</span> &amp; t ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span></div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span></div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a7fbd51b5a6a6d96a603bd7579b53ba07">  357</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a7fbd51b5a6a6d96a603bd7579b53ba07">is_counter_clockwise</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_g2lib.html#ad3c5023a04f337642bc61cb95c51915f">G2lib::is_counter_clockwise</a>( m_p1, m_p2, m_p3 ); }</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span></div>
+<div class="foldopen" id="foldopen00365" data-start="{" data-end="}">
+<div class="line"><a id="l00365" name="l00365"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a039287891d4684593e57e08cb31fb39e">  365</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a039287891d4684593e57e08cb31fb39e">is_inside</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> y )<span class="keyword"> const</span></div>
+<div class="line"><a id="l00366" name="l00366"></a><span class="lineno">  366</span><span class="keyword">    </span>{</div>
+<div class="line"><a id="l00367" name="l00367"></a><span class="lineno">  367</span>      <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> pt[2] = { x, y };</div>
+<div class="line"><a id="l00368" name="l00368"></a><span class="lineno">  368</span>      <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_g2lib.html#a8d51c016d161587c62d437f0658347bf">is_point_in_triangle</a>( pt, m_p1, m_p2, m_p3 );</div>
+<div class="line"><a id="l00369" name="l00369"></a><span class="lineno">  369</span>    }</div>
+</div>
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno">  370</span></div>
+<div class="line"><a id="l00376" name="l00376"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a033a63cbf6126862cdbf67e3e7146aad">  376</a></span>    <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a033a63cbf6126862cdbf67e3e7146aad">is_inside</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> pt[2] )<span class="keyword"> const </span>{ <span class="keywordflow">return</span> <a class="code hl_function" href="namespace_g2lib.html#a8d51c016d161587c62d437f0658347bf">is_point_in_triangle</a>( pt, m_p1, m_p2, m_p3 ); }</div>
+<div class="line"><a id="l00378" name="l00378"></a><span class="lineno">  378</span></div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span></div>
+<div class="line"><a id="l00386" name="l00386"></a><span class="lineno">  386</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#acf321ce585debc824753553b6da8cb52">dist_min</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00387" name="l00387"></a><span class="lineno">  387</span></div>
+<div class="line"><a id="l00392" name="l00392"></a><span class="lineno">  392</span>    <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#ac27f73bbdd193dc35ebea51c857a8057">dist_max</a>( <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> x, <a class="code hl_typedef" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> <span class="keyword">const</span> y ) <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00394" name="l00394"></a><span class="lineno">  394</span></div>
+<div class="line"><a id="l00397" name="l00397"></a><span class="lineno">  397</span></div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span>    <span class="keywordtype">string</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a2f37b3b7c58bbf7c344732fa0114ec17">info</a>() <span class="keyword">const</span>;</div>
+<div class="line"><a id="l00401" name="l00401"></a><span class="lineno">  401</span></div>
+<div class="line"><a id="l00404" name="l00404"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#aee1c0183873de4b13f33e804bf776af4">  404</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#aee1c0183873de4b13f33e804bf776af4">info</a>( <a class="code hl_typedef" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp; stream )<span class="keyword"> const </span>{ stream &lt;&lt; this-&gt;<a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#aee1c0183873de4b13f33e804bf776af4">info</a>(); }</div>
+<div class="line"><a id="l00405" name="l00405"></a><span class="lineno">  405</span></div>
+<div class="foldopen" id="foldopen00410" data-start="{" data-end="}">
+<div class="line"><a id="l00410" name="l00410"></a><span class="lineno"><a class="line" href="class_g2lib_1_1_triangle2_d.html#a6ffbcb03db647867f071bcabb44310ff">  410</a></span>    <span class="keyword">friend</span> <a class="code hl_typedef" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp; <a class="code hl_friend" href="class_g2lib_1_1_triangle2_d.html#a6ffbcb03db647867f071bcabb44310ff">operator&lt;&lt;</a>( <a class="code hl_typedef" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp; stream, <a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> <span class="keyword">const</span> &amp; t )</div>
+<div class="line"><a id="l00411" name="l00411"></a><span class="lineno">  411</span>    {</div>
+<div class="line"><a id="l00412" name="l00412"></a><span class="lineno">  412</span>      t.<a class="code hl_function" href="class_g2lib_1_1_triangle2_d.html#a2f37b3b7c58bbf7c344732fa0114ec17">info</a>( stream );</div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno">  413</span>      <span class="keywordflow">return</span> stream;</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span>    }</div>
+</div>
+<div class="line"><a id="l00415" name="l00415"></a><span class="lineno">  415</span></div>
+<div class="line"><a id="l00416" name="l00416"></a><span class="lineno">  416</span>  };</div>
+</div>
+<div class="line"><a id="l00417" name="l00417"></a><span class="lineno">  417</span> </div>
+<div class="line"><a id="l00418" name="l00418"></a><span class="lineno">  418</span>}  <span class="comment">// namespace G2lib</span></div>
+<div class="line"><a id="l00419" name="l00419"></a><span class="lineno">  419</span></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html">G2lib::Triangle2D</a></div><div class="ttdoc">Manages a triangle in 2D space for bounding box computations of clothoid curves.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:48</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a00a32f58b377acd241ce77bda50ad75a"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a00a32f58b377acd241ce77bda50ad75a">G2lib::Triangle2D::Triangle2D</a></div><div class="ttdeci">Triangle2D()</div><div class="ttdoc">Default constructor. Creates a degenerate triangle at origin.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:65</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a033a63cbf6126862cdbf67e3e7146aad"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a033a63cbf6126862cdbf67e3e7146aad">G2lib::Triangle2D::is_inside</a></div><div class="ttdeci">integer is_inside(real_type const pt[2]) const</div><div class="ttdoc">Test if a point given as an array is inside the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:376</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a039287891d4684593e57e08cb31fb39e"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a039287891d4684593e57e08cb31fb39e">G2lib::Triangle2D::is_inside</a></div><div class="ttdeci">integer is_inside(real_type const x, real_type const y) const</div><div class="ttdoc">Test if a point (x, y) is inside the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:365</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a1c26f9839d625d8930699e204dcde222"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a1c26f9839d625d8930699e204dcde222">G2lib::Triangle2D::Triangle2D</a></div><div class="ttdeci">Triangle2D(real_type const x1, real_type const y1, real_type const x2, real_type const y2, real_type const x3, real_type const y3, real_type const s0, real_type const s1, integer const icurve)</div><div class="ttdoc">Construct a triangle from coordinates and curve information.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:88</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a2042e9e9b2919559d641f4798de0dfd8"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a2042e9e9b2919559d641f4798de0dfd8">G2lib::Triangle2D::baricenter_x</a></div><div class="ttdeci">real_type baricenter_x() const</div><div class="ttdoc">Compute the x-coordinate of the barycenter (centroid) of the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:326</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a271cfe6d30561ed3de00074c4e8d7ba4"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a271cfe6d30561ed3de00074c4e8d7ba4">G2lib::Triangle2D::build</a></div><div class="ttdeci">void build(real_type const p1[2], real_type const p2[2], real_type const p3[2], real_type const s0, real_type const s1, integer const icurve)</div><div class="ttdoc">Build a triangle from point arrays and curve information.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:171</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a2cbbd4c358d927e7896a0c1b61c89a88"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a2cbbd4c358d927e7896a0c1b61c89a88">G2lib::Triangle2D::P2</a></div><div class="ttdeci">real_type const * P2() const</div><div class="ttdoc">Get a pointer to the second vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:268</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a2f37b3b7c58bbf7c344732fa0114ec17"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a2f37b3b7c58bbf7c344732fa0114ec17">G2lib::Triangle2D::info</a></div><div class="ttdeci">string info() const</div><div class="ttdoc">Get a string with information about the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.cc:264</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a2f6879177a24f7187482bd4ce2f518fc"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a2f6879177a24f7187482bd4ce2f518fc">G2lib::Triangle2D::baricenter_y</a></div><div class="ttdeci">real_type baricenter_y() const</div><div class="ttdoc">Compute the y-coordinate of the barycenter (centroid) of the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:330</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a3494480846ff5fec86076eeae037e09f"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a3494480846ff5fec86076eeae037e09f">G2lib::Triangle2D::x3</a></div><div class="ttdeci">real_type x3() const</div><div class="ttdoc">Get the x-coordinate of the third vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:248</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a390301395046798f296b5f5003991f46"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a390301395046798f296b5f5003991f46">G2lib::Triangle2D::P1</a></div><div class="ttdeci">real_type const * P1() const</div><div class="ttdoc">Get a pointer to the first vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:264</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a3a66624dd419be3052f8746dc2b713bb"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a3a66624dd419be3052f8746dc2b713bb">G2lib::Triangle2D::operator=</a></div><div class="ttdeci">Triangle2D const &amp; operator=(Triangle2D const &amp;t)</div><div class="ttdoc">Assignment operator.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:146</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a6b91aa4e946399a3dab6b4b1995e4d32"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a6b91aa4e946399a3dab6b4b1995e4d32">G2lib::Triangle2D::P3</a></div><div class="ttdeci">real_type const * P3() const</div><div class="ttdoc">Get a pointer to the third vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:272</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a6ffbcb03db647867f071bcabb44310ff"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a6ffbcb03db647867f071bcabb44310ff">G2lib::Triangle2D::operator&lt;&lt;</a></div><div class="ttdeci">friend ostream_type &amp; operator&lt;&lt;(ostream_type &amp;stream, Triangle2D const &amp;t)</div><div class="ttdoc">Output operator for Triangle2D.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:410</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a7108ea6ba7e14dd2ad27fce4acb642b0"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a7108ea6ba7e14dd2ad27fce4acb642b0">G2lib::Triangle2D::S0</a></div><div class="ttdeci">real_type S0() const</div><div class="ttdoc">Get the starting parameter of the curve segment.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:256</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a75db7c8ee1accfd3ffb0ef38712e6b7b"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a75db7c8ee1accfd3ffb0ef38712e6b7b">G2lib::Triangle2D::x1</a></div><div class="ttdeci">real_type x1() const</div><div class="ttdoc">Get the x-coordinate of the first vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:232</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a7becffa8c1980bab4d2428b768daf521"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a7becffa8c1980bab4d2428b768daf521">G2lib::Triangle2D::x2</a></div><div class="ttdeci">real_type x2() const</div><div class="ttdoc">Get the x-coordinate of the second vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:240</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a7fbd51b5a6a6d96a603bd7579b53ba07"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a7fbd51b5a6a6d96a603bd7579b53ba07">G2lib::Triangle2D::is_counter_clockwise</a></div><div class="ttdeci">integer is_counter_clockwise() const</div><div class="ttdoc">Check the orientation of the triangle vertices.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:357</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a80683285a017d97f3b3718f9c1a95539"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a80683285a017d97f3b3718f9c1a95539">G2lib::Triangle2D::y1</a></div><div class="ttdeci">real_type y1() const</div><div class="ttdoc">Get the y-coordinate of the first vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:236</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a881e9070ac85af0bbb60bde0a7b7d541"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a881e9070ac85af0bbb60bde0a7b7d541">G2lib::Triangle2D::~Triangle2D</a></div><div class="ttdeci">~Triangle2D()</div><div class="ttdoc">Destructor.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:137</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a89f5d4d71b71c499aa5b9e87a4efd0c3"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a89f5d4d71b71c499aa5b9e87a4efd0c3">G2lib::Triangle2D::area</a></div><div class="ttdeci">real_type area() const</div><div class="ttdoc">Compute the signed area of the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:338</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a8c683340bfecb803c604fdc473f914d7"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a8c683340bfecb803c604fdc473f914d7">G2lib::Triangle2D::y2</a></div><div class="ttdeci">real_type y2() const</div><div class="ttdoc">Get the y-coordinate of the second vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:244</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a904d3d86a46a577567dc7c20e41139df"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a904d3d86a46a577567dc7c20e41139df">G2lib::Triangle2D::S1</a></div><div class="ttdeci">real_type S1() const</div><div class="ttdoc">Get the ending parameter of the curve segment.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:260</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_a99aef0fef753412b0846a320d8d5cb5a"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#a99aef0fef753412b0846a320d8d5cb5a">G2lib::Triangle2D::y3</a></div><div class="ttdeci">real_type y3() const</div><div class="ttdoc">Get the y-coordinate of the third vertex.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:252</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_aac6787fd7260a0956dab7c9555b826ce"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#aac6787fd7260a0956dab7c9555b826ce">G2lib::Triangle2D::bbox</a></div><div class="ttdeci">void bbox(real_type &amp;xmin, real_type &amp;ymin, real_type &amp;xmax, real_type &amp;ymax) const</div><div class="ttdoc">Compute the bounding box of the triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:318</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_aad36a2044bbf47c2a75ba67e65abea30"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#aad36a2044bbf47c2a75ba67e65abea30">G2lib::Triangle2D::rotate</a></div><div class="ttdeci">void rotate(real_type const angle, real_type const cx, real_type const cy)</div><div class="ttdoc">Rotate the triangle around a point (cx, cy) by given angle.</div><div class="ttdef"><b>Definition</b> Triangle2D.cc:162</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_abd64e2cf95b14ee1372e0786da022bd8"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#abd64e2cf95b14ee1372e0786da022bd8">G2lib::Triangle2D::overlap</a></div><div class="ttdeci">bool overlap(Triangle2D const &amp;t) const</div><div class="ttdoc">Check if this triangle overlaps with another triangle.</div><div class="ttdef"><b>Definition</b> Triangle2D.cc:191</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_abe759a8801fbc52b279c5d645eaf20e5"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#abe759a8801fbc52b279c5d645eaf20e5">G2lib::Triangle2D::Triangle2D</a></div><div class="ttdeci">Triangle2D(Triangle2D const &amp;t)</div><div class="ttdoc">Copy constructor.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:62</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_ac27f73bbdd193dc35ebea51c857a8057"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#ac27f73bbdd193dc35ebea51c857a8057">G2lib::Triangle2D::dist_max</a></div><div class="ttdeci">real_type dist_max(real_type const x, real_type const y) const</div><div class="ttdoc">Compute the maximum distance from a point to the triangle (to the farthest vertex).</div><div class="ttdef"><b>Definition</b> Triangle2D.cc:196</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_ac85f28838cd0f0786fed85e995eeeee1"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#ac85f28838cd0f0786fed85e995eeeee1">G2lib::Triangle2D::scale</a></div><div class="ttdeci">void scale(real_type const sc)</div><div class="ttdoc">Scale the triangle by factor sc (uniform scaling).</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:299</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_acf321ce585debc824753553b6da8cb52"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#acf321ce585debc824753553b6da8cb52">G2lib::Triangle2D::dist_min</a></div><div class="ttdeci">real_type dist_min(real_type const x, real_type const y) const</div><div class="ttdoc">Compute the minimum distance from a point to the triangle (to vertices or edges).</div><div class="ttdef"><b>Definition</b> Triangle2D.cc:231</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_ad3b07b8f6bbfd6767369040fde62ef35"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#ad3b07b8f6bbfd6767369040fde62ef35">G2lib::Triangle2D::Icurve</a></div><div class="ttdeci">integer Icurve() const</div><div class="ttdoc">Get the curve index.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:228</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_ad3e8036463d916523e553404c8ab42be"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#ad3e8036463d916523e553404c8ab42be">G2lib::Triangle2D::build</a></div><div class="ttdeci">void build(real_type const x1, real_type const y1, real_type const x2, real_type const y2, real_type const x3, real_type const y3, real_type const s0, real_type const s1, integer const icurve)</div><div class="ttdoc">Build a triangle from coordinates and curve information.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:200</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_ad533722bbf9e1e4f479aa4f655c3421f"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#ad533722bbf9e1e4f479aa4f655c3421f">G2lib::Triangle2D::Triangle2D</a></div><div class="ttdeci">Triangle2D(real_type const p1[2], real_type const p2[2], real_type const p3[2], real_type const s0, real_type const s1, integer const icurve)</div><div class="ttdoc">Construct a triangle from point arrays and curve information.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:117</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_aee1c0183873de4b13f33e804bf776af4"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#aee1c0183873de4b13f33e804bf776af4">G2lib::Triangle2D::info</a></div><div class="ttdeci">void info(ostream_type &amp;stream) const</div><div class="ttdoc">Write triangle information to an output stream.</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:404</div></div>
+<div class="ttc" id="aclass_g2lib_1_1_triangle2_d_html_af0f8b190ac870263b146ce75b41bb6e5"><div class="ttname"><a href="class_g2lib_1_1_triangle2_d.html#af0f8b190ac870263b146ce75b41bb6e5">G2lib::Triangle2D::translate</a></div><div class="ttdeci">void translate(real_type const tx, real_type const ty)</div><div class="ttdoc">Translate the triangle by (tx, ty).</div><div class="ttdef"><b>Definition</b> Triangle2D.hxx:281</div></div>
+<div class="ttc" id="anamespace_g2lib_html"><div class="ttname"><a href="namespace_g2lib.html">G2lib</a></div><div class="ttdef"><b>Definition</b> Clothoids.hh:99</div></div>
+<div class="ttc" id="anamespace_g2lib_html_a3beb82d20ee75367fbcf9cf79d908ed7"><div class="ttname"><a href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">G2lib::ostream_type</a></div><div class="ttdeci">std::basic_ostream&lt; char &gt; ostream_type</div><div class="ttdoc">output streaming</div><div class="ttdef"><b>Definition</b> Clothoids.hh:108</div></div>
+<div class="ttc" id="anamespace_g2lib_html_a8d51c016d161587c62d437f0658347bf"><div class="ttname"><a href="namespace_g2lib.html#a8d51c016d161587c62d437f0658347bf">G2lib::is_point_in_triangle</a></div><div class="ttdeci">integer is_point_in_triangle(real_type const point[], real_type const P1[], real_type const P2[], real_type const P3[])</div><div class="ttdef"><b>Definition</b> G2lib.cc:831</div></div>
+<div class="ttc" id="anamespace_g2lib_html_ad3c5023a04f337642bc61cb95c51915f"><div class="ttname"><a href="namespace_g2lib.html#ad3c5023a04f337642bc61cb95c51915f">G2lib::is_counter_clockwise</a></div><div class="ttdeci">integer is_counter_clockwise(real_type const P1[], real_type const P2[], real_type const P3[])</div><div class="ttdef"><b>Definition</b> G2lib.cc:737</div></div>
+<div class="ttc" id="anamespace_g2lib_html_adcb636fc9381075c0ce6750a07f15a41"><div class="ttname"><a href="namespace_g2lib.html#adcb636fc9381075c0ce6750a07f15a41">G2lib::minmax3</a></div><div class="ttdeci">void minmax3(real_type a, real_type b, real_type c, real_type &amp;vmin, real_type &amp;vmax)</div><div class="ttdef"><b>Definition</b> G2lib.hxx:142</div></div>
+<div class="ttc" id="anamespace_g2lib_html_ae423292c032f3d4aa336b13bf317cac9"><div class="ttname"><a href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">G2lib::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">real type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:109</div></div>
+<div class="ttc" id="anamespace_g2lib_html_affd533209e1ea0ddab7324812690f0b8"><div class="ttname"><a href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">G2lib::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">integer type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:110</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -453,31 +846,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-           </div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-          <footer>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
   </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
 
-</body>
+  </footer>
+  </body>
 </html>

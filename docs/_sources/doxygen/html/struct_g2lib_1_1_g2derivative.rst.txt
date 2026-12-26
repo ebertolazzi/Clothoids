@@ -1,0 +1,14 @@
+.. meta::8351d3010af7afadece22804bda2424dc63d5bed7d768afd98c220a2a6575b0dfbf75f8bdc4d140b50b71d26212513b552d8483c95d6948fdddadac44d3277f1
+
+:orphan:
+
+.. title:: Clothoids: G2lib::G2derivative Struct Reference
+
+G2derivative Struct Reference
+=============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_g2lib_1_1_g2derivative.html

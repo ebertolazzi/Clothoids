@@ -1,0 +1,14 @@
+.. meta::4390fdb24a0a8bad33de40289bd2908740058d6c895c397ffc2c7badcf2716222c8f81f7876a8a00676262931097e740dab304e2dae78ebbc0823be56f5b02fa
+
+:orphan:
+
+.. title:: Clothoids: include/Pipal/Input.hxx Source File
+
+include/Pipal/Input.hxx Source File
+===================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _input_8hxx_source.html

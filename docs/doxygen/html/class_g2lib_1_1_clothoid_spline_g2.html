@@ -1,161 +1,457 @@
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clothoids: G2lib::ClothoidSplineG2 Class Reference &mdash; Clothoids</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-rtd-theme-custom.css?v=76d57d84" />
 
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: G2lib::ClothoidSplineG2 Class Reference &#8212; Clothoids</title>
   
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
   
-        <script src="../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-        <script src="../../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-        <script src="../../_static/copybutton.js?v=f281be69"></script>
-        <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-        <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <script src="../../_static/js/theme.js"></script>
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_g2lib_1_1_clothoid_spline_g2';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-</head>
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="../../index.html" class="icon icon-home">
-            Clothoids
-              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
-          </a>
-              <div class="version">
-                2.0.13
-
-              </div>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../README.html">Clothoids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_func.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_type.html">Typedefs</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="functions_all.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_func_functions.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_type.html">Typedefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_rela.html">Related Symbols</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
 
-        </div>
-      </div>
-    </nav>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">Clothoids</a>
-      </nav>
+  
+    
+  
 
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Clothoids: G2lib::ClothoidSplineG2 Class Reference</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/doxygen/html/class_g2lib_1_1_clothoid_spline_g2.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
   </ul>
-  <hr/>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: G2lib::ClothoidSplineG2 Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="clothoidsplineg2-class-reference">
-<h1>ClothoidSplineG2 Class Reference<a class="headerlink" href="#clothoidsplineg2-class-reference" title="Link to this heading"></a></h1>
+<h1>ClothoidSplineG2 Class Reference<a class="headerlink" href="#clothoidsplineg2-class-reference" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Clothoids: G2lib::ClothoidSplineG2 Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -183,190 +479,114 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="namespace_g2lib.html">G2lib</a></li><li class="navelem"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></li>  </ul>
+<li class="navelem"><a href="namespace_g2lib.html">G2lib</a></li><li class="navelem"><a href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
-<a href="#pub-types">Public Types</a> &#124;
 <a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="#friends">Friends</a> &#124;
 <a href="class_g2lib_1_1_clothoid_spline_g2-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">G2lib::ClothoidSplineG2 Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;<a class="el" href="_clothoid_list_8hxx_source.html">ClothoidList.hxx</a>&gt;</code></p>
+<p><code>#include &lt;<a class="el" href="_clothoid_list___clothoid_spline_g2_8hxx_source.html">Clothoids/ClothoidList_ClothoidSplineG2.hxx</a>&gt;</code></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-types" name="pub-types"></a>
-Public Types</h2></td></tr>
-<tr class="memitem:a1faebe4c47761250e62fc059e22b3c80" id="r_a1faebe4c47761250e62fc059e22b3c80"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a1faebe4c47761250e62fc059e22b3c80">TargetType</a></td></tr>
-<tr class="separator:a1faebe4c47761250e62fc059e22b3c80"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aa394296e02348f3d0c5832137336dea6" id="r_aa394296e02348f3d0c5832137336dea6"><td class="memItemLeft" align="right" valign="top"><a id="aa394296e02348f3d0c5832137336dea6" name="aa394296e02348f3d0c5832137336dea6"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP1</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> thetaN)</td></tr>
-<tr class="separator:aa394296e02348f3d0c5832137336dea6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ada7bb1a21e1e10020a70ef0a28093689" id="r_ada7bb1a21e1e10020a70ef0a28093689"><td class="memItemLeft" align="right" valign="top"><a id="ada7bb1a21e1e10020a70ef0a28093689" name="ada7bb1a21e1e10020a70ef0a28093689"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP2</b> ()</td></tr>
-<tr class="separator:ada7bb1a21e1e10020a70ef0a28093689"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a90a14f610581691a6bb61b42f47d6aeb" id="r_a90a14f610581691a6bb61b42f47d6aeb"><td class="memItemLeft" align="right" valign="top"><a id="a90a14f610581691a6bb61b42f47d6aeb" name="a90a14f610581691a6bb61b42f47d6aeb"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP3</b> ()</td></tr>
-<tr class="separator:a90a14f610581691a6bb61b42f47d6aeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a990c69a26c3976e2eb0126a022e9ffc3" id="r_a990c69a26c3976e2eb0126a022e9ffc3"><td class="memItemLeft" align="right" valign="top"><a id="a990c69a26c3976e2eb0126a022e9ffc3" name="a990c69a26c3976e2eb0126a022e9ffc3"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP4</b> ()</td></tr>
-<tr class="separator:a990c69a26c3976e2eb0126a022e9ffc3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6acc5f9bae89dc7d89701247698210bc" id="r_a6acc5f9bae89dc7d89701247698210bc"><td class="memItemLeft" align="right" valign="top"><a id="a6acc5f9bae89dc7d89701247698210bc" name="a6acc5f9bae89dc7d89701247698210bc"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP5</b> ()</td></tr>
-<tr class="separator:a6acc5f9bae89dc7d89701247698210bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9466df9804270455bbb25c222f43c0dc" id="r_a9466df9804270455bbb25c222f43c0dc"><td class="memItemLeft" align="right" valign="top"><a id="a9466df9804270455bbb25c222f43c0dc" name="a9466df9804270455bbb25c222f43c0dc"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP6</b> ()</td></tr>
-<tr class="separator:a9466df9804270455bbb25c222f43c0dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aefa91d946d697665c74e171da05b1d6b" id="r_aefa91d946d697665c74e171da05b1d6b"><td class="memItemLeft" align="right" valign="top"><a id="aefa91d946d697665c74e171da05b1d6b" name="aefa91d946d697665c74e171da05b1d6b"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP7</b> ()</td></tr>
-<tr class="separator:aefa91d946d697665c74e171da05b1d6b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaccf933b3fde6c0703334dd744e1f986" id="r_aaccf933b3fde6c0703334dd744e1f986"><td class="memItemLeft" align="right" valign="top"><a id="aaccf933b3fde6c0703334dd744e1f986" name="aaccf933b3fde6c0703334dd744e1f986"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP8</b> ()</td></tr>
-<tr class="separator:aaccf933b3fde6c0703334dd744e1f986"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a6a6bcd9cf0d0605ddb28399b091f60" id="r_a6a6a6bcd9cf0d0605ddb28399b091f60"><td class="memItemLeft" align="right" valign="top"><a id="a6a6a6bcd9cf0d0605ddb28399b091f60" name="a6a6a6bcd9cf0d0605ddb28399b091f60"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>setP9</b> ()</td></tr>
-<tr class="separator:a6a6a6bcd9cf0d0605ddb28399b091f60"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a76ad05249d387ffd26b0208cda55e2b0" id="r_a76ad05249d387ffd26b0208cda55e2b0"><td class="memItemLeft" align="right" valign="top"><a id="a76ad05249d387ffd26b0208cda55e2b0" name="a76ad05249d387ffd26b0208cda55e2b0"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>build</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const xvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const yvec[], <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> npts)</td></tr>
-<tr class="separator:a76ad05249d387ffd26b0208cda55e2b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ac08de6ae3d482e4cb6f964206e7e8c" id="r_a0ac08de6ae3d482e4cb6f964206e7e8c"><td class="memItemLeft" align="right" valign="top"><a id="a0ac08de6ae3d482e4cb6f964206e7e8c" name="a0ac08de6ae3d482e4cb6f964206e7e8c"></a>
-<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><b>numPnts</b> () const</td></tr>
-<tr class="separator:a0ac08de6ae3d482e4cb6f964206e7e8c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a70b733f145c32079a8991a7f2e380ddb" id="r_a70b733f145c32079a8991a7f2e380ddb"><td class="memItemLeft" align="right" valign="top"><a id="a70b733f145c32079a8991a7f2e380ddb" name="a70b733f145c32079a8991a7f2e380ddb"></a>
-<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><b>numTheta</b> () const</td></tr>
-<tr class="separator:a70b733f145c32079a8991a7f2e380ddb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a13601559d623d59a486ce88c0cd9aaca" id="r_a13601559d623d59a486ce88c0cd9aaca"><td class="memItemLeft" align="right" valign="top"><a id="a13601559d623d59a486ce88c0cd9aaca" name="a13601559d623d59a486ce88c0cd9aaca"></a>
-<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><b>numConstraints</b> () const</td></tr>
-<tr class="separator:a13601559d623d59a486ce88c0cd9aaca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5925d5cf7f38e2991c20df2111c33cc4" id="r_a5925d5cf7f38e2991c20df2111c33cc4"><td class="memItemLeft" align="right" valign="top"><a id="a5925d5cf7f38e2991c20df2111c33cc4" name="a5925d5cf7f38e2991c20df2111c33cc4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>guess</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_guess[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_min[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_max[]) const</td></tr>
-<tr class="separator:a5925d5cf7f38e2991c20df2111c33cc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac6a206f906122db8cef68d025d4bbe6d" id="r_ac6a206f906122db8cef68d025d4bbe6d"><td class="memItemLeft" align="right" valign="top"><a id="ac6a206f906122db8cef68d025d4bbe6d" name="ac6a206f906122db8cef68d025d4bbe6d"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>objective</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;f) const</td></tr>
-<tr class="separator:ac6a206f906122db8cef68d025d4bbe6d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e987ea3b72596c7ddfa4ef9786a6286" id="r_a7e987ea3b72596c7ddfa4ef9786a6286"><td class="memItemLeft" align="right" valign="top"><a id="a7e987ea3b72596c7ddfa4ef9786a6286" name="a7e987ea3b72596c7ddfa4ef9786a6286"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>gradient</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> g[]) const</td></tr>
-<tr class="separator:a7e987ea3b72596c7ddfa4ef9786a6286"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03f40d7d82dafc1548211da615948d08" id="r_a03f40d7d82dafc1548211da615948d08"><td class="memItemLeft" align="right" valign="top"><a id="a03f40d7d82dafc1548211da615948d08" name="a03f40d7d82dafc1548211da615948d08"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>constraints</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c[]) const</td></tr>
-<tr class="separator:a03f40d7d82dafc1548211da615948d08"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a670fcaf10286ad4ab7c312bdd2e8d7ab" id="r_a670fcaf10286ad4ab7c312bdd2e8d7ab"><td class="memItemLeft" align="right" valign="top"><a id="a670fcaf10286ad4ab7c312bdd2e8d7ab" name="a670fcaf10286ad4ab7c312bdd2e8d7ab"></a>
-<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><b>jacobian_nnz</b> () const</td></tr>
-<tr class="separator:a670fcaf10286ad4ab7c312bdd2e8d7ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac335b14d49e5bb925fc96ffc7cd2be4e" id="r_ac335b14d49e5bb925fc96ffc7cd2be4e"><td class="memItemLeft" align="right" valign="top"><a id="ac335b14d49e5bb925fc96ffc7cd2be4e" name="ac335b14d49e5bb925fc96ffc7cd2be4e"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>jacobian_pattern</b> (<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> i[], <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> j[]) const</td></tr>
-<tr class="separator:ac335b14d49e5bb925fc96ffc7cd2be4e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aae5c055765b9d4c51284f962f0db3e9c" id="r_aae5c055765b9d4c51284f962f0db3e9c"><td class="memItemLeft" align="right" valign="top"><a id="aae5c055765b9d4c51284f962f0db3e9c" name="aae5c055765b9d4c51284f962f0db3e9c"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>jacobian_pattern_matlab</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> i[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> j[]) const</td></tr>
-<tr class="separator:aae5c055765b9d4c51284f962f0db3e9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0afc6828cd3f5af332a66c3ed7ae3a18" id="r_a0afc6828cd3f5af332a66c3ed7ae3a18"><td class="memItemLeft" align="right" valign="top"><a id="a0afc6828cd3f5af332a66c3ed7ae3a18" name="a0afc6828cd3f5af332a66c3ed7ae3a18"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>jacobian</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> vals[]) const</td></tr>
-<tr class="separator:a0afc6828cd3f5af332a66c3ed7ae3a18"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad6fe9c6f2c4f4e559ed2f44a42cc60c6" id="r_ad6fe9c6f2c4f4e559ed2f44a42cc60c6"><td class="memItemLeft" align="right" valign="top"><a id="ad6fe9c6f2c4f4e559ed2f44a42cc60c6" name="ad6fe9c6f2c4f4e559ed2f44a42cc60c6"></a>
-string&#160;</td><td class="memItemRight" valign="bottom"><b>info</b> () const</td></tr>
-<tr class="separator:ad6fe9c6f2c4f4e559ed2f44a42cc60c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a396c89c48d7611f4c4b5ee250022489c" id="r_a396c89c48d7611f4c4b5ee250022489c"><td class="memItemLeft" align="right" valign="top"><a id="a396c89c48d7611f4c4b5ee250022489c" name="a396c89c48d7611f4c4b5ee250022489c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>info</b> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream) const</td></tr>
-<tr class="separator:a396c89c48d7611f4c4b5ee250022489c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a990c69a26c3976e2eb0126a022e9ffc3" id="r_a990c69a26c3976e2eb0126a022e9ffc3"><td class="memItemLeft"><a id="a990c69a26c3976e2eb0126a022e9ffc3" name="a990c69a26c3976e2eb0126a022e9ffc3"></a>
+void&#160;</td><td class="memItemRight"><b>setP4</b> ()</td></tr>
+<tr class="memitem:a6acc5f9bae89dc7d89701247698210bc" id="r_a6acc5f9bae89dc7d89701247698210bc"><td class="memItemLeft"><a id="a6acc5f9bae89dc7d89701247698210bc" name="a6acc5f9bae89dc7d89701247698210bc"></a>
+void&#160;</td><td class="memItemRight"><b>setP5</b> ()</td></tr>
+<tr class="memitem:a9466df9804270455bbb25c222f43c0dc" id="r_a9466df9804270455bbb25c222f43c0dc"><td class="memItemLeft"><a id="a9466df9804270455bbb25c222f43c0dc" name="a9466df9804270455bbb25c222f43c0dc"></a>
+void&#160;</td><td class="memItemRight"><b>setP6</b> ()</td></tr>
+<tr class="memitem:aefa91d946d697665c74e171da05b1d6b" id="r_aefa91d946d697665c74e171da05b1d6b"><td class="memItemLeft"><a id="aefa91d946d697665c74e171da05b1d6b" name="aefa91d946d697665c74e171da05b1d6b"></a>
+void&#160;</td><td class="memItemRight"><b>setP7</b> ()</td></tr>
+<tr class="memitem:aaccf933b3fde6c0703334dd744e1f986" id="r_aaccf933b3fde6c0703334dd744e1f986"><td class="memItemLeft"><a id="aaccf933b3fde6c0703334dd744e1f986" name="aaccf933b3fde6c0703334dd744e1f986"></a>
+void&#160;</td><td class="memItemRight"><b>setP8</b> ()</td></tr>
+<tr class="memitem:a6a6a6bcd9cf0d0605ddb28399b091f60" id="r_a6a6a6bcd9cf0d0605ddb28399b091f60"><td class="memItemLeft"><a id="a6a6a6bcd9cf0d0605ddb28399b091f60" name="a6a6a6bcd9cf0d0605ddb28399b091f60"></a>
+void&#160;</td><td class="memItemRight"><b>setP9</b> ()</td></tr>
+<tr class="memitem:a730638f008c130ae55ab95d56b9e9967" id="r_a730638f008c130ae55ab95d56b9e9967"><td class="memItemLeft"><a id="a730638f008c130ae55ab95d56b9e9967" name="a730638f008c130ae55ab95d56b9e9967"></a>
+<a class="el" href="namespace_g2lib.html#aa1de36fa3f459bbdf61a72c2150b517a">TargetType</a>&#160;</td><td class="memItemRight"><b>get_target</b> () const</td></tr>
+<tr class="memitem:a21c2e9fd5301b1835f4c8439c8bfbfe3" id="r_a21c2e9fd5301b1835f4c8439c8bfbfe3"><td class="memItemLeft"><a id="a21c2e9fd5301b1835f4c8439c8bfbfe3" name="a21c2e9fd5301b1835f4c8439c8bfbfe3"></a>
+void&#160;</td><td class="memItemRight"><b>build</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const xvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const yvec[], <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const npts)</td></tr>
+<tr class="memitem:ae9edf98ab21bc5d18a8717e8c2bd9ffa" id="r_ae9edf98ab21bc5d18a8717e8c2bd9ffa"><td class="memItemLeft"><a id="ae9edf98ab21bc5d18a8717e8c2bd9ffa" name="ae9edf98ab21bc5d18a8717e8c2bd9ffa"></a>
+void&#160;</td><td class="memItemRight"><b>build</b> (<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const npts, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const xvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const yvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[])</td></tr>
+<tr class="memitem:ac1a5da2602865c363e319798a5375a70" id="r_ac1a5da2602865c363e319798a5375a70"><td class="memItemLeft"><a id="ac1a5da2602865c363e319798a5375a70" name="ac1a5da2602865c363e319798a5375a70"></a>
+bool&#160;</td><td class="memItemRight"><b>build_P1</b> (<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const npts, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const xvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const yvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_init, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_end)</td></tr>
+<tr class="memitem:a4dfdb0f1b11b94dd0d9b76fe9ecb76dd" id="r_a4dfdb0f1b11b94dd0d9b76fe9ecb76dd"><td class="memItemLeft"><a id="a4dfdb0f1b11b94dd0d9b76fe9ecb76dd" name="a4dfdb0f1b11b94dd0d9b76fe9ecb76dd"></a>
+bool&#160;</td><td class="memItemRight"><b>build_P2</b> (<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const npts, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const xvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const yvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[])</td></tr>
+<tr class="memitem:a35e29dcb3505c0aaa4a49a4d116ee7da" id="r_a35e29dcb3505c0aaa4a49a4d116ee7da"><td class="memItemLeft"><a id="a35e29dcb3505c0aaa4a49a4d116ee7da" name="a35e29dcb3505c0aaa4a49a4d116ee7da"></a>
+bool&#160;</td><td class="memItemRight"><b>build_PN</b> (<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const npts, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const xvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const yvec[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[], <a class="el" href="namespace_g2lib.html#aa1de36fa3f459bbdf61a72c2150b517a">TargetType</a> tt)</td></tr>
+<tr class="memitem:a0ac08de6ae3d482e4cb6f964206e7e8c" id="r_a0ac08de6ae3d482e4cb6f964206e7e8c"><td class="memItemLeft"><a id="a0ac08de6ae3d482e4cb6f964206e7e8c" name="a0ac08de6ae3d482e4cb6f964206e7e8c"></a>
+<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><b>numPnts</b> () const</td></tr>
+<tr class="memitem:a70b733f145c32079a8991a7f2e380ddb" id="r_a70b733f145c32079a8991a7f2e380ddb"><td class="memItemLeft"><a id="a70b733f145c32079a8991a7f2e380ddb" name="a70b733f145c32079a8991a7f2e380ddb"></a>
+<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><b>numTheta</b> () const</td></tr>
+<tr class="memitem:a13601559d623d59a486ce88c0cd9aaca" id="r_a13601559d623d59a486ce88c0cd9aaca"><td class="memItemLeft"><a id="a13601559d623d59a486ce88c0cd9aaca" name="a13601559d623d59a486ce88c0cd9aaca"></a>
+<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><b>numConstraints</b> () const</td></tr>
+<tr class="memitem:a5925d5cf7f38e2991c20df2111c33cc4" id="r_a5925d5cf7f38e2991c20df2111c33cc4"><td class="memItemLeft"><a id="a5925d5cf7f38e2991c20df2111c33cc4" name="a5925d5cf7f38e2991c20df2111c33cc4"></a>
+void&#160;</td><td class="memItemRight"><b>guess</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_guess[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_min[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_max[]) const</td></tr>
+<tr class="memitem:ac6a206f906122db8cef68d025d4bbe6d" id="r_ac6a206f906122db8cef68d025d4bbe6d"><td class="memItemLeft"><a id="ac6a206f906122db8cef68d025d4bbe6d" name="ac6a206f906122db8cef68d025d4bbe6d"></a>
+bool&#160;</td><td class="memItemRight"><b>objective</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;f) const</td></tr>
+<tr class="memitem:aec9d514810a083c542c69ad1000ef468" id="r_aec9d514810a083c542c69ad1000ef468"><td class="memItemLeft"><a id="aec9d514810a083c542c69ad1000ef468" name="aec9d514810a083c542c69ad1000ef468"></a>
+bool&#160;</td><td class="memItemRight"><b>gradient</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], Pipal::Vector&lt; <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &gt; &amp;g) const</td></tr>
+<tr class="memitem:ae9766a1aa34adb8a7b3ea0e3b8be5eb2" id="r_ae9766a1aa34adb8a7b3ea0e3b8be5eb2"><td class="memItemLeft"><a id="ae9766a1aa34adb8a7b3ea0e3b8be5eb2" name="ae9766a1aa34adb8a7b3ea0e3b8be5eb2"></a>
+bool&#160;</td><td class="memItemRight"><b>constraints</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], Pipal::Vector&lt; <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &gt; &amp;c) const</td></tr>
+<tr class="memitem:aafbb4572002f18adb16925ede728b509" id="r_aafbb4572002f18adb16925ede728b509"><td class="memItemLeft"><a id="aafbb4572002f18adb16925ede728b509" name="aafbb4572002f18adb16925ede728b509"></a>
+bool&#160;</td><td class="memItemRight"><b>jacobian</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], Pipal::SparseMatrix&lt; <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &gt; &amp;J) const</td></tr>
+<tr class="memitem:ab553764b4266e8f7d0d6118a05336a37" id="r_ab553764b4266e8f7d0d6118a05336a37"><td class="memItemLeft"><a id="ab553764b4266e8f7d0d6118a05336a37" name="ab553764b4266e8f7d0d6118a05336a37"></a>
+bool&#160;</td><td class="memItemRight"><b>lagrangian_hessian</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const theta[], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const lambda[], Pipal::SparseMatrix&lt; <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &gt; &amp;H) const</td></tr>
+<tr class="memitem:ad6fe9c6f2c4f4e559ed2f44a42cc60c6" id="r_ad6fe9c6f2c4f4e559ed2f44a42cc60c6"><td class="memItemLeft"><a id="ad6fe9c6f2c4f4e559ed2f44a42cc60c6" name="ad6fe9c6f2c4f4e559ed2f44a42cc60c6"></a>
+string&#160;</td><td class="memItemRight"><b>info</b> () const</td></tr>
+<tr class="memitem:a396c89c48d7611f4c4b5ee250022489c" id="r_a396c89c48d7611f4c4b5ee250022489c"><td class="memItemLeft"><a id="a396c89c48d7611f4c4b5ee250022489c" name="a396c89c48d7611f4c4b5ee250022489c"></a>
+void&#160;</td><td class="memItemRight"><b>info</b> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream) const</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
-Static Public Member Functions</h2></td></tr>
-<tr class="memitem:a275930dd9479302488c6652940121695" id="r_a275930dd9479302488c6652940121695"><td class="memItemLeft" align="right" valign="top">static string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a275930dd9479302488c6652940121695">to_string</a> (<a class="el" href="#a1faebe4c47761250e62fc059e22b3c80">TargetType</a> n)</td></tr>
-<tr class="separator:a275930dd9479302488c6652940121695"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a04896dc8ee14a46d0e1ec6aee1dc77d1" id="r_a04896dc8ee14a46d0e1ec6aee1dc77d1"><td class="memItemLeft"><a id="a04896dc8ee14a46d0e1ec6aee1dc77d1" name="a04896dc8ee14a46d0e1ec6aee1dc77d1"></a>
+<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><b>m_max_iter</b> { 50 }</td></tr>
+<tr class="memitem:a571565c5c2b12e60e553208edfb46f1f" id="r_a571565c5c2b12e60e553208edfb46f1f"><td class="memItemLeft"><a id="a571565c5c2b12e60e553208edfb46f1f" name="a571565c5c2b12e60e553208edfb46f1f"></a>
+<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>m_tolerance</b> { 1e-10 }</td></tr>
+<tr class="memitem:a95135723d2b5b4221df891e616956790" id="r_a95135723d2b5b4221df891e616956790"><td class="memItemLeft"><a id="a95135723d2b5b4221df891e616956790" name="a95135723d2b5b4221df891e616956790"></a>
+<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>m_dump_min</b> { 0.1 }</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
-<tr class="memitem:a406f0cfa3728ce21b7345fb7af2a3738" id="r_a406f0cfa3728ce21b7345fb7af2a3738"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a406f0cfa3728ce21b7345fb7af2a3738">operator&lt;&lt;</a> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a> const &amp;c)</td></tr>
-<tr class="separator:a406f0cfa3728ce21b7345fb7af2a3738"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a406f0cfa3728ce21b7345fb7af2a3738" id="r_a406f0cfa3728ce21b7345fb7af2a3738"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a406f0cfa3728ce21b7345fb7af2a3738">operator&lt;&lt;</a> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, ClothoidSplineG2 const &amp;c)</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Class for the computation of \( G^2 \) spljne of clothoids </p>
-</div><h2 class="groupheader">Member Typedef Documentation</h2>
-<a id="a1faebe4c47761250e62fc059e22b3c80" name="a1faebe4c47761250e62fc059e22b3c80"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1faebe4c47761250e62fc059e22b3c80">&#9670;&#160;</a></span>TargetType</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">using <a class="el" href="#a1faebe4c47761250e62fc059e22b3c80">G2lib::ClothoidSplineG2::TargetType</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">enum class</span> <a class="code hl_typedef" href="#a1faebe4c47761250e62fc059e22b3c80">TargetType</a> : <a class="code hl_typedef" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a></div>
-<div class="line">    { P1, P2, P3, P4, P5, P6, P7, P8, P9 }</div>
-<div class="ttc" id="aclass_g2lib_1_1_clothoid_spline_g2_html_a1faebe4c47761250e62fc059e22b3c80"><div class="ttname"><a href="#a1faebe4c47761250e62fc059e22b3c80">G2lib::ClothoidSplineG2::TargetType</a></div><div class="ttdeci">enum class TargetType :integer { P1, P2, P3, P4, P5, P6, P7, P8, P9 } TargetType</div><div class="ttdef"><b>Definition</b> ClothoidList.hxx:2234</div></div>
-<div class="ttc" id="anamespace_g2lib_html_affd533209e1ea0ddab7324812690f0b8"><div class="ttname"><a href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">G2lib::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">integer type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:80</div></div>
-</div><!-- fragment --><p>Type of Spline list to be build </p>
-
-</div>
-</div>
-<h2 class="groupheader">Member Function Documentation</h2>
-<a id="a275930dd9479302488c6652940121695" name="a275930dd9479302488c6652940121695"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a275930dd9479302488c6652940121695">&#9670;&#160;</a></span>to_string()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static string G2lib::ClothoidSplineG2::to_string </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a1faebe4c47761250e62fc059e22b3c80">TargetType</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Convert <code>TargetType</code> to string</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">n</td><td>the target type </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>a string with the name of the target </dd></dl>
-
-</div>
-</div>
-<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
+</div><a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
 <a id="a406f0cfa3728ce21b7345fb7af2a3738" name="a406f0cfa3728ce21b7345fb7af2a3738"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a406f0cfa3728ce21b7345fb7af2a3738">&#9670;&#160;</a></span>operator&lt;&lt;</h2>
 
@@ -384,20 +604,20 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+          <td class="paramtype">ClothoidSplineG2 const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">c</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></code> object </td></tr>
+    <tr><td class="paramname">c</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -406,14 +626,15 @@ Friends</h2></td></tr>
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/<a class="el" href="_clothoid_list_8hxx_source.html">ClothoidList.hxx</a></li>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/<b>ClothoidG2.cc</b></li>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/<b>ClothoidList.cc</b></li>
+<li>include/Clothoids/<a class="el" href="_clothoid_list___clothoid_spline_g2_8hxx_source.html">ClothoidList_ClothoidSplineG2.hxx</a></li>
+<li>src/<b>ClothoidList.cc</b></li>
+<li>src/<b>ClothoidListG2.cc</b></li>
+<li>src/<b>ClothoidListG2_P1P2.cc</b></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -422,31 +643,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-           </div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-          <footer>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
   </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
 
-</body>
+  </footer>
+  </body>
 </html>

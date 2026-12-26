@@ -1,161 +1,457 @@
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clothoids: G2lib Namespace Reference &mdash; Clothoids</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-rtd-theme-custom.css?v=76d57d84" />
 
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: G2lib Namespace Reference &#8212; Clothoids</title>
   
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
   
-        <script src="../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-        <script src="../../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-        <script src="../../_static/copybutton.js?v=f281be69"></script>
-        <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-        <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <script src="../../_static/js/theme.js"></script>
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/namespace_g2lib';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-</head>
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="../../index.html" class="icon icon-home">
-            Clothoids
-              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
-          </a>
-              <div class="version">
-                2.0.13
-
-              </div>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../README.html">Clothoids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_func.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_type.html">Typedefs</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="functions_all.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_func_functions.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_type.html">Typedefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_rela.html">Related Symbols</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
 
-        </div>
-      </div>
-    </nav>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">Clothoids</a>
-      </nav>
+  
+    
+  
 
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Clothoids: G2lib Namespace Reference</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/doxygen/html/namespace_g2lib.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
   </ul>
-  <hr/>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: G2lib Namespace Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="g2lib-namespace-reference">
-<h1>G2lib Namespace Reference<a class="headerlink" href="#g2lib-namespace-reference" title="Link to this heading"></a></h1>
+<h1>G2lib Namespace Reference<a class="headerlink" href="#g2lib-namespace-reference" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Clothoids: G2lib Namespace Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -183,361 +479,368 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">G2lib Namespace Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_asy_plot.html">AsyPlot</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_b_box.html">BBox</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_g2solve2arc.html">G2solve2arc</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_g2solve3arc.html">G2solve3arc</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_g2solve_c_l_c.html">G2solveCLC</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_poly_line.html">PolyLine</a></td></tr>
+<tr class="memitem:BaseCurve" id="r_BaseCurve"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a></td></tr>
+<tr class="memitem:BBox" id="r_BBox"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_b_box.html">BBox</a></td></tr>
+<tr class="memitem:Biarc" id="r_Biarc"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a></td></tr>
+<tr class="memitem:BiarcList" id="r_BiarcList"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a></td></tr>
+<tr class="memitem:CircleArc" id="r_CircleArc"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a></td></tr>
+<tr class="memitem:ClothoidCurve" id="r_ClothoidCurve"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a></td></tr>
+<tr class="memitem:ClothoidList" id="r_ClothoidList"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a></td></tr>
+<tr class="memitem:ClothoidSplineG2" id="r_ClothoidSplineG2"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></td></tr>
+<tr class="memitem:Dubins" id="r_Dubins"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a></td></tr>
+<tr class="memitem:Dubins3p" id="r_Dubins3p"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a></td></tr>
+<tr class="memitem:G2derivative" id="r_G2derivative"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_g2lib_1_1_g2derivative.html">G2derivative</a></td></tr>
+<tr class="memitem:G2solve2arc" id="r_G2solve2arc"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_g2solve2arc.html">G2solve2arc</a></td></tr>
+<tr class="memitem:G2solve3arc" id="r_G2solve3arc"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_g2solve3arc.html">G2solve3arc</a></td></tr>
+<tr class="memitem:G2solveCLC" id="r_G2solveCLC"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_g2solve_c_l_c.html">G2solveCLC</a></td></tr>
+<tr class="memitem:InvIntTable" id="r_InvIntTable"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_g2lib_1_1_inv_int_table.html">InvIntTable</a></td></tr>
+<tr class="memitem:LineSegment" id="r_LineSegment"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a></td></tr>
+<tr class="memitem:PolyLine" id="r_PolyLine"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_poly_line.html">PolyLine</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class to manage a collection of straight segment.  <a href="class_g2lib_1_1_poly_line.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_solve2x2.html">Solve2x2</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:Solve2x2" id="r_Solve2x2"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_solve2x2.html">Solve2x2</a></td></tr>
+<tr class="memitem:Triangle2D" id="r_Triangle2D"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Manages a triangle in 2D space for bounding box computations of clothoid curves.  <a href="class_g2lib_1_1_triangle2_d.html#details">More...</a><br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:ad3020a7e0faa1dd810aa392afaca4b02" id="r_ad3020a7e0faa1dd810aa392afaca4b02"><td class="memItemLeft" align="right" valign="top"><a id="ad3020a7e0faa1dd810aa392afaca4b02" name="ad3020a7e0faa1dd810aa392afaca4b02"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>istream_type</b> = std::basic_istream&lt;char&gt;</td></tr>
+<tr class="memitem:ad3020a7e0faa1dd810aa392afaca4b02" id="r_ad3020a7e0faa1dd810aa392afaca4b02"><td class="memItemLeft"><a id="ad3020a7e0faa1dd810aa392afaca4b02" name="ad3020a7e0faa1dd810aa392afaca4b02"></a>
+using&#160;</td><td class="memItemRight"><b>istream_type</b> = std::basic_istream&lt;char&gt;</td></tr>
 <tr class="memdesc:ad3020a7e0faa1dd810aa392afaca4b02"><td class="mdescLeft">&#160;</td><td class="mdescRight">input streaming <br /></td></tr>
-<tr class="separator:ad3020a7e0faa1dd810aa392afaca4b02"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3beb82d20ee75367fbcf9cf79d908ed7" id="r_a3beb82d20ee75367fbcf9cf79d908ed7"><td class="memItemLeft" align="right" valign="top"><a id="a3beb82d20ee75367fbcf9cf79d908ed7" name="a3beb82d20ee75367fbcf9cf79d908ed7"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>ostream_type</b> = std::basic_ostream&lt;char&gt;</td></tr>
+<tr class="memitem:a3beb82d20ee75367fbcf9cf79d908ed7" id="r_a3beb82d20ee75367fbcf9cf79d908ed7"><td class="memItemLeft"><a id="a3beb82d20ee75367fbcf9cf79d908ed7" name="a3beb82d20ee75367fbcf9cf79d908ed7"></a>
+using&#160;</td><td class="memItemRight"><b>ostream_type</b> = std::basic_ostream&lt;char&gt;</td></tr>
 <tr class="memdesc:a3beb82d20ee75367fbcf9cf79d908ed7"><td class="mdescLeft">&#160;</td><td class="mdescRight">output streaming <br /></td></tr>
-<tr class="separator:a3beb82d20ee75367fbcf9cf79d908ed7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae423292c032f3d4aa336b13bf317cac9" id="r_ae423292c032f3d4aa336b13bf317cac9"><td class="memItemLeft" align="right" valign="top"><a id="ae423292c032f3d4aa336b13bf317cac9" name="ae423292c032f3d4aa336b13bf317cac9"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>real_type</b> = double</td></tr>
+<tr class="memitem:ae423292c032f3d4aa336b13bf317cac9" id="r_ae423292c032f3d4aa336b13bf317cac9"><td class="memItemLeft"><a id="ae423292c032f3d4aa336b13bf317cac9" name="ae423292c032f3d4aa336b13bf317cac9"></a>
+using&#160;</td><td class="memItemRight"><b>real_type</b> = double</td></tr>
 <tr class="memdesc:ae423292c032f3d4aa336b13bf317cac9"><td class="mdescLeft">&#160;</td><td class="mdescRight">real type number <br /></td></tr>
-<tr class="separator:ae423292c032f3d4aa336b13bf317cac9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:affd533209e1ea0ddab7324812690f0b8" id="r_affd533209e1ea0ddab7324812690f0b8"><td class="memItemLeft" align="right" valign="top"><a id="affd533209e1ea0ddab7324812690f0b8" name="affd533209e1ea0ddab7324812690f0b8"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>integer</b> = int</td></tr>
+<tr class="memitem:affd533209e1ea0ddab7324812690f0b8" id="r_affd533209e1ea0ddab7324812690f0b8"><td class="memItemLeft"><a id="affd533209e1ea0ddab7324812690f0b8" name="affd533209e1ea0ddab7324812690f0b8"></a>
+using&#160;</td><td class="memItemRight"><b>integer</b> = int</td></tr>
 <tr class="memdesc:affd533209e1ea0ddab7324812690f0b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">integer type number <br /></td></tr>
-<tr class="separator:affd533209e1ea0ddab7324812690f0b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15ab518016103cf0251cd4c759aff627" id="r_a15ab518016103cf0251cd4c759aff627"><td class="memItemLeft" align="right" valign="top"><a id="a15ab518016103cf0251cd4c759aff627" name="a15ab518016103cf0251cd4c759aff627"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>AABB_TREE</b> = Utils::AABBtree&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;</td></tr>
-<tr class="memdesc:a15ab518016103cf0251cd4c759aff627"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>AABB</code> tree type <br /></td></tr>
-<tr class="separator:a15ab518016103cf0251cd4c759aff627"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a27a10e61aa952c16d2c9887397d45f87" id="r_a27a10e61aa952c16d2c9887397d45f87"><td class="memItemLeft" align="right" valign="top"><a id="a27a10e61aa952c16d2c9887397d45f87" name="a27a10e61aa952c16d2c9887397d45f87"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>AABB_SET</b> = Utils::AABBtree&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;::AABB_SET</td></tr>
-<tr class="memdesc:a27a10e61aa952c16d2c9887397d45f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set type used in <code>AABB</code> tree object. <br /></td></tr>
-<tr class="separator:a27a10e61aa952c16d2c9887397d45f87"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4ea6bade01634801012aa9dc5ec3759a" id="r_a4ea6bade01634801012aa9dc5ec3759a"><td class="memItemLeft" align="right" valign="top"><a id="a4ea6bade01634801012aa9dc5ec3759a" name="a4ea6bade01634801012aa9dc5ec3759a"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>AABB_MAP</b> = Utils::AABBtree&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;::AABB_MAP</td></tr>
-<tr class="memdesc:a4ea6bade01634801012aa9dc5ec3759a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map type used in <code>AABB</code> tree object. <br /></td></tr>
-<tr class="separator:a4ea6bade01634801012aa9dc5ec3759a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2bee1fb11cb401bacb26ad157b301feb" id="r_a2bee1fb11cb401bacb26ad157b301feb"><td class="memItemLeft" align="right" valign="top"><a id="a2bee1fb11cb401bacb26ad157b301feb" name="a2bee1fb11cb401bacb26ad157b301feb"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>GenericContainer</b> = GC_namespace::GenericContainer</td></tr>
+<tr class="memitem:a15ab518016103cf0251cd4c759aff627" id="r_a15ab518016103cf0251cd4c759aff627"><td class="memItemLeft"><a id="a15ab518016103cf0251cd4c759aff627" name="a15ab518016103cf0251cd4c759aff627"></a>
+using&#160;</td><td class="memItemRight"><b>AABB_TREE</b> = Utils::AABBtree&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;</td></tr>
+<tr class="memdesc:a15ab518016103cf0251cd4c759aff627"><td class="mdescLeft">&#160;</td><td class="mdescRight"><span class="tt">AABB</span> tree type <br /></td></tr>
+<tr class="memitem:a27a10e61aa952c16d2c9887397d45f87" id="r_a27a10e61aa952c16d2c9887397d45f87"><td class="memItemLeft"><a id="a27a10e61aa952c16d2c9887397d45f87" name="a27a10e61aa952c16d2c9887397d45f87"></a>
+using&#160;</td><td class="memItemRight"><b>AABB_SET</b> = Utils::AABBtree&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;::AABB_SET</td></tr>
+<tr class="memdesc:a27a10e61aa952c16d2c9887397d45f87"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set type used in <span class="tt">AABB</span> tree object. <br /></td></tr>
+<tr class="memitem:a4ea6bade01634801012aa9dc5ec3759a" id="r_a4ea6bade01634801012aa9dc5ec3759a"><td class="memItemLeft"><a id="a4ea6bade01634801012aa9dc5ec3759a" name="a4ea6bade01634801012aa9dc5ec3759a"></a>
+using&#160;</td><td class="memItemRight"><b>AABB_MAP</b> = Utils::AABBtree&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;::AABB_MAP</td></tr>
+<tr class="memdesc:a4ea6bade01634801012aa9dc5ec3759a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map type used in <span class="tt">AABB</span> tree object. <br /></td></tr>
+<tr class="memitem:a2bee1fb11cb401bacb26ad157b301feb" id="r_a2bee1fb11cb401bacb26ad157b301feb"><td class="memItemLeft"><a id="a2bee1fb11cb401bacb26ad157b301feb" name="a2bee1fb11cb401bacb26ad157b301feb"></a>
+using&#160;</td><td class="memItemRight"><b>GenericContainer</b> = GC_namespace::GenericContainer</td></tr>
 <tr class="memdesc:a2bee1fb11cb401bacb26ad157b301feb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Generic container object. <br /></td></tr>
-<tr class="separator:a2bee1fb11cb401bacb26ad157b301feb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac18621126b9485db2bc878d6a1c8b0c9" id="r_ac18621126b9485db2bc878d6a1c8b0c9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a></td></tr>
-<tr class="separator:ac18621126b9485db2bc878d6a1c8b0c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab1b2cc16df6d82a04b0f2ddd27f91db9" id="r_ab1b2cc16df6d82a04b0f2ddd27f91db9"><td class="memItemLeft" align="right" valign="top"><a id="ab1b2cc16df6d82a04b0f2ddd27f91db9" name="ab1b2cc16df6d82a04b0f2ddd27f91db9"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>Ipair</b> = std::pair&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>,<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;</td></tr>
-<tr class="memdesc:ab1b2cc16df6d82a04b0f2ddd27f91db9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair of two real number. <br /></td></tr>
-<tr class="separator:ab1b2cc16df6d82a04b0f2ddd27f91db9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a511fce3368282f6ef2984bf1b7480375" id="r_a511fce3368282f6ef2984bf1b7480375"><td class="memItemLeft" align="right" valign="top"><a id="a511fce3368282f6ef2984bf1b7480375" name="a511fce3368282f6ef2984bf1b7480375"></a>
-using&#160;</td><td class="memItemRight" valign="bottom"><b>IntersectList</b> = std::vector&lt;<a class="el" href="#ab1b2cc16df6d82a04b0f2ddd27f91db9">Ipair</a>&gt;</td></tr>
+<tr class="memitem:a69e24f77fa0fde7eb9b42a5cb7920ed6" id="r_a69e24f77fa0fde7eb9b42a5cb7920ed6"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a></td></tr>
+<tr class="memitem:acec774644cbbc9eedefe169dfee605b0" id="r_acec774644cbbc9eedefe169dfee605b0"><td class="memItemLeft"><a id="acec774644cbbc9eedefe169dfee605b0" name="acec774644cbbc9eedefe169dfee605b0"></a>
+using&#160;</td><td class="memItemRight"><b>Ipair</b> = std::pair&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;</td></tr>
+<tr class="memdesc:acec774644cbbc9eedefe169dfee605b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair of two real number. <br /></td></tr>
+<tr class="memitem:a511fce3368282f6ef2984bf1b7480375" id="r_a511fce3368282f6ef2984bf1b7480375"><td class="memItemLeft"><a id="a511fce3368282f6ef2984bf1b7480375" name="a511fce3368282f6ef2984bf1b7480375"></a>
+using&#160;</td><td class="memItemRight"><b>IntersectList</b> = std::vector&lt;<a class="el" href="#acec774644cbbc9eedefe169dfee605b0">Ipair</a>&gt;</td></tr>
 <tr class="memdesc:a511fce3368282f6ef2984bf1b7480375"><td class="mdescLeft">&#160;</td><td class="mdescRight">Vector of pair of two real number. <br /></td></tr>
-<tr class="separator:a511fce3368282f6ef2984bf1b7480375"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa8734fcd1e1418071dbcf2e187947ec9" id="r_aa8734fcd1e1418071dbcf2e187947ec9"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a></td></tr>
-<tr class="separator:aa8734fcd1e1418071dbcf2e187947ec9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2e15ce04198fc9325ba496d4e079df3b" id="r_a2e15ce04198fc9325ba496d4e079df3b"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2e15ce04198fc9325ba496d4e079df3b">Dubins3pBuildType</a></td></tr>
-<tr class="separator:a2e15ce04198fc9325ba496d4e079df3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1de36fa3f459bbdf61a72c2150b517a" id="r_aa1de36fa3f459bbdf61a72c2150b517a"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa1de36fa3f459bbdf61a72c2150b517a">TargetType</a> = enum class <a class="el" href="#aa1de36fa3f459bbdf61a72c2150b517a">TargetType</a> : <a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> { P1, P2, P3, P4, P5, P6, P7, P8, P9 }</td></tr>
+<tr class="memitem:a95969859ef740b8a67c9c2b9bbef72a2" id="r_a95969859ef740b8a67c9c2b9bbef72a2"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> = enum class <a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> : <a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> { LSL, RSR, LSR, RSL, LRL, RLR, DUBINS_ERROR }</td></tr>
+<tr class="memitem:aa08025647d90db65d7b449c8b6400a41" id="r_aa08025647d90db65d7b449c8b6400a41"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#aa08025647d90db65d7b449c8b6400a41">Dubins3pBuildType</a></td></tr>
+<tr class="memitem:a67db089ee80eb7d0c932515fc5276b47" id="r_a67db089ee80eb7d0c932515fc5276b47"><td class="memItemLeft"><a id="a67db089ee80eb7d0c932515fc5276b47" name="a67db089ee80eb7d0c932515fc5276b47"></a>
+using&#160;</td><td class="memItemRight"><b>Vector</b> = Pipal::Vector&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;</td></tr>
+<tr class="memitem:abb2ce0a446696f986989571d7275b91d" id="r_abb2ce0a446696f986989571d7275b91d"><td class="memItemLeft"><a id="abb2ce0a446696f986989571d7275b91d" name="abb2ce0a446696f986989571d7275b91d"></a>
+using&#160;</td><td class="memItemRight"><b>SparseMatrix</b> = Pipal::SparseMatrix&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;</td></tr>
+<tr class="memitem:adb9ac20f1bdc9f5780a7afb34f401ff9" id="r_adb9ac20f1bdc9f5780a7afb34f401ff9"><td class="memItemLeft"><a id="adb9ac20f1bdc9f5780a7afb34f401ff9" name="adb9ac20f1bdc9f5780a7afb34f401ff9"></a>
+using&#160;</td><td class="memItemRight"><b>Ppair</b> = pair&lt;<a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a>, <a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a>&gt;</td></tr>
+<tr class="memdesc:adb9ac20f1bdc9f5780a7afb34f401ff9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pair of curve type. <br /></td></tr>
+<tr class="memitem:a5e1be960345d4b900fdfecc82603a689" id="r_a5e1be960345d4b900fdfecc82603a689"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5e1be960345d4b900fdfecc82603a689">L_struct</a></td></tr>
+<tr class="memitem:a6fcdf98544578382d99f073172a61b24" id="r_a6fcdf98544578382d99f073172a61b24"><td class="memItemLeft"><a id="a6fcdf98544578382d99f073172a61b24" name="a6fcdf98544578382d99f073172a61b24"></a>
+using&#160;</td><td class="memItemRight"><b>LS_dist_type</b> = vector&lt;<a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a>&gt;::difference_type</td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-func-members" class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a24c9c37c42e5ead0f924cefa812ae0aa" id="r_a24c9c37c42e5ead0f924cefa812ae0aa"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a24c9c37c42e5ead0f924cefa812ae0aa">build_guess_theta</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> n, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[])</td></tr>
-<tr class="separator:a24c9c37c42e5ead0f924cefa812ae0aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a96b7fc2853ca6de16269e745bd03f832" id="r_a96b7fc2853ca6de16269e745bd03f832"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a96b7fc2853ca6de16269e745bd03f832">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a> const &amp;bi)</td></tr>
-<tr class="separator:a96b7fc2853ca6de16269e745bd03f832"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af3ac8992d890d1f259ec5c82a4bbae1b" id="r_af3ac8992d890d1f259ec5c82a4bbae1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af3ac8992d890d1f259ec5c82a4bbae1b">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a> const &amp;CL)</td></tr>
-<tr class="separator:af3ac8992d890d1f259ec5c82a4bbae1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afe77c618fd17032b9667694f24d8a063" id="r_afe77c618fd17032b9667694f24d8a063"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#afe77c618fd17032b9667694f24d8a063">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a> const &amp;c)</td></tr>
-<tr class="separator:afe77c618fd17032b9667694f24d8a063"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac60872d0a837db4b7727f2f2bf5d8ca0" id="r_ac60872d0a837db4b7727f2f2bf5d8ca0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac60872d0a837db4b7727f2f2bf5d8ca0">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a> const &amp;c)</td></tr>
-<tr class="separator:ac60872d0a837db4b7727f2f2bf5d8ca0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4eb70e4f0b6d4c0076242cc3e0d7e393" id="r_a4eb70e4f0b6d4c0076242cc3e0d7e393"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4eb70e4f0b6d4c0076242cc3e0d7e393">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a> const &amp;c)</td></tr>
-<tr class="separator:a4eb70e4f0b6d4c0076242cc3e0d7e393"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a118657e3d3c22e5502eec5bdd52b6824" id="r_a118657e3d3c22e5502eec5bdd52b6824"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a118657e3d3c22e5502eec5bdd52b6824">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a> const &amp;CL)</td></tr>
-<tr class="separator:a118657e3d3c22e5502eec5bdd52b6824"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b5a717bff4e10ce2a9b52cb628f2227" id="r_a3b5a717bff4e10ce2a9b52cb628f2227"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3b5a717bff4e10ce2a9b52cb628f2227">to_string</a> (<a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a> n)</td></tr>
-<tr class="separator:a3b5a717bff4e10ce2a9b52cb628f2227"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9a0e46eed41f309119db3fda75b17113" id="r_a9a0e46eed41f309119db3fda75b17113"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9a0e46eed41f309119db3fda75b17113">curve_promote</a> (<a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a> A, <a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a> B)</td></tr>
-<tr class="separator:a9a0e46eed41f309119db3fda75b17113"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af81d254ff4ea6cce1b7c48a00c03d85a" id="r_af81d254ff4ea6cce1b7c48a00c03d85a"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af81d254ff4ea6cce1b7c48a00c03d85a">collision</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2)</td></tr>
-<tr class="separator:af81d254ff4ea6cce1b7c48a00c03d85a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aead6910e9881df3e527df27f52443eb2" id="r_aead6910e9881df3e527df27f52443eb2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aead6910e9881df3e527df27f52443eb2">collision_ISO</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C2)</td></tr>
-<tr class="separator:aead6910e9881df3e527df27f52443eb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab67b23387e5915c9c5ed036a04e61235" id="r_ab67b23387e5915c9c5ed036a04e61235"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab67b23387e5915c9c5ed036a04e61235">collision_SAE</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C2)</td></tr>
-<tr class="separator:ab67b23387e5915c9c5ed036a04e61235"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4469ac140b9f1b90f6099de471ecbb6f" id="r_a4469ac140b9f1b90f6099de471ecbb6f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a4469ac140b9f1b90f6099de471ecbb6f">intersect</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#a511fce3368282f6ef2984bf1b7480375">IntersectList</a> &amp;ilist)</td></tr>
-<tr class="separator:a4469ac140b9f1b90f6099de471ecbb6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a19f5a247d2b7e5e7dc9cc62275c13d44" id="r_a19f5a247d2b7e5e7dc9cc62275c13d44"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a19f5a247d2b7e5e7dc9cc62275c13d44">intersect_ISO</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C2, <a class="el" href="#a511fce3368282f6ef2984bf1b7480375">IntersectList</a> &amp;ilist)</td></tr>
-<tr class="separator:a19f5a247d2b7e5e7dc9cc62275c13d44"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5c5114e86c4032fb5af6d83e9ddeaa75" id="r_a5c5114e86c4032fb5af6d83e9ddeaa75"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5c5114e86c4032fb5af6d83e9ddeaa75">intersect_SAE</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> offs_C2, <a class="el" href="#a511fce3368282f6ef2984bf1b7480375">IntersectList</a> &amp;ilist)</td></tr>
-<tr class="separator:a5c5114e86c4032fb5af6d83e9ddeaa75"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a60c772f9878faa1b8e2f216d5161c4e7" id="r_a60c772f9878faa1b8e2f216d5161c4e7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a60c772f9878faa1b8e2f216d5161c4e7">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_b_box.html">BBox</a> const &amp;bb)</td></tr>
-<tr class="separator:a60c772f9878faa1b8e2f216d5161c4e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8af170de88ac2f2b0fb94163df2dafbf" id="r_a8af170de88ac2f2b0fb94163df2dafbf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8af170de88ac2f2b0fb94163df2dafbf">to_integer</a> (<a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a> d)</td></tr>
-<tr class="separator:a8af170de88ac2f2b0fb94163df2dafbf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3a10d3d814bb3d39fe813dc01e8de040" id="r_a3a10d3d814bb3d39fe813dc01e8de040"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3a10d3d814bb3d39fe813dc01e8de040">Dubins_build</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k_max, <a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a> &amp;type, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;L1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;L2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;L3, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> grad[2])</td></tr>
-<tr class="separator:a3a10d3d814bb3d39fe813dc01e8de040"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a406cd2b05bc50065c0d24dc09dbc9201" id="r_a406cd2b05bc50065c0d24dc09dbc9201"><td class="memItemLeft" align="right" valign="top">string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a406cd2b05bc50065c0d24dc09dbc9201">to_string</a> (<a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a> n)</td></tr>
-<tr class="separator:a406cd2b05bc50065c0d24dc09dbc9201"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7bf0f8cf43f9a557604c6ed4516de9f8" id="r_a7bf0f8cf43f9a557604c6ed4516de9f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a2e15ce04198fc9325ba496d4e079df3b">Dubins3pBuildType</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7bf0f8cf43f9a557604c6ed4516de9f8">string_to_Dubins3pBuildType</a> (string const &amp;str)</td></tr>
-<tr class="separator:a7bf0f8cf43f9a557604c6ed4516de9f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee78c857e298d1605987e48534793843" id="r_aee78c857e298d1605987e48534793843"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aee78c857e298d1605987e48534793843">FresnelCS</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;C, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;S)</td></tr>
-<tr class="separator:aee78c857e298d1605987e48534793843"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a23e3f180f62ee632b245cfc9717b44ae" id="r_a23e3f180f62ee632b245cfc9717b44ae"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a23e3f180f62ee632b245cfc9717b44ae">FresnelCS</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> nk, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> C[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> S[])</td></tr>
-<tr class="separator:a23e3f180f62ee632b245cfc9717b44ae"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c7c803dd411175c2dc279cbb534fc8b" id="r_a3c7c803dd411175c2dc279cbb534fc8b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a3c7c803dd411175c2dc279cbb534fc8b">GeneralizedFresnelCS</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> nk, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> intC[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> intS[])</td></tr>
-<tr class="separator:a3c7c803dd411175c2dc279cbb534fc8b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a67f7c38f4ad0d8256c2f4d0f92501bf2" id="r_a67f7c38f4ad0d8256c2f4d0f92501bf2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a67f7c38f4ad0d8256c2f4d0f92501bf2">GeneralizedFresnelCS</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;intC, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;intS)</td></tr>
-<tr class="separator:a67f7c38f4ad0d8256c2f4d0f92501bf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a081bc3efca6442933577b14d6f3c2a06" id="r_a081bc3efca6442933577b14d6f3c2a06"><td class="memItemLeft" align="right" valign="top"><a id="a081bc3efca6442933577b14d6f3c2a06" name="a081bc3efca6442933577b14d6f3c2a06"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Sinc</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a3778306424c6ad198b741a2f060a6ab9" id="r_a3778306424c6ad198b741a2f060a6ab9"><td class="memItemLeft">string_view&#160;</td><td class="memItemRight"><a class="el" href="#a3778306424c6ad198b741a2f060a6ab9">to_string</a> (<a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a> n)</td></tr>
+<tr class="memitem:a9a0e46eed41f309119db3fda75b17113" id="r_a9a0e46eed41f309119db3fda75b17113"><td class="memItemLeft"><a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a>&#160;</td><td class="memItemRight"><a class="el" href="#a9a0e46eed41f309119db3fda75b17113">curve_promote</a> (<a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a> A, <a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a> B)</td></tr>
+<tr class="memitem:af81d254ff4ea6cce1b7c48a00c03d85a" id="r_af81d254ff4ea6cce1b7c48a00c03d85a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#af81d254ff4ea6cce1b7c48a00c03d85a">collision</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2)</td></tr>
+<tr class="memitem:a950fe2c62f865e327171906b2a301e4a" id="r_a950fe2c62f865e327171906b2a301e4a"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a950fe2c62f865e327171906b2a301e4a">collision_ISO</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C2)</td></tr>
+<tr class="memitem:a222917ec00183f5ea75e736116bdc722" id="r_a222917ec00183f5ea75e736116bdc722"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a222917ec00183f5ea75e736116bdc722">collision_SAE</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C2)</td></tr>
+<tr class="memitem:a4469ac140b9f1b90f6099de471ecbb6f" id="r_a4469ac140b9f1b90f6099de471ecbb6f"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a4469ac140b9f1b90f6099de471ecbb6f">intersect</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#a511fce3368282f6ef2984bf1b7480375">IntersectList</a> &amp;ilist)</td></tr>
+<tr class="memitem:a1a156d8ce9638c63bfa0f6e7ea9dcdd6" id="r_a1a156d8ce9638c63bfa0f6e7ea9dcdd6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a1a156d8ce9638c63bfa0f6e7ea9dcdd6">intersect_ISO</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C2, <a class="el" href="#a511fce3368282f6ef2984bf1b7480375">IntersectList</a> &amp;ilist)</td></tr>
+<tr class="memitem:ada814d3bd9125da67c527042699042ce" id="r_ada814d3bd9125da67c527042699042ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ada814d3bd9125da67c527042699042ce">intersect_SAE</a> (<a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C1, <a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *pC2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const offs_C2, <a class="el" href="#a511fce3368282f6ef2984bf1b7480375">IntersectList</a> &amp;ilist)</td></tr>
+<tr class="memitem:a60c772f9878faa1b8e2f216d5161c4e7" id="r_a60c772f9878faa1b8e2f216d5161c4e7"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a60c772f9878faa1b8e2f216d5161c4e7">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_b_box.html">BBox</a> const &amp;bb)</td></tr>
+<tr class="memitem:aded39e52f78f341e36d1ec7d46f90d83" id="r_aded39e52f78f341e36d1ec7d46f90d83"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#aded39e52f78f341e36d1ec7d46f90d83">build_guess_theta</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> const n, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[])</td></tr>
+<tr class="memitem:a8af170de88ac2f2b0fb94163df2dafbf" id="r_a8af170de88ac2f2b0fb94163df2dafbf"><td class="memItemLeft"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8af170de88ac2f2b0fb94163df2dafbf">to_integer</a> (<a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> d)</td></tr>
+<tr class="memitem:a3a10d3d814bb3d39fe813dc01e8de040" id="r_a3a10d3d814bb3d39fe813dc01e8de040"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a3a10d3d814bb3d39fe813dc01e8de040">Dubins_build</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k_max, <a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> &amp;type, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;L1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;L2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;L3, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> grad[2])</td></tr>
+<tr class="memitem:aea391cbdc5f9c17532392f18704efc68" id="r_aea391cbdc5f9c17532392f18704efc68"><td class="memItemLeft">string_view&#160;</td><td class="memItemRight"><a class="el" href="#aea391cbdc5f9c17532392f18704efc68">to_string</a> (<a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> const n)</td></tr>
+<tr class="memitem:abe70a1ae0733a195e406a5f953775844" id="r_abe70a1ae0733a195e406a5f953775844"><td class="memItemLeft"><a class="el" href="#aa08025647d90db65d7b449c8b6400a41">Dubins3pBuildType</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe70a1ae0733a195e406a5f953775844">string_to_Dubins3pBuildType</a> (string_view str)</td></tr>
+<tr class="memitem:aee78c857e298d1605987e48534793843" id="r_aee78c857e298d1605987e48534793843"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee78c857e298d1605987e48534793843">FresnelCS</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;C, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;S)</td></tr>
+<tr class="memitem:a23e3f180f62ee632b245cfc9717b44ae" id="r_a23e3f180f62ee632b245cfc9717b44ae"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a23e3f180f62ee632b245cfc9717b44ae">FresnelCS</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> nk, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> C[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> S[])</td></tr>
+<tr class="memitem:a3c7c803dd411175c2dc279cbb534fc8b" id="r_a3c7c803dd411175c2dc279cbb534fc8b"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a3c7c803dd411175c2dc279cbb534fc8b">GeneralizedFresnelCS</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> nk, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> intC[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> intS[])</td></tr>
+<tr class="memitem:a67f7c38f4ad0d8256c2f4d0f92501bf2" id="r_a67f7c38f4ad0d8256c2f4d0f92501bf2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a67f7c38f4ad0d8256c2f4d0f92501bf2">GeneralizedFresnelCS</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;intC, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;intS)</td></tr>
+<tr class="memitem:a081bc3efca6442933577b14d6f3c2a06" id="r_a081bc3efca6442933577b14d6f3c2a06"><td class="memItemLeft"><a id="a081bc3efca6442933577b14d6f3c2a06" name="a081bc3efca6442933577b14d6f3c2a06"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Sinc</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a081bc3efca6442933577b14d6f3c2a06"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \frac{\sin x}{x} \) <br /></td></tr>
-<tr class="separator:a081bc3efca6442933577b14d6f3c2a06"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a70d38da7135fe9aa83b9e0d0e6ee7979" id="r_a70d38da7135fe9aa83b9e0d0e6ee7979"><td class="memItemLeft" align="right" valign="top"><a id="a70d38da7135fe9aa83b9e0d0e6ee7979" name="a70d38da7135fe9aa83b9e0d0e6ee7979"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Sinc_D</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a70d38da7135fe9aa83b9e0d0e6ee7979" id="r_a70d38da7135fe9aa83b9e0d0e6ee7979"><td class="memItemLeft"><a id="a70d38da7135fe9aa83b9e0d0e6ee7979" name="a70d38da7135fe9aa83b9e0d0e6ee7979"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Sinc_D</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a70d38da7135fe9aa83b9e0d0e6ee7979"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \frac{\mathrm{d}}{\mathrm{d}x} \frac{\sin x}{x} \) <br /></td></tr>
-<tr class="separator:a70d38da7135fe9aa83b9e0d0e6ee7979"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a069d980b307edd06a1e9401e1a7bd5b4" id="r_a069d980b307edd06a1e9401e1a7bd5b4"><td class="memItemLeft" align="right" valign="top"><a id="a069d980b307edd06a1e9401e1a7bd5b4" name="a069d980b307edd06a1e9401e1a7bd5b4"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Sinc_DD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a069d980b307edd06a1e9401e1a7bd5b4" id="r_a069d980b307edd06a1e9401e1a7bd5b4"><td class="memItemLeft"><a id="a069d980b307edd06a1e9401e1a7bd5b4" name="a069d980b307edd06a1e9401e1a7bd5b4"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Sinc_DD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a069d980b307edd06a1e9401e1a7bd5b4"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^2 \frac{\sin x}{x} \) <br /></td></tr>
-<tr class="separator:a069d980b307edd06a1e9401e1a7bd5b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a698f23b0a8d2f0dd431c908ba7bce967" id="r_a698f23b0a8d2f0dd431c908ba7bce967"><td class="memItemLeft" align="right" valign="top"><a id="a698f23b0a8d2f0dd431c908ba7bce967" name="a698f23b0a8d2f0dd431c908ba7bce967"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Sinc_DDD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a698f23b0a8d2f0dd431c908ba7bce967" id="r_a698f23b0a8d2f0dd431c908ba7bce967"><td class="memItemLeft"><a id="a698f23b0a8d2f0dd431c908ba7bce967" name="a698f23b0a8d2f0dd431c908ba7bce967"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Sinc_DDD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a698f23b0a8d2f0dd431c908ba7bce967"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^3 \frac{\sin x}{x} \) <br /></td></tr>
-<tr class="separator:a698f23b0a8d2f0dd431c908ba7bce967"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab3e73bcf98a8efc2749f2ad05a3fdc51" id="r_ab3e73bcf98a8efc2749f2ad05a3fdc51"><td class="memItemLeft" align="right" valign="top"><a id="ab3e73bcf98a8efc2749f2ad05a3fdc51" name="ab3e73bcf98a8efc2749f2ad05a3fdc51"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Cosc</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:ab3e73bcf98a8efc2749f2ad05a3fdc51" id="r_ab3e73bcf98a8efc2749f2ad05a3fdc51"><td class="memItemLeft"><a id="ab3e73bcf98a8efc2749f2ad05a3fdc51" name="ab3e73bcf98a8efc2749f2ad05a3fdc51"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Cosc</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:ab3e73bcf98a8efc2749f2ad05a3fdc51"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \frac{1-\cos x}{x} \) <br /></td></tr>
-<tr class="separator:ab3e73bcf98a8efc2749f2ad05a3fdc51"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a3e8c7ad85655c555cb6dc3825774c6" id="r_a6a3e8c7ad85655c555cb6dc3825774c6"><td class="memItemLeft" align="right" valign="top"><a id="a6a3e8c7ad85655c555cb6dc3825774c6" name="a6a3e8c7ad85655c555cb6dc3825774c6"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Cosc_D</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a6a3e8c7ad85655c555cb6dc3825774c6" id="r_a6a3e8c7ad85655c555cb6dc3825774c6"><td class="memItemLeft"><a id="a6a3e8c7ad85655c555cb6dc3825774c6" name="a6a3e8c7ad85655c555cb6dc3825774c6"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Cosc_D</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a6a3e8c7ad85655c555cb6dc3825774c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \frac{\mathrm{d}}{\mathrm{d}x} \frac{1-\cos x}{x} \) <br /></td></tr>
-<tr class="separator:a6a3e8c7ad85655c555cb6dc3825774c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac10d1d52ae3cd16ef20171553d117b5b" id="r_ac10d1d52ae3cd16ef20171553d117b5b"><td class="memItemLeft" align="right" valign="top"><a id="ac10d1d52ae3cd16ef20171553d117b5b" name="ac10d1d52ae3cd16ef20171553d117b5b"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Cosc_DD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:ac10d1d52ae3cd16ef20171553d117b5b" id="r_ac10d1d52ae3cd16ef20171553d117b5b"><td class="memItemLeft"><a id="ac10d1d52ae3cd16ef20171553d117b5b" name="ac10d1d52ae3cd16ef20171553d117b5b"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Cosc_DD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:ac10d1d52ae3cd16ef20171553d117b5b"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^2 \frac{1-\cos x}{x} \) <br /></td></tr>
-<tr class="separator:ac10d1d52ae3cd16ef20171553d117b5b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae6868bffc32e5a0425f93e65c41bc6de" id="r_ae6868bffc32e5a0425f93e65c41bc6de"><td class="memItemLeft" align="right" valign="top"><a id="ae6868bffc32e5a0425f93e65c41bc6de" name="ae6868bffc32e5a0425f93e65c41bc6de"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Cosc_DDD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:ae6868bffc32e5a0425f93e65c41bc6de" id="r_ae6868bffc32e5a0425f93e65c41bc6de"><td class="memItemLeft"><a id="ae6868bffc32e5a0425f93e65c41bc6de" name="ae6868bffc32e5a0425f93e65c41bc6de"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Cosc_DDD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:ae6868bffc32e5a0425f93e65c41bc6de"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^3 \frac{1-\cos x}{x} \) <br /></td></tr>
-<tr class="separator:ae6868bffc32e5a0425f93e65c41bc6de"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0bbd1b03ec89b9ed1874b35849a82e7" id="r_ac0bbd1b03ec89b9ed1874b35849a82e7"><td class="memItemLeft" align="right" valign="top"><a id="ac0bbd1b03ec89b9ed1874b35849a82e7" name="ac0bbd1b03ec89b9ed1874b35849a82e7"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Atanc</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:ac0bbd1b03ec89b9ed1874b35849a82e7" id="r_ac0bbd1b03ec89b9ed1874b35849a82e7"><td class="memItemLeft"><a id="ac0bbd1b03ec89b9ed1874b35849a82e7" name="ac0bbd1b03ec89b9ed1874b35849a82e7"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Atanc</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:ac0bbd1b03ec89b9ed1874b35849a82e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \frac{\arctan x}{x} \) <br /></td></tr>
-<tr class="separator:ac0bbd1b03ec89b9ed1874b35849a82e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a634e4fa7089193123ec9146bd8e05d2b" id="r_a634e4fa7089193123ec9146bd8e05d2b"><td class="memItemLeft" align="right" valign="top"><a id="a634e4fa7089193123ec9146bd8e05d2b" name="a634e4fa7089193123ec9146bd8e05d2b"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Atanc_D</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a634e4fa7089193123ec9146bd8e05d2b" id="r_a634e4fa7089193123ec9146bd8e05d2b"><td class="memItemLeft"><a id="a634e4fa7089193123ec9146bd8e05d2b" name="a634e4fa7089193123ec9146bd8e05d2b"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Atanc_D</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a634e4fa7089193123ec9146bd8e05d2b"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \frac{\mathrm{d}}{\mathrm{d}x} \frac{\arctan x}{x} \) <br /></td></tr>
-<tr class="separator:a634e4fa7089193123ec9146bd8e05d2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab4c21b2f3f1a20a134429dfeb129c423" id="r_ab4c21b2f3f1a20a134429dfeb129c423"><td class="memItemLeft" align="right" valign="top"><a id="ab4c21b2f3f1a20a134429dfeb129c423" name="ab4c21b2f3f1a20a134429dfeb129c423"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Atanc_DD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:ab4c21b2f3f1a20a134429dfeb129c423" id="r_ab4c21b2f3f1a20a134429dfeb129c423"><td class="memItemLeft"><a id="ab4c21b2f3f1a20a134429dfeb129c423" name="ab4c21b2f3f1a20a134429dfeb129c423"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Atanc_DD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:ab4c21b2f3f1a20a134429dfeb129c423"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^2 \frac{\arctan x}{x} \) <br /></td></tr>
-<tr class="separator:ab4c21b2f3f1a20a134429dfeb129c423"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a448a0b9a486f6b9b16d74d80d133b10d" id="r_a448a0b9a486f6b9b16d74d80d133b10d"><td class="memItemLeft" align="right" valign="top"><a id="a448a0b9a486f6b9b16d74d80d133b10d" name="a448a0b9a486f6b9b16d74d80d133b10d"></a>
-<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Atanc_DDD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
+<tr class="memitem:a448a0b9a486f6b9b16d74d80d133b10d" id="r_a448a0b9a486f6b9b16d74d80d133b10d"><td class="memItemLeft"><a id="a448a0b9a486f6b9b16d74d80d133b10d" name="a448a0b9a486f6b9b16d74d80d133b10d"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>Atanc_DDD</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x)</td></tr>
 <tr class="memdesc:a448a0b9a486f6b9b16d74d80d133b10d"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \left(\frac{\mathrm{d}}{\mathrm{d}x}\right)^3 \frac{\arctan x}{x} \) <br /></td></tr>
-<tr class="separator:a448a0b9a486f6b9b16d74d80d133b10d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeed539405134d26c4315fd644d5fa2ca" id="r_aeed539405134d26c4315fd644d5fa2ca"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeed539405134d26c4315fd644d5fa2ca">rangeSymm</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;ang)</td></tr>
-<tr class="separator:aeed539405134d26c4315fd644d5fa2ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adcb636fc9381075c0ce6750a07f15a41" id="r_adcb636fc9381075c0ce6750a07f15a41"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adcb636fc9381075c0ce6750a07f15a41">minmax3</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;vmin, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;vmax)</td></tr>
-<tr class="separator:adcb636fc9381075c0ce6750a07f15a41"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acf4b8b1e2907ced4f4097f9dc5e301c3" id="r_acf4b8b1e2907ced4f4097f9dc5e301c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf4b8b1e2907ced4f4097f9dc5e301c3">projectPointOnCircleArc</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> L, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qx, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qy)</td></tr>
-<tr class="separator:acf4b8b1e2907ced4f4097f9dc5e301c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8829b54b63a6e1880f15ccdfe57c2ecb" id="r_a8829b54b63a6e1880f15ccdfe57c2ecb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8829b54b63a6e1880f15ccdfe57c2ecb">projectPointOnCircle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qx, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qy)</td></tr>
-<tr class="separator:a8829b54b63a6e1880f15ccdfe57c2ecb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a787008f61e79e40319f40bdc503f3136" id="r_a787008f61e79e40319f40bdc503f3136"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a787008f61e79e40319f40bdc503f3136">pointInsideCircle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qx, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qy)</td></tr>
-<tr class="separator:a787008f61e79e40319f40bdc503f3136"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc7909dc5a149d8e0dae4803bde69181" id="r_acc7909dc5a149d8e0dae4803bde69181"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acc7909dc5a149d8e0dae4803bde69181">solveLinearQuadratic</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> A, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> B, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> C, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y[])</td></tr>
-<tr class="separator:acc7909dc5a149d8e0dae4803bde69181"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a855ee5c1c9df026c584b075c06e912a7" id="r_a855ee5c1c9df026c584b075c06e912a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a855ee5c1c9df026c584b075c06e912a7">solveLinearQuadratic2</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> A, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> B, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> C, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y[])</td></tr>
-<tr class="separator:a855ee5c1c9df026c584b075c06e912a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15914a4c8282b0bbb83be49894cc19b1" id="r_a15914a4c8282b0bbb83be49894cc19b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a15914a4c8282b0bbb83be49894cc19b1">intersectCircleCircle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> kappa1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> kappa2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s2[])</td></tr>
-<tr class="separator:a15914a4c8282b0bbb83be49894cc19b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3c5023a04f337642bc61cb95c51915f" id="r_ad3c5023a04f337642bc61cb95c51915f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ad3c5023a04f337642bc61cb95c51915f">is_counter_clockwise</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P2[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P3[])</td></tr>
-<tr class="separator:ad3c5023a04f337642bc61cb95c51915f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8d51c016d161587c62d437f0658347bf" id="r_a8d51c016d161587c62d437f0658347bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a8d51c016d161587c62d437f0658347bf">is_point_in_triangle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const point[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P2[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P3[])</td></tr>
-<tr class="separator:a8d51c016d161587c62d437f0658347bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0b57f7d3aaa6fabd7365d0243916093c" id="r_a0b57f7d3aaa6fabd7365d0243916093c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0b57f7d3aaa6fabd7365d0243916093c">xy_to_guess_angle</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> npts, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_min[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_max[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> omega[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> len[])</td></tr>
-<tr class="separator:a0b57f7d3aaa6fabd7365d0243916093c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a028ecad888dac69baac0ef07e6bc989f" id="r_a028ecad888dac69baac0ef07e6bc989f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a028ecad888dac69baac0ef07e6bc989f">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a> const &amp;bi)</td></tr>
-<tr class="separator:a028ecad888dac69baac0ef07e6bc989f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acf1b67436dcfd317d727e6dd533fbf01" id="r_acf1b67436dcfd317d727e6dd533fbf01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#acf1b67436dcfd317d727e6dd533fbf01">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a> const &amp;bi)</td></tr>
-<tr class="separator:acf1b67436dcfd317d727e6dd533fbf01"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a09c6902679bf42232c97730af303f113" id="r_a09c6902679bf42232c97730af303f113"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a09c6902679bf42232c97730af303f113">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a> const &amp;c)</td></tr>
-<tr class="separator:a09c6902679bf42232c97730af303f113"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa03b8e6dd717cd7929d4e1e83e0afb4a" id="r_aa03b8e6dd717cd7929d4e1e83e0afb4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aa03b8e6dd717cd7929d4e1e83e0afb4a">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_poly_line.html">PolyLine</a> const &amp;P)</td></tr>
-<tr class="separator:aa03b8e6dd717cd7929d4e1e83e0afb4a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa4d726581860098805a3ac6204a5472" id="r_aaa4d726581860098805a3ac6204a5472"><td class="memItemLeft" align="right" valign="top"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aaa4d726581860098805a3ac6204a5472">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;t)</td></tr>
-<tr class="separator:aaa4d726581860098805a3ac6204a5472"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeed539405134d26c4315fd644d5fa2ca" id="r_aeed539405134d26c4315fd644d5fa2ca"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aeed539405134d26c4315fd644d5fa2ca">rangeSymm</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;ang)</td></tr>
+<tr class="memitem:adcb636fc9381075c0ce6750a07f15a41" id="r_adcb636fc9381075c0ce6750a07f15a41"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#adcb636fc9381075c0ce6750a07f15a41">minmax3</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;vmin, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;vmax)</td></tr>
+<tr class="memitem:acf4b8b1e2907ced4f4097f9dc5e301c3" id="r_acf4b8b1e2907ced4f4097f9dc5e301c3"><td class="memItemLeft"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#acf4b8b1e2907ced4f4097f9dc5e301c3">projectPointOnCircleArc</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> L, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qx, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qy)</td></tr>
+<tr class="memitem:a8829b54b63a6e1880f15ccdfe57c2ecb" id="r_a8829b54b63a6e1880f15ccdfe57c2ecb"><td class="memItemLeft"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8829b54b63a6e1880f15ccdfe57c2ecb">projectPointOnCircle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qx, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qy)</td></tr>
+<tr class="memitem:a787008f61e79e40319f40bdc503f3136" id="r_a787008f61e79e40319f40bdc503f3136"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#a787008f61e79e40319f40bdc503f3136">pointInsideCircle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> k, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qx, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> qy)</td></tr>
+<tr class="memitem:acc7909dc5a149d8e0dae4803bde69181" id="r_acc7909dc5a149d8e0dae4803bde69181"><td class="memItemLeft"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#acc7909dc5a149d8e0dae4803bde69181">solveLinearQuadratic</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> A, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> B, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> C, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> a, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> b, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y[])</td></tr>
+<tr class="memitem:a855ee5c1c9df026c584b075c06e912a7" id="r_a855ee5c1c9df026c584b075c06e912a7"><td class="memItemLeft"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a855ee5c1c9df026c584b075c06e912a7">solveLinearQuadratic2</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> A, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> B, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> C, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y[])</td></tr>
+<tr class="memitem:a15914a4c8282b0bbb83be49894cc19b1" id="r_a15914a4c8282b0bbb83be49894cc19b1"><td class="memItemLeft"><a id="a15914a4c8282b0bbb83be49894cc19b1" name="a15914a4c8282b0bbb83be49894cc19b1"></a>
+<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><b>intersectCircleCircle</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> kappa1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> kappa2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s2[])</td></tr>
+<tr class="memitem:aff1af67f3f1e7ef38b6d81206e810762" id="r_aff1af67f3f1e7ef38b6d81206e810762"><td class="memItemLeft"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#aff1af67f3f1e7ef38b6d81206e810762">intersectCircleCircle_unreduced</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> kappa1, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> kappa2, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s2[])</td></tr>
+<tr class="memitem:ad3c5023a04f337642bc61cb95c51915f" id="r_ad3c5023a04f337642bc61cb95c51915f"><td class="memItemLeft"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3c5023a04f337642bc61cb95c51915f">is_counter_clockwise</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P2[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P3[])</td></tr>
+<tr class="memitem:a8d51c016d161587c62d437f0658347bf" id="r_a8d51c016d161587c62d437f0658347bf"><td class="memItemLeft"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8d51c016d161587c62d437f0658347bf">is_point_in_triangle</a> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const point[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P1[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P2[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const P3[])</td></tr>
+<tr class="memitem:a0b57f7d3aaa6fabd7365d0243916093c" id="r_a0b57f7d3aaa6fabd7365d0243916093c"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a0b57f7d3aaa6fabd7365d0243916093c">xy_to_guess_angle</a> (<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> npts, <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_min[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> theta_max[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> omega[], <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> len[])</td></tr>
+<tr class="memitem:a3cbeaec856ca3eb617083863719f2ab4" id="r_a3cbeaec856ca3eb617083863719f2ab4"><td class="memItemLeft"><a id="a3cbeaec856ca3eb617083863719f2ab4" name="a3cbeaec856ca3eb617083863719f2ab4"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (theta)</td></tr>
+<tr class="memitem:abc1dfc87e509809000de21d99ee9b395" id="r_abc1dfc87e509809000de21d99ee9b395"><td class="memItemLeft"><a id="abc1dfc87e509809000de21d99ee9b395" name="abc1dfc87e509809000de21d99ee9b395"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (kappa)</td></tr>
+<tr class="memitem:ad8ca92d6bb74a4ef553451ad083f331f" id="r_ad8ca92d6bb74a4ef553451ad083f331f"><td class="memItemLeft"><a id="ad8ca92d6bb74a4ef553451ad083f331f" name="ad8ca92d6bb74a4ef553451ad083f331f"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (tx)</td></tr>
+<tr class="memitem:ad23ef68ec077ddd55a9f3cdd03cd4f80" id="r_ad23ef68ec077ddd55a9f3cdd03cd4f80"><td class="memItemLeft"><a id="ad23ef68ec077ddd55a9f3cdd03cd4f80" name="ad23ef68ec077ddd55a9f3cdd03cd4f80"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (ty)</td></tr>
+<tr class="memitem:aa1c45d35af5ad64aece0fd6b25528872" id="r_aa1c45d35af5ad64aece0fd6b25528872"><td class="memItemLeft"><a id="aa1c45d35af5ad64aece0fd6b25528872" name="aa1c45d35af5ad64aece0fd6b25528872"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (nx_ISO)</td></tr>
+<tr class="memitem:adef7d967bbedee448c6285de5dc7e4b3" id="r_adef7d967bbedee448c6285de5dc7e4b3"><td class="memItemLeft"><a id="adef7d967bbedee448c6285de5dc7e4b3" name="adef7d967bbedee448c6285de5dc7e4b3"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (ny_ISO)</td></tr>
+<tr class="memitem:a25b57c4bc7db23195c3e4b8382237ec6" id="r_a25b57c4bc7db23195c3e4b8382237ec6"><td class="memItemLeft"><a id="a25b57c4bc7db23195c3e4b8382237ec6" name="a25b57c4bc7db23195c3e4b8382237ec6"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (nx_SAE)</td></tr>
+<tr class="memitem:abd1679effffa908bb141fa2c13cee589" id="r_abd1679effffa908bb141fa2c13cee589"><td class="memItemLeft"><a id="abd1679effffa908bb141fa2c13cee589" name="abd1679effffa908bb141fa2c13cee589"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (ny_SAE)</td></tr>
+<tr class="memitem:a7cfa70d484d7bf036a9a9450d9301fe9" id="r_a7cfa70d484d7bf036a9a9450d9301fe9"><td class="memItemLeft"><a id="a7cfa70d484d7bf036a9a9450d9301fe9" name="a7cfa70d484d7bf036a9a9450d9301fe9"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (X)</td></tr>
+<tr class="memitem:a3b69eb4639a9fa779a23aa70c1949286" id="r_a3b69eb4639a9fa779a23aa70c1949286"><td class="memItemLeft"><a id="a3b69eb4639a9fa779a23aa70c1949286" name="a3b69eb4639a9fa779a23aa70c1949286"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD</b> (Y)</td></tr>
+<tr class="memitem:a394483cc70aaf3a68de4a9502f15bb20" id="r_a394483cc70aaf3a68de4a9502f15bb20"><td class="memItemLeft"><a id="a394483cc70aaf3a68de4a9502f15bb20" name="a394483cc70aaf3a68de4a9502f15bb20"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD2</b> (X_ISO)</td></tr>
+<tr class="memitem:af06aec35cc04e8d2bda3a1c78c578b3c" id="r_af06aec35cc04e8d2bda3a1c78c578b3c"><td class="memItemLeft"><a id="af06aec35cc04e8d2bda3a1c78c578b3c" name="af06aec35cc04e8d2bda3a1c78c578b3c"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD2</b> (Y_ISO)</td></tr>
+<tr class="memitem:adb82fa05baf3466d5a29c2828287be2c" id="r_adb82fa05baf3466d5a29c2828287be2c"><td class="memItemLeft"><a id="adb82fa05baf3466d5a29c2828287be2c" name="adb82fa05baf3466d5a29c2828287be2c"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD2</b> (X_SAE)</td></tr>
+<tr class="memitem:a8d0b01d91ce2da62b6236b4f60af9124" id="r_a8d0b01d91ce2da62b6236b4f60af9124"><td class="memItemLeft"><a id="a8d0b01d91ce2da62b6236b4f60af9124" name="a8d0b01d91ce2da62b6236b4f60af9124"></a>
+&#160;</td><td class="memItemRight"><b>MAP_AUTODIFF_TO_METHOD2</b> (Y_SAE)</td></tr>
+<tr class="memitem:a96b7fc2853ca6de16269e745bd03f832" id="r_a96b7fc2853ca6de16269e745bd03f832"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a96b7fc2853ca6de16269e745bd03f832">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a> const &amp;bi)</td></tr>
+<tr class="memitem:af3ac8992d890d1f259ec5c82a4bbae1b" id="r_af3ac8992d890d1f259ec5c82a4bbae1b"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#af3ac8992d890d1f259ec5c82a4bbae1b">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a> const &amp;CL)</td></tr>
+<tr class="memitem:aaaf9f4e1738b9b6012a08f36332cda3c" id="r_aaaf9f4e1738b9b6012a08f36332cda3c"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aaaf9f4e1738b9b6012a08f36332cda3c">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a> const &amp;bi)</td></tr>
+<tr class="memitem:ac60872d0a837db4b7727f2f2bf5d8ca0" id="r_ac60872d0a837db4b7727f2f2bf5d8ca0"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#ac60872d0a837db4b7727f2f2bf5d8ca0">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a> const &amp;c)</td></tr>
+<tr class="memitem:a8ceaffbd9291c68e288db3ee6b80f0ee" id="r_a8ceaffbd9291c68e288db3ee6b80f0ee"><td class="memItemLeft"><a id="a8ceaffbd9291c68e288db3ee6b80f0ee" name="a8ceaffbd9291c68e288db3ee6b80f0ee"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>power2</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const a)</td></tr>
+<tr class="memitem:ae115d4b6453839209d1180d865c99ba2" id="r_ae115d4b6453839209d1180d865c99ba2"><td class="memItemLeft"><a id="ae115d4b6453839209d1180d865c99ba2" name="ae115d4b6453839209d1180d865c99ba2"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>power3</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const a)</td></tr>
+<tr class="memitem:a781466c93c10b9720d27028c86d0f5a6" id="r_a781466c93c10b9720d27028c86d0f5a6"><td class="memItemLeft"><a id="a781466c93c10b9720d27028c86d0f5a6" name="a781466c93c10b9720d27028c86d0f5a6"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>power4</b> (<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const a)</td></tr>
+<tr class="memitem:a118657e3d3c22e5502eec5bdd52b6824" id="r_a118657e3d3c22e5502eec5bdd52b6824"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a118657e3d3c22e5502eec5bdd52b6824">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a> const &amp;CL)</td></tr>
+<tr class="memitem:a4eb70e4f0b6d4c0076242cc3e0d7e393" id="r_a4eb70e4f0b6d4c0076242cc3e0d7e393"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a4eb70e4f0b6d4c0076242cc3e0d7e393">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a> const &amp;c)</td></tr>
+<tr class="memitem:a028ecad888dac69baac0ef07e6bc989f" id="r_a028ecad888dac69baac0ef07e6bc989f"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a028ecad888dac69baac0ef07e6bc989f">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a> const &amp;bi)</td></tr>
+<tr class="memitem:acf1b67436dcfd317d727e6dd533fbf01" id="r_acf1b67436dcfd317d727e6dd533fbf01"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#acf1b67436dcfd317d727e6dd533fbf01">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a> const &amp;bi)</td></tr>
+<tr class="memitem:a09c6902679bf42232c97730af303f113" id="r_a09c6902679bf42232c97730af303f113"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a09c6902679bf42232c97730af303f113">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a> const &amp;c)</td></tr>
+<tr class="memitem:aa03b8e6dd717cd7929d4e1e83e0afb4a" id="r_aa03b8e6dd717cd7929d4e1e83e0afb4a"><td class="memItemLeft"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#aa03b8e6dd717cd7929d4e1e83e0afb4a">operator&lt;&lt;</a> (<a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_poly_line.html">PolyLine</a> const &amp;P)</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-var-members" class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:abe909790b64e177de91fa5d114eebf3e" id="r_abe909790b64e177de91fa5d114eebf3e"><td class="memItemLeft">constexpr <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#abe909790b64e177de91fa5d114eebf3e">TOL_ANGLE</a> = GLIB2_TOL_ANGLE</td></tr>
+<tr class="memitem:ab7ae60f08d4dcaa2b289bdd7bb3dc4ee" id="r_ab7ae60f08d4dcaa2b289bdd7bb3dc4ee"><td class="memItemLeft"><a id="ab7ae60f08d4dcaa2b289bdd7bb3dc4ee" name="ab7ae60f08d4dcaa2b289bdd7bb3dc4ee"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const&#160;</td><td class="memItemRight"><b>m_1_sqrt_pi</b> { 0.564189583547756286948079451561 }</td></tr>
+<tr class="memdesc:ab7ae60f08d4dcaa2b289bdd7bb3dc4ee"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( 1/\sqrt{\pi} \) <br /></td></tr>
+<tr class="memitem:a87e08bc343d60eadd2938d68ebc1f61b" id="r_a87e08bc343d60eadd2938d68ebc1f61b"><td class="memItemLeft"><a id="a87e08bc343d60eadd2938d68ebc1f61b" name="a87e08bc343d60eadd2938d68ebc1f61b"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const&#160;</td><td class="memItemRight"><b>machepsi</b> { Utils::machine_eps&lt;<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&gt;() }</td></tr>
+<tr class="memdesc:a87e08bc343d60eadd2938d68ebc1f61b"><td class="mdescLeft">&#160;</td><td class="mdescRight">machine espilon \( \varepsilon \) <br /></td></tr>
+<tr class="memitem:a22dc08fd48bd175798c0120ad68126f6" id="r_a22dc08fd48bd175798c0120ad68126f6"><td class="memItemLeft"><a id="a22dc08fd48bd175798c0120ad68126f6" name="a22dc08fd48bd175798c0120ad68126f6"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const&#160;</td><td class="memItemRight"><b>machepsi10</b> { 10 * <a class="el" href="#a87e08bc343d60eadd2938d68ebc1f61b">machepsi</a> }</td></tr>
+<tr class="memdesc:a22dc08fd48bd175798c0120ad68126f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( 10\varepsilon \) <br /></td></tr>
+<tr class="memitem:a83d7ce40a3e4a860b91dd8df81408892" id="r_a83d7ce40a3e4a860b91dd8df81408892"><td class="memItemLeft"><a id="a83d7ce40a3e4a860b91dd8df81408892" name="a83d7ce40a3e4a860b91dd8df81408892"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const&#160;</td><td class="memItemRight"><b>machepsi100</b> { 100 * <a class="el" href="#a87e08bc343d60eadd2938d68ebc1f61b">machepsi</a> }</td></tr>
+<tr class="memdesc:a83d7ce40a3e4a860b91dd8df81408892"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( 100\varepsilon \) <br /></td></tr>
+<tr class="memitem:a4e46ee577d28382a45d279842036eb86" id="r_a4e46ee577d28382a45d279842036eb86"><td class="memItemLeft"><a id="a4e46ee577d28382a45d279842036eb86" name="a4e46ee577d28382a45d279842036eb86"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const&#160;</td><td class="memItemRight"><b>machepsi1000</b> { 1000 * <a class="el" href="#a87e08bc343d60eadd2938d68ebc1f61b">machepsi</a> }</td></tr>
+<tr class="memdesc:a4e46ee577d28382a45d279842036eb86"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( 1000\varepsilon \) <br /></td></tr>
+<tr class="memitem:ae2356d66f8dc864eddfdd3ad1db95266" id="r_ae2356d66f8dc864eddfdd3ad1db95266"><td class="memItemLeft"><a id="ae2356d66f8dc864eddfdd3ad1db95266" name="ae2356d66f8dc864eddfdd3ad1db95266"></a>
+<a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const&#160;</td><td class="memItemRight"><b>sqrtMachepsi</b> { sqrt( <a class="el" href="#a87e08bc343d60eadd2938d68ebc1f61b">machepsi</a> ) }</td></tr>
+<tr class="memdesc:ae2356d66f8dc864eddfdd3ad1db95266"><td class="mdescLeft">&#160;</td><td class="mdescRight">\( \sqrt{\varepsilon} \) <br /></td></tr>
+<tr class="memitem:a05bb4344e0f2418b6dad387247986617" id="r_a05bb4344e0f2418b6dad387247986617"><td class="memItemLeft"><a id="a05bb4344e0f2418b6dad387247986617" name="a05bb4344e0f2418b6dad387247986617"></a>
+bool&#160;</td><td class="memItemRight"><b>intersect_with_AABBtree</b> { true }</td></tr>
+<tr class="memitem:ac8ca414adfc12c8bc2862291b1d5f96c" id="r_ac8ca414adfc12c8bc2862291b1d5f96c"><td class="memItemLeft"><a id="ac8ca414adfc12c8bc2862291b1d5f96c" name="ac8ca414adfc12c8bc2862291b1d5f96c"></a>
+<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> const&#160;</td><td class="memItemRight"><b>G2LIB_AABB_CUT</b> { 8 }</td></tr>
+<tr class="memitem:a7330551688fa765ac07a5b28b5bb15de" id="r_a7330551688fa765ac07a5b28b5bb15de"><td class="memItemLeft"><a id="a7330551688fa765ac07a5b28b5bb15de" name="a7330551688fa765ac07a5b28b5bb15de"></a>
+<a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> const&#160;</td><td class="memItemRight"><b>G2LIB_AABB_MIN_NODES</b> { 3 }</td></tr>
+<tr class="memitem:ab75aba7c9994da621815e9d829bd2c84" id="r_ab75aba7c9994da621815e9d829bd2c84"><td class="memItemLeft"><a id="ab75aba7c9994da621815e9d829bd2c84" name="ab75aba7c9994da621815e9d829bd2c84"></a>
+bool&#160;</td><td class="memItemRight"><b>use_ISO</b> = true</td></tr>
+<tr class="memitem:a9a0330cd0e8bd6edf0594463976f4716" id="r_a9a0330cd0e8bd6edf0594463976f4716"><td class="memItemLeft"><a id="a9a0330cd0e8bd6edf0594463976f4716" name="a9a0330cd0e8bd6edf0594463976f4716"></a>
+constexpr bool&#160;</td><td class="memItemRight"><b>VERBOSE</b> { true }</td></tr>
+<tr class="memitem:a3e56c9dae988c1fd5ce2c014cd32cf0d" id="r_a3e56c9dae988c1fd5ce2c014cd32cf0d"><td class="memItemLeft"><a id="a3e56c9dae988c1fd5ce2c014cd32cf0d" name="a3e56c9dae988c1fd5ce2c014cd32cf0d"></a>
+constexpr <a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><b>SOLVER_TOLERANCE</b> { 1.0e-9 }</td></tr>
+<tr class="memitem:a59bf9d3bc9ed114e6134ccc3e8ef0c2d" id="r_a59bf9d3bc9ed114e6134ccc3e8ef0c2d"><td class="memItemLeft"><a id="a59bf9d3bc9ed114e6134ccc3e8ef0c2d" name="a59bf9d3bc9ed114e6134ccc3e8ef0c2d"></a>
+constexpr <a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><b>MAX_ITERATIONS</b> { 100 }</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>file: BBox.cc</p>
-<p>file: Biarc.cc</p>
-<p>file: BaseCurve.hh</p>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>file: BaseCurve.hh</p>
 <p>file: <a class="el" href="_b_box_8hxx_source.html">BBox.hxx</a></p>
 <p>file: <a class="el" href="_biarc_8hxx_source.html">Biarc.hxx</a></p>
 <p>file: BiarcList.hh</p>
 <p>file: <a class="el" href="_circle_8hxx_source.html">Circle.hxx</a></p>
 <p>file: <a class="el" href="_clothoid_8hxx_source.html">Clothoid.hxx</a></p>
 <p>file: <a class="el" href="_clothoid_list_8hxx_source.html">ClothoidList.hxx</a></p>
+<p>file: <a class="el" href="_clothoid_list___clothoid_spline_g2_8hxx_source.html">ClothoidList_ClothoidSplineG2.hxx</a></p>
+<p>file: <a class="el" href="_clothoid_list___g2solve2arc_8hxx_source.html">ClothoidList_G2solve2arc.hxx</a></p>
+<p>file: <a class="el" href="_clothoid_list___g2solve3arc_8hxx_source.html">ClothoidList_G2solve3arc.hxx</a></p>
+<p>file: <a class="el" href="_clothoid_list___g2solve_c_l_c_8hxx_source.html">ClothoidList_G2solveCLC.hxx</a></p>
 <p>file: <a class="el" href="_dubins_8hxx_source.html">Dubins.hxx</a></p>
 <p>file: <a class="el" href="_dubins3p_8hxx_source.html">Dubins3p.hxx</a></p>
 <p>file: <a class="el" href="_fresnel_8hxx_source.html">Fresnel.hxx</a></p>
-<p>file: G2lib.hh Clothoid computations routine namespace</p>
+<p>file: G2lib.hh</p>
+<p>Clothoid computations routine namespace</p>
 <div class="image">
 <img src="Art_Figure_1.png" alt="" width="60%"/>
 <div class="caption">
 ' </div></div>
 <p>file: <a class="el" href="_line_8hxx_source.html">Line.hxx</a></p>
 <p>file: <a class="el" href="_poly_line_8hxx_source.html">PolyLine.hxx</a></p>
-<p>file: <a class="el" href="_triangle2_d_8hxx_source.html">Triangle2D.hxx</a></p>
+<p>file: BBox.cc</p>
+<p>file: Biarc.cc</p>
 <p>file: Dubins.cc</p>
 <p>file: Dubins3p.cc</p>
 <p>file: Dubins3p_ellipse.cc</p>
 <p>file: Dubins3p_pattern.cc </p>
-</div><h2 class="groupheader">Typedef Documentation</h2>
-<a id="ac18621126b9485db2bc878d6a1c8b0c9" name="ac18621126b9485db2bc878d6a1c8b0c9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac18621126b9485db2bc878d6a1c8b0c9">&#9670;&#160;</a></span>CurveType</h2>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="a69e24f77fa0fde7eb9b42a5cb7920ed6" name="a69e24f77fa0fde7eb9b42a5cb7920ed6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">&#9670;&#160;</a></span>CurveType</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">G2lib::CurveType</a></td>
+          <td class="memname">using <a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">G2lib::CurveType</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">enum class</span> <a class="code hl_typedef" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a> : <a class="code hl_typedef" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> {</div>
-<div class="line">    LINE,</div>
-<div class="line">    POLYLINE,</div>
-<div class="line">    CIRCLE,</div>
-<div class="line">    BIARC,</div>
-<div class="line">    BIARC_LIST,</div>
-<div class="line">    CLOTHOID,</div>
-<div class="line">    CLOTHOID_LIST,</div>
-<div class="line">    DUBINS,</div>
-<div class="line">    DUBINS3P</div>
-<div class="line">  }</div>
-<div class="ttc" id="anamespace_g2lib_html_ac18621126b9485db2bc878d6a1c8b0c9"><div class="ttname"><a href="#ac18621126b9485db2bc878d6a1c8b0c9">G2lib::CurveType</a></div><div class="ttdeci">enum class CurveType :integer { LINE, POLYLINE, CIRCLE, BIARC, BIARC_LIST, CLOTHOID, CLOTHOID_LIST, DUBINS, DUBINS3P } CurveType</div><div class="ttdef"><b>Definition</b> Clothoids.hh:89</div></div>
-<div class="ttc" id="anamespace_g2lib_html_affd533209e1ea0ddab7324812690f0b8"><div class="ttname"><a href="#affd533209e1ea0ddab7324812690f0b8">G2lib::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">integer type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:80</div></div>
+<b>Initial value:</b><div class="fragment"><div class="line"><span class="keyword">enum class</span> <a class="code hl_typedef" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a> : <a class="code hl_typedef" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> {</div>
+<div class="line">   LINE,</div>
+<div class="line">   POLYLINE,</div>
+<div class="line">   CIRCLE,</div>
+<div class="line">   BIARC,</div>
+<div class="line">   BIARC_LIST,</div>
+<div class="line">   CLOTHOID,</div>
+<div class="line">   CLOTHOID_LIST,</div>
+<div class="line">   DUBINS,</div>
+<div class="line">   DUBINS3P</div>
+<div class="line"> }</div>
+<div class="ttc" id="anamespace_g2lib_html_a69e24f77fa0fde7eb9b42a5cb7920ed6"><div class="ttname"><a href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">G2lib::CurveType</a></div><div class="ttdeci">enum class CurveType :integer { LINE, POLYLINE, CIRCLE, BIARC, BIARC_LIST, CLOTHOID, CLOTHOID_LIST, DUBINS, DUBINS3P } CurveType</div><div class="ttdef"><b>Definition</b> Clothoids.hh:126</div></div>
+<div class="ttc" id="anamespace_g2lib_html_affd533209e1ea0ddab7324812690f0b8"><div class="ttname"><a href="#affd533209e1ea0ddab7324812690f0b8">G2lib::integer</a></div><div class="ttdeci">int integer</div><div class="ttdoc">integer type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:110</div></div>
 </div><!-- fragment --><p>Enumeration type for curve type </p>
 
 </div>
 </div>
-<a id="a2e15ce04198fc9325ba496d4e079df3b" name="a2e15ce04198fc9325ba496d4e079df3b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2e15ce04198fc9325ba496d4e079df3b">&#9670;&#160;</a></span>Dubins3pBuildType</h2>
+<a id="aa08025647d90db65d7b449c8b6400a41" name="aa08025647d90db65d7b449c8b6400a41"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa08025647d90db65d7b449c8b6400a41">&#9670;&#160;</a></span>Dubins3pBuildType</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#a2e15ce04198fc9325ba496d4e079df3b">G2lib::Dubins3pBuildType</a></td>
+          <td class="memname">using <a class="el" href="#aa08025647d90db65d7b449c8b6400a41">G2lib::Dubins3pBuildType</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">enum class</span> <a class="code hl_typedef" href="#a2e15ce04198fc9325ba496d4e079df3b">Dubins3pBuildType</a> : <a class="code hl_typedef" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> {</div>
-<div class="line">    SAMPLE_ONE_DEGREE,</div>
-<div class="line">    PATTERN_SEARCH,</div>
-<div class="line">    PATTERN_TRICHOTOMY,</div>
-<div class="line">    PATTERN_SEARCH_WITH_ALGO748,</div>
-<div class="line">    PATTERN_TRICHOTOMY_WITH_ALGO748,</div>
-<div class="line">    ELLIPSE,</div>
-<div class="line">    POLYNOMIAL_SYSTEM</div>
-<div class="line">  }</div>
-<div class="ttc" id="anamespace_g2lib_html_a2e15ce04198fc9325ba496d4e079df3b"><div class="ttname"><a href="#a2e15ce04198fc9325ba496d4e079df3b">G2lib::Dubins3pBuildType</a></div><div class="ttdeci">enum class Dubins3pBuildType :integer { SAMPLE_ONE_DEGREE, PATTERN_SEARCH, PATTERN_TRICHOTOMY, PATTERN_SEARCH_WITH_ALGO748, PATTERN_TRICHOTOMY_WITH_ALGO748, ELLIPSE, POLYNOMIAL_SYSTEM } Dubins3pBuildType</div><div class="ttdef"><b>Definition</b> Dubins3p.hxx:59</div></div>
+<b>Initial value:</b><div class="fragment"><div class="line"><span class="keyword">enum class</span> <a class="code hl_typedef" href="#aa08025647d90db65d7b449c8b6400a41">Dubins3pBuildType</a> : <a class="code hl_typedef" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> {</div>
+<div class="line">   SAMPLE_ONE_DEGREE,</div>
+<div class="line">   PATTERN_SEARCH,</div>
+<div class="line">   PATTERN_TRICHOTOMY,</div>
+<div class="line">   PATTERN_SEARCH_WITH_ALGO_BRACKET,</div>
+<div class="line">   PATTERN_TRICHOTOMY_WITH_ALGO_BRACKET,</div>
+<div class="line">   ELLIPSE,</div>
+<div class="line">   POLYNOMIAL_SYSTEM</div>
+<div class="line"> }</div>
+<div class="ttc" id="anamespace_g2lib_html_aa08025647d90db65d7b449c8b6400a41"><div class="ttname"><a href="#aa08025647d90db65d7b449c8b6400a41">G2lib::Dubins3pBuildType</a></div><div class="ttdeci">enum class Dubins3pBuildType :integer { SAMPLE_ONE_DEGREE, PATTERN_SEARCH, PATTERN_TRICHOTOMY, PATTERN_SEARCH_WITH_ALGO_BRACKET, PATTERN_TRICHOTOMY_WITH_ALGO_BRACKET, ELLIPSE, POLYNOMIAL_SYSTEM } Dubins3pBuildType</div><div class="ttdef"><b>Definition</b> Dubins3p.hxx:60</div></div>
 </div><!-- fragment --><p>Type of <a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a> for three points construction algorithm</p>
 <ul>
 <li>SAMPLE_ONE_DEGREE search solution by sampling a fixed angles</li>
 <li>PATTERN_SEARCH search solution by using pattern search</li>
 <li>PATTERN_TRICHOTOMY search solution by using pattern search based on tricotomy</li>
-<li>PATTERN_SEARCH_WITH_ALGO748 search solution by using pattern search and refinement using ALGO748</li>
-<li>PATTERN_TRICHOTOMY_WITH_ALGO748 search solution by using pattern search with tricotomy and refinement using ALGO748</li>
+<li>PATTERN_SEARCH_WITH_ALGO_BRACKET search solution by using pattern search and refinement using ALGO_BRACKET</li>
+<li>PATTERN_TRICHOTOMY_WITH_ALGO_BRACKET search solution by using pattern search with tricotomy and refinement using ALGO_BRACKET</li>
 <li>ELLIPSE search solution by using ellipse geometric construction</li>
 <li>POLYNOMIAL_SYSTEM search solution by solving polinomial system </li>
 </ul>
 
 </div>
 </div>
-<a id="aa8734fcd1e1418071dbcf2e187947ec9" name="aa8734fcd1e1418071dbcf2e187947ec9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa8734fcd1e1418071dbcf2e187947ec9">&#9670;&#160;</a></span>DubinsType</h2>
+<a id="a95969859ef740b8a67c9c2b9bbef72a2" name="a95969859ef740b8a67c9c2b9bbef72a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95969859ef740b8a67c9c2b9bbef72a2">&#9670;&#160;</a></span>DubinsType</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">using <a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">G2lib::DubinsType</a></td>
+          <td class="memname">using <a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">G2lib::DubinsType</a> = enum class <a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> : <a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> { LSL, RSR, LSR, RSL, LRL, RLR, DUBINS_ERROR }</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Initial value:</b><div class="fragment"><div class="line"> <span class="keyword">enum class</span> <a class="code hl_typedef" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a> : <a class="code hl_typedef" href="#affd533209e1ea0ddab7324812690f0b8">integer</a></div>
-<div class="line">  { LSL, RSR, LSR, RSL, LRL, RLR, DUBINS_ERROR }</div>
-<div class="ttc" id="anamespace_g2lib_html_aa8734fcd1e1418071dbcf2e187947ec9"><div class="ttname"><a href="#aa8734fcd1e1418071dbcf2e187947ec9">G2lib::DubinsType</a></div><div class="ttdeci">enum class DubinsType :integer { LSL, RSR, LSR, RSL, LRL, RLR, DUBINS_ERROR } DubinsType</div><div class="ttdef"><b>Definition</b> Dubins.hxx:44</div></div>
-</div><!-- fragment --><p>Type of <a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a> solution</p>
+<p>Type of <a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a> solution</p>
 <ul>
 <li>LSL left-stright-left solution</li>
 <li>RSR right-stright-right solution</li>
@@ -549,9 +852,48 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<h2 class="groupheader">Function Documentation</h2>
-<a id="a24c9c37c42e5ead0f924cefa812ae0aa" name="a24c9c37c42e5ead0f924cefa812ae0aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24c9c37c42e5ead0f924cefa812ae0aa">&#9670;&#160;</a></span>build_guess_theta()</h2>
+<a id="a5e1be960345d4b900fdfecc82603a689" name="a5e1be960345d4b900fdfecc82603a689"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5e1be960345d4b900fdfecc82603a689">&#9670;&#160;</a></span>L_struct</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a5e1be960345d4b900fdfecc82603a689">G2lib::L_struct</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"><span class="keyword">struct</span></div>
+<div class="line"> {</div>
+<div class="line">   <a class="code hl_typedef" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> p[2];</div>
+<div class="line">   <a class="code hl_typedef" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> q[2];</div>
+<div class="line">   <a class="code hl_typedef" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> c;</div>
+<div class="line">   <a class="code hl_typedef" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s;</div>
+<div class="line">   <a class="code hl_typedef" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> L;</div>
+<div class="line"> }</div>
+<div class="ttc" id="anamespace_g2lib_html_ae423292c032f3d4aa336b13bf317cac9"><div class="ttname"><a href="#ae423292c032f3d4aa336b13bf317cac9">G2lib::real_type</a></div><div class="ttdeci">double real_type</div><div class="ttdoc">real type number</div><div class="ttdef"><b>Definition</b> Clothoids.hh:109</div></div>
+</div><!-- fragment --><p>Structure for line intersection </p>
+
+</div>
+</div>
+<a id="aa1de36fa3f459bbdf61a72c2150b517a" name="aa1de36fa3f459bbdf61a72c2150b517a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1de36fa3f459bbdf61a72c2150b517a">&#9670;&#160;</a></span>TargetType</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#aa1de36fa3f459bbdf61a72c2150b517a">G2lib::TargetType</a> = enum class <a class="el" href="#aa1de36fa3f459bbdf61a72c2150b517a">TargetType</a> : <a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> { P1, P2, P3, P4, P5, P6, P7, P8, P9 }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Type of Spline list to be build </p>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Function Documentation</h2>
+<a id="aded39e52f78f341e36d1ec7d46f90d83" name="aded39e52f78f341e36d1ec7d46f90d83"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aded39e52f78f341e36d1ec7d46f90d83">&#9670;&#160;</a></span>build_guess_theta()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -559,7 +901,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">bool G2lib::build_guess_theta </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>n</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -596,6 +938,9 @@ Functions</h2></td></tr>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool G2lib::collision </td>
@@ -608,6 +953,11 @@ Functions</h2></td></tr>
           <td class="paramtype"><a class="el" href="class_g2lib_1_1_base_curve.html">BaseCurve</a> const *</td>          <td class="paramname"><span class="paramname"><em>pC2</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 <p>Check curve collision</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -617,15 +967,18 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the curves collide </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the curves collide </dd></dl>
 
 </div>
 </div>
-<a id="aead6910e9881df3e527df27f52443eb2" name="aead6910e9881df3e527df27f52443eb2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aead6910e9881df3e527df27f52443eb2">&#9670;&#160;</a></span>collision_ISO()</h2>
+<a id="a950fe2c62f865e327171906b2a301e4a" name="a950fe2c62f865e327171906b2a301e4a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a950fe2c62f865e327171906b2a301e4a">&#9670;&#160;</a></span>collision_ISO()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
           <td class="memname">bool G2lib::collision_ISO </td>
@@ -635,7 +988,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -645,9 +998,14 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>&#160;)</td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel nodiscard">nodiscard</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
 <p>Check curve collision</p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -659,12 +1017,12 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the curves collide </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the curves collide </dd></dl>
 
 </div>
 </div>
-<a id="ab67b23387e5915c9c5ed036a04e61235" name="ab67b23387e5915c9c5ed036a04e61235"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab67b23387e5915c9c5ed036a04e61235">&#9670;&#160;</a></span>collision_SAE()</h2>
+<a id="a222917ec00183f5ea75e736116bdc722" name="a222917ec00183f5ea75e736116bdc722"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a222917ec00183f5ea75e736116bdc722">&#9670;&#160;</a></span>collision_SAE()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -680,7 +1038,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -690,12 +1048,12 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel nodiscard">nodiscard</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -709,7 +1067,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if the curves collide </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if the curves collide </dd></dl>
 
 </div>
 </div>
@@ -723,19 +1081,19 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a> G2lib::curve_promote </td>
+          <td class="memname"><a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a> G2lib::curve_promote </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a></td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a></td>          <td class="paramname"><span class="paramname"><em>A</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a></td>          <td class="paramname"><span class="paramname"><em>B</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a></td>          <td class="paramname"><span class="paramname"><em>B</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
+<span class="mlabels"><span class="mlabel extern">extern</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -760,42 +1118,42 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">bool G2lib::Dubins_build </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>x0</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x0</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>y0</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y0</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>theta0</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>theta0</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>x3</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x3</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>y3</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y3</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>theta3</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>theta3</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>k_max</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>k_max</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>type</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -846,7 +1204,7 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if a solution is found </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><span class="tt">true</span> if a solution is found </dd></dl>
 
 </div>
 </div>
@@ -880,8 +1238,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Compute Fresnel integrals and its derivatives</p>
 <p class="formulaDsp">
-\[
-  C(x) = \int_0^x \cos\left(\frac{\pi}{2}t^2\right) \mathrm{d}t, \qquad
+\[  C(x) = \int_0^x \cos\left(\frac{\pi}{2}t^2\right) \mathrm{d}t, \qquad
   S(x) = \int_0^x \sin\left(\frac{\pi}{2}t^2\right) \mathrm{d}t
 \]
 </p>
@@ -923,27 +1280,26 @@ Functions</h2></td></tr>
 <p><b>Purpose:</b></p>
 <p>Compute Fresnel integrals C(x) and S(x)</p>
 <p class="formulaDsp">
-\[
-  S(x) = \int_0^x \sin t^2 \,\mathrm{d} t, \qquad
+\[  S(x) = \int_0^x \sin t^2 \,\mathrm{d} t, \qquad
   C(x) = \int_0^x \cos t^2 \,\mathrm{d} t
 \]
 </p>
 <p><b>Example:</b></p>
 <table class="markdownTable">
 <tr class="markdownTableHead">
-<th class="markdownTableHeadCenter">\( x \)   </th><th class="markdownTableHeadCenter">\( C(x) \)   </th><th class="markdownTableHeadCenter">\( S(x) \)    </th></tr>
+<th class="markdownTableHeadCenter">\( x \)  </th><th class="markdownTableHeadCenter">\( C(x) \)  </th><th class="markdownTableHeadCenter">\( S(x) \)  </th></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyCenter">0.0   </td><td class="markdownTableBodyCenter">0.00000000   </td><td class="markdownTableBodyCenter">0.00000000    </td></tr>
+<td class="markdownTableBodyCenter">0.0  </td><td class="markdownTableBodyCenter">0.00000000  </td><td class="markdownTableBodyCenter">0.00000000  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyCenter">0.5   </td><td class="markdownTableBodyCenter">0.49234423   </td><td class="markdownTableBodyCenter">0.06473243    </td></tr>
+<td class="markdownTableBodyCenter">0.5  </td><td class="markdownTableBodyCenter">0.49234423  </td><td class="markdownTableBodyCenter">0.06473243  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyCenter">1.0   </td><td class="markdownTableBodyCenter">0.77989340   </td><td class="markdownTableBodyCenter">0.43825915    </td></tr>
+<td class="markdownTableBodyCenter">1.0  </td><td class="markdownTableBodyCenter">0.77989340  </td><td class="markdownTableBodyCenter">0.43825915  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyCenter">1.5   </td><td class="markdownTableBodyCenter">0.44526118   </td><td class="markdownTableBodyCenter">0.69750496    </td></tr>
+<td class="markdownTableBodyCenter">1.5  </td><td class="markdownTableBodyCenter">0.44526118  </td><td class="markdownTableBodyCenter">0.69750496  </td></tr>
 <tr class="markdownTableRowOdd">
-<td class="markdownTableBodyCenter">2.0   </td><td class="markdownTableBodyCenter">0.48825341   </td><td class="markdownTableBodyCenter">0.34341568    </td></tr>
+<td class="markdownTableBodyCenter">2.0  </td><td class="markdownTableBodyCenter">0.48825341  </td><td class="markdownTableBodyCenter">0.34341568  </td></tr>
 <tr class="markdownTableRowEven">
-<td class="markdownTableBodyCenter">2.5   </td><td class="markdownTableBodyCenter">0.45741301   </td><td class="markdownTableBodyCenter">0.61918176   </td></tr>
+<td class="markdownTableBodyCenter">2.5  </td><td class="markdownTableBodyCenter">0.45741301  </td><td class="markdownTableBodyCenter">0.61918176  </td></tr>
 </table>
 <p><b>Adapted from:</b></p>
 <ul>
@@ -951,7 +1307,7 @@ Functions</h2></td></tr>
 </ul>
 <p><b>Author:</b></p>
 <ul>
-<li><em>Venkata Sivakanth Telasula</em>, email: <a href="#" onclick="location.href='mai'+'lto:'+'siv'+'ak'+'ant'+'h.'+'tel'+'as'+'ula'+'@g'+'mai'+'l.'+'com'; return false;">sivak<span class="obfuscator">.nosp@m.</span>anth<span class="obfuscator">.nosp@m.</span>.tela<span class="obfuscator">.nosp@m.</span>sula<span class="obfuscator">.nosp@m.</span>@gmai<span class="obfuscator">.nosp@m.</span>l.co<span class="obfuscator">.nosp@m.</span>m</a>, date: August 11, 2005</li>
+<li><em>Venkata Sivakanth Telasula</em>, email: <a href="mai'+'lto:+'siv'+'ak'+'ant'+'h.'+'tel'+'as'+'ula'+'@g'+'mai'+'l.'+'com'">sivak<span class="obfuscator">.nosp@m.</span>anth<span class="obfuscator">.nosp@m.</span>.tela<span class="obfuscator">.nosp@m.</span>sula<span class="obfuscator">.nosp@m.</span>@gmai<span class="obfuscator">.nosp@m.</span>l.co<span class="obfuscator">.nosp@m.</span>m</a>, date: August 11, 2005</li>
 </ul>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
@@ -1004,8 +1360,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Compute the Fresnel integrals</p>
 <p class="formulaDsp">
-\[
-  \int_0^1 t^k \cos\left(a\frac{t^2}{2} + b t + c\right)\,\mathrm{d}t,\qquad
+\[  \int_0^1 t^k \cos\left(a\frac{t^2}{2} + b t + c\right)\,\mathrm{d}t,\qquad
   \int_0^1 t^k \sin\left(a\frac{t^2}{2} + b t + c\right)\,\mathrm{d}t
 \]
 </p>
@@ -1058,8 +1413,7 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Compute the Fresnel integrals</p>
 <p class="formulaDsp">
-\[
-  \int_0^1 t^k \cos\left(a\frac{t^2}{2} + b t + c\right)\,\mathrm{d}t,\qquad
+\[  \int_0^1 t^k \cos\left(a\frac{t^2}{2} + b t + c\right)\,\mathrm{d}t,\qquad
   \int_0^1 t^k \sin\left(a\frac{t^2}{2} + b t + c\right)\,\mathrm{d}t
 \]
 </p>
@@ -1111,8 +1465,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a19f5a247d2b7e5e7dc9cc62275c13d44" name="a19f5a247d2b7e5e7dc9cc62275c13d44"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a19f5a247d2b7e5e7dc9cc62275c13d44">&#9670;&#160;</a></span>intersect_ISO()</h2>
+<a id="a1a156d8ce9638c63bfa0f6e7ea9dcdd6" name="a1a156d8ce9638c63bfa0f6e7ea9dcdd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1a156d8ce9638c63bfa0f6e7ea9dcdd6">&#9670;&#160;</a></span>intersect_ISO()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1125,7 +1479,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1135,7 +1489,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1158,8 +1512,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a5c5114e86c4032fb5af6d83e9ddeaa75" name="a5c5114e86c4032fb5af6d83e9ddeaa75"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c5114e86c4032fb5af6d83e9ddeaa75">&#9670;&#160;</a></span>intersect_SAE()</h2>
+<a id="ada814d3bd9125da67c527042699042ce" name="ada814d3bd9125da67c527042699042ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada814d3bd9125da67c527042699042ce">&#9670;&#160;</a></span>intersect_SAE()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1175,7 +1529,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C1</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1185,7 +1539,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>offs_C2</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -1195,7 +1549,7 @@ Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1213,14 +1567,14 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a15914a4c8282b0bbb83be49894cc19b1" name="a15914a4c8282b0bbb83be49894cc19b1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15914a4c8282b0bbb83be49894cc19b1">&#9670;&#160;</a></span>intersectCircleCircle()</h2>
+<a id="aff1af67f3f1e7ef38b6d81206e810762" name="aff1af67f3f1e7ef38b6d81206e810762"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff1af67f3f1e7ef38b6d81206e810762">&#9670;&#160;</a></span>intersectCircleCircle_unreduced()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> G2lib::intersectCircleCircle </td>
+          <td class="memname"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> G2lib::intersectCircleCircle_unreduced </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>x1</em></span>, </td>
         </tr>
@@ -1271,6 +1625,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+<p>As intersectCircleCircle, but the arclengths are not reduced to [0, 2pi/|kappa|]: they are in (-pi/|kappa|, pi/|kappa|] (any real for kappa = 0) and keep full accuracy near 0, which the reduction loses for a small curvature (s = -1e-17 becomes 2pi/|kappa|, s = -0.5 rounds to it).</p>
 <p>Intersect the parametric arc</p>
 <p class="formulaDsp">
 \[ x = x_1+\frac{\sin(\kappa_1 s+\theta_1)-sin(\theta_1)}{\kappa_1} \]
@@ -1425,7 +1780,7 @@ Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -1434,7 +1789,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a60c772f9878faa1b8e2f216d5161c4e7" name="a60c772f9878faa1b8e2f216d5161c4e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a60c772f9878faa1b8e2f216d5161c4e7">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[1/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a60c772f9878faa1b8e2f216d5161c4e7">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[1/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1455,15 +1810,15 @@ Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_b_box.html">BBox</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_b_box.html">BBox</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">bb</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_b_box.html">BBox</a></code> object </td></tr>
+    <tr><td class="paramname">bb</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_b_box.html">BBox</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1472,7 +1827,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a96b7fc2853ca6de16269e745bd03f832" name="a96b7fc2853ca6de16269e745bd03f832"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96b7fc2853ca6de16269e745bd03f832">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[2/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a96b7fc2853ca6de16269e745bd03f832">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[2/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1489,11 +1844,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">bi</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a></code> object </td></tr>
+    <tr><td class="paramname">bi</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_biarc.html">Biarc</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1502,7 +1857,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="af3ac8992d890d1f259ec5c82a4bbae1b" name="af3ac8992d890d1f259ec5c82a4bbae1b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af3ac8992d890d1f259ec5c82a4bbae1b">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[3/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af3ac8992d890d1f259ec5c82a4bbae1b">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[3/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1519,11 +1874,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">CL</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a></code> object </td></tr>
+    <tr><td class="paramname">CL</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_biarc_list.html">BiarcList</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1531,8 +1886,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="afe77c618fd17032b9667694f24d8a063" name="afe77c618fd17032b9667694f24d8a063"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe77c618fd17032b9667694f24d8a063">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[4/12]</span></h2>
+<a id="aaaf9f4e1738b9b6012a08f36332cda3c" name="aaaf9f4e1738b9b6012a08f36332cda3c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaaf9f4e1738b9b6012a08f36332cda3c">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[4/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1545,15 +1900,15 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>bi</em></span>&#160;)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">c</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a></code> object </td></tr>
+    <tr><td class="paramname">bi</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_circle_arc.html">CircleArc</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1562,7 +1917,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="ac60872d0a837db4b7727f2f2bf5d8ca0" name="ac60872d0a837db4b7727f2f2bf5d8ca0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac60872d0a837db4b7727f2f2bf5d8ca0">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[5/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac60872d0a837db4b7727f2f2bf5d8ca0">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[5/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1579,11 +1934,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">c</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a></code> object </td></tr>
+    <tr><td class="paramname">c</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_curve.html">ClothoidCurve</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1592,7 +1947,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a118657e3d3c22e5502eec5bdd52b6824" name="a118657e3d3c22e5502eec5bdd52b6824"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a118657e3d3c22e5502eec5bdd52b6824">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[6/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a118657e3d3c22e5502eec5bdd52b6824">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[6/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1609,11 +1964,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">CL</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a></code> object </td></tr>
+    <tr><td class="paramname">CL</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_list.html">ClothoidList</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1622,7 +1977,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a4eb70e4f0b6d4c0076242cc3e0d7e393" name="a4eb70e4f0b6d4c0076242cc3e0d7e393"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4eb70e4f0b6d4c0076242cc3e0d7e393">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[7/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eb70e4f0b6d4c0076242cc3e0d7e393">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[7/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1639,11 +1994,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">c</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></code> object </td></tr>
+    <tr><td class="paramname">c</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_clothoid_spline_g2.html">ClothoidSplineG2</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1652,7 +2007,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a028ecad888dac69baac0ef07e6bc989f" name="a028ecad888dac69baac0ef07e6bc989f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a028ecad888dac69baac0ef07e6bc989f">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[8/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a028ecad888dac69baac0ef07e6bc989f">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[8/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1669,11 +2024,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">bi</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a></code> object </td></tr>
+    <tr><td class="paramname">bi</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_dubins.html">Dubins</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1682,7 +2037,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="acf1b67436dcfd317d727e6dd533fbf01" name="acf1b67436dcfd317d727e6dd533fbf01"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acf1b67436dcfd317d727e6dd533fbf01">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[9/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acf1b67436dcfd317d727e6dd533fbf01">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[9/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1699,11 +2054,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">bi</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a></code> object </td></tr>
+    <tr><td class="paramname">bi</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_dubins3p.html">Dubins3p</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1712,7 +2067,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="a09c6902679bf42232c97730af303f113" name="a09c6902679bf42232c97730af303f113"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a09c6902679bf42232c97730af303f113">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[10/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a09c6902679bf42232c97730af303f113">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[10/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1729,11 +2084,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">c</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a></code> object </td></tr>
+    <tr><td class="paramname">c</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_line_segment.html">LineSegment</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1742,7 +2097,7 @@ Functions</h2></td></tr>
 </div>
 </div>
 <a id="aa03b8e6dd717cd7929d4e1e83e0afb4a" name="aa03b8e6dd717cd7929d4e1e83e0afb4a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa03b8e6dd717cd7929d4e1e83e0afb4a">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[11/12]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa03b8e6dd717cd7929d4e1e83e0afb4a">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[11/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1759,41 +2114,11 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_poly_line.html" title="Class to manage a collection of straight segment.">PolyLine</a></code> object</p>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_poly_line.html" title="Class to manage a collection of straight segment.">PolyLine</a></span> object</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">P</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_poly_line.html" title="Class to manage a collection of straight segment.">PolyLine</a></code> object </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>the output stream </dd></dl>
-
-</div>
-</div>
-<a id="aaa4d726581860098805a3ac6204a5472" name="aaa4d726581860098805a3ac6204a5472"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaa4d726581860098805a3ac6204a5472">&#9670;&#160;</a></span>operator&lt;&lt;() <span class="overload">[12/12]</span></h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp; G2lib::operator&lt;&lt; </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></code> object</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">t</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></code> object </td></tr>
+    <tr><td class="paramname">P</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_poly_line.html" title="Class to manage a collection of straight segment.">PolyLine</a></span> object </td></tr>
   </table>
   </dd>
 </dl>
@@ -1848,11 +2173,11 @@ Functions</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Check if point <code>(qx,qy)</code> is inside the circle passing from <code>(x0,y0)</code> with tangent direction <code>(c0,s0)</code> and curvature <code>k</code></p>
+<p>Check if point <span class="tt">(qx,qy)</span> is inside the circle passing from <span class="tt">(x0,y0)</span> with tangent direction <span class="tt">(c0,s0)</span> and curvature <span class="tt">k</span></p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">x0</td><td>starting \(x\)-coordinate of the circle arc </td></tr>
@@ -1907,7 +2232,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Project point <code>(qx,qy)</code> to the circle passing from <code>(x0,y0)</code> with tangent direction <code>(c0,s0)</code> and curvature <code>k</code></p>
+<p>Project point <span class="tt">(qx,qy)</span> to the circle passing from <span class="tt">(x0,y0)</span> with tangent direction <span class="tt">(c0,s0)</span> and curvature <span class="tt">k</span></p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">x0</td><td>x-starting point of circle arc </td></tr>
@@ -1971,7 +2296,7 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Project point <code>(qx,qy)</code> to the circle arc passing from <code>(x0,y0)</code> with tangent direction <code>(c0,s0)</code> curvature <code>k</code> length <code>L</code></p>
+<p>Project point <span class="tt">(qx,qy)</span> to the circle arc passing from <span class="tt">(x0,y0)</span> with tangent direction <span class="tt">(c0,s0)</span> curvature <span class="tt">k</span> length <span class="tt">L</span></p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">x0</td><td>\( x \)-starting point of circle arc </td></tr>
@@ -2057,13 +2382,11 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Solve the nonlinear system</p>
 <p class="formulaDsp">
-\[
-   A x + B y = C
+\[   A x + B y = C
 \]
 </p>
    <p class="formulaDsp">
-\[
-  a x^2 + b y^2 = c
+\[  a x^2 + b y^2 = c
 \]
 </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -2118,13 +2441,11 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 <p>Solve the nonlinear system</p>
 <p class="formulaDsp">
-\[
-  A x + B y = C
+\[  A x + B y = C
 \]
 </p>
    <p class="formulaDsp">
-\[
-  x^2 + y^2 = 1
+\[  x^2 + y^2 = 1
 \]
 </p>
 <dl class="params"><dt>Parameters</dt><dd>
@@ -2141,27 +2462,27 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a7bf0f8cf43f9a557604c6ed4516de9f8" name="a7bf0f8cf43f9a557604c6ed4516de9f8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7bf0f8cf43f9a557604c6ed4516de9f8">&#9670;&#160;</a></span>string_to_Dubins3pBuildType()</h2>
+<a id="abe70a1ae0733a195e406a5f953775844" name="abe70a1ae0733a195e406a5f953775844"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe70a1ae0733a195e406a5f953775844">&#9670;&#160;</a></span>string_to_Dubins3pBuildType()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="#a2e15ce04198fc9325ba496d4e079df3b">Dubins3pBuildType</a> G2lib::string_to_Dubins3pBuildType </td>
+          <td class="memname"><a class="el" href="#aa08025647d90db65d7b449c8b6400a41">Dubins3pBuildType</a> G2lib::string_to_Dubins3pBuildType </td>
           <td>(</td>
-          <td class="paramtype">string const &amp;</td>          <td class="paramname"><span class="paramname"><em>str</em></span></td><td>)</td>
+          <td class="paramtype">string_view</td>          <td class="paramname"><span class="paramname"><em>str</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">str</td><td>name of the <code>Dubins3pBuildType</code> type </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">str</td><td>name of the <span class="tt"><a class="el" href="#aa08025647d90db65d7b449c8b6400a41">Dubins3pBuildType</a></span> type </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the <code>Dubins3pBuildType</code> enumerator </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>the <span class="tt"><a class="el" href="#aa08025647d90db65d7b449c8b6400a41">Dubins3pBuildType</a></span> enumerator </dd></dl>
 
 </div>
 </div>
@@ -2174,7 +2495,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> G2lib::to_integer </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a></td>          <td class="paramname"><span class="paramname"><em>d</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -2186,12 +2507,12 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>a number from <code>0</code> to <code>5</code> </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>a number from <span class="tt">0</span> to <span class="tt">5</span> </dd></dl>
 
 </div>
 </div>
-<a id="a3b5a717bff4e10ce2a9b52cb628f2227" name="a3b5a717bff4e10ce2a9b52cb628f2227"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b5a717bff4e10ce2a9b52cb628f2227">&#9670;&#160;</a></span>to_string() <span class="overload">[1/2]</span></h2>
+<a id="a3778306424c6ad198b741a2f060a6ab9" name="a3778306424c6ad198b741a2f060a6ab9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3778306424c6ad198b741a2f060a6ab9">&#9670;&#160;</a></span>to_string() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2200,15 +2521,15 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">string G2lib::to_string </td>
+          <td class="memname">string_view G2lib::to_string </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#ac18621126b9485db2bc878d6a1c8b0c9">CurveType</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a69e24f77fa0fde7eb9b42a5cb7920ed6">CurveType</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -2216,8 +2537,8 @@ Functions</h2></td></tr>
 
 </div>
 </div>
-<a id="a406cd2b05bc50065c0d24dc09dbc9201" name="a406cd2b05bc50065c0d24dc09dbc9201"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a406cd2b05bc50065c0d24dc09dbc9201">&#9670;&#160;</a></span>to_string() <span class="overload">[2/2]</span></h2>
+<a id="aea391cbdc5f9c17532392f18704efc68" name="aea391cbdc5f9c17532392f18704efc68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea391cbdc5f9c17532392f18704efc68">&#9670;&#160;</a></span>to_string() <span class="overload">[2/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2226,15 +2547,15 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">string G2lib::to_string </td>
+          <td class="memname">string_view G2lib::to_string </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#aa8734fcd1e1418071dbcf2e187947ec9">DubinsType</a></td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
+          <td class="paramtype"><a class="el" href="#a95969859ef740b8a67c9c2b9bbef72a2">DubinsType</a> const</td>          <td class="paramname"><span class="paramname"><em>n</em></span></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
@@ -2257,7 +2578,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="memname">void G2lib::xy_to_guess_angle </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a></td>          <td class="paramname"><span class="paramname"><em>npts</em></span>, </td>
+          <td class="paramtype"><a class="el" href="#affd533209e1ea0ddab7324812690f0b8">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>npts</em></span>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -2317,10 +2638,34 @@ Functions</h2></td></tr>
  
 </div>
 </div>
+<a name="doc-var-members" id="doc-var-members"></a><h2 id="header-doc-var-members" class="groupheader">Variable Documentation</h2>
+<a id="abe909790b64e177de91fa5d114eebf3e" name="abe909790b64e177de91fa5d114eebf3e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe909790b64e177de91fa5d114eebf3e">&#9670;&#160;</a></span>TOL_ANGLE</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::TOL_ANGLE = GLIB2_TOL_ANGLE</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Angular tolerance used to detect degenerate/aligned configurations. Override by defining the <span class="tt">GLIB2_TOL_ANGLE</span> macro before including <span class="tt"><a class="el" href="_clothoids_8hh_source.html">Clothoids.hh</a></span>. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -2329,31 +2674,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-           </div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-          <footer>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
   </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
 
-</body>
+  </footer>
+  </body>
 </html>

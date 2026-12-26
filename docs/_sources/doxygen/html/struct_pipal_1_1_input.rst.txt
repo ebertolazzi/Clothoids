@@ -1,0 +1,14 @@
+.. meta::2d1d40bb1b0853c73413b043710b1af2577ab4f919b36fbc78e2e8e702135889e7d91260fee2a67615c9f8d99ba7892f0bc2ea16f32a3290eb947155be1e62e4
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Input&lt; Real &gt; Struct Template Reference
+
+Input&lt; Real &gt; Struct Template Reference
+=============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_pipal_1_1_input.html

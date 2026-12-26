@@ -1,0 +1,14 @@
+.. meta::447719ea97f33bb45b545fe14acb535742bd2e94085cc1dc530afca6d3f9a0b31b0cf45c70a61cedaa4ee06305605760143c95007d7c28758824f9165472095a
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Direction&lt; Real &gt; Struct Template Reference
+
+Direction&lt; Real &gt; Struct Template Reference
+=================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_pipal_1_1_direction.html

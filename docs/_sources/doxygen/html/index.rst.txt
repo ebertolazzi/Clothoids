@@ -1,8 +1,8 @@
-.. meta::cb962dcf21429ca4c7e274f9c4d4007274deda2cf0f5e26068a0765cec8cfa4804348d9b57664f775e6a44764a32457bbbaa39bcb0203e49b33c20b2388d9eb3
+.. meta::0c083b0be7b054664b45d6d00aa37fc2b70f3df60e90981dafc814a10752366d0a33f29afdfe0ce70cc56d2f8daffa33c55f06633e389cafb0612dd75a35b978
 
 :orphan:
 
-.. title:: Clothoids: Main Page
+.. title:: Clothoids: Clothoids: Getting Started
 
 Clothoids
 =========
@@ -12,6 +12,7 @@ Clothoids
    :maxdepth: 2
    :hidden:
 
+   Related Pages <pages>
    Namespaces <namespaces_namespaces>
    Classes <annotated_classes>
    Files <files>

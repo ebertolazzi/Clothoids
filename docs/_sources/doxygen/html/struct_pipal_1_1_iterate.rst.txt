@@ -1,0 +1,14 @@
+.. meta::31f8e4ad1d648f0d1368fde2d8730132556607857c05c364a2fa02891315a4b228e71dae4a794a2f2eecb379a62c5e861a5e7965cc5b8ded73c9c9f3868457fe
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Iterate&lt; Real &gt; Struct Template Reference
+
+Iterate&lt; Real &gt; Struct Template Reference
+===============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: struct_pipal_1_1_iterate.html

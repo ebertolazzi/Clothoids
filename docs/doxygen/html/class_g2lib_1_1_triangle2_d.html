@@ -1,161 +1,457 @@
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clothoids: G2lib::Triangle2D Class Reference &mdash; Clothoids</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-rtd-theme-custom.css?v=76d57d84" />
 
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: G2lib::Triangle2D Class Reference &#8212; Clothoids</title>
   
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
   
-        <script src="../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-        <script src="../../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-        <script src="../../_static/copybutton.js?v=f281be69"></script>
-        <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-        <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <script src="../../_static/js/theme.js"></script>
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/class_g2lib_1_1_triangle2_d';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
-    <link rel="search" title="Search" href="../../search.html" /> 
-</head>
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="../../index.html" class="icon icon-home">
-            Clothoids
-              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
-          </a>
-              <div class="version">
-                2.0.13
-
-              </div>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul>
-<li class="toctree-l1"><a class="reference internal" href="../../README.html">Clothoids</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_func.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_type.html">Typedefs</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="functions_all.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_func_functions.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_type.html">Typedefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_rela.html">Related Symbols</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
 
-        </div>
-      </div>
-    </nav>
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
 
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">Clothoids</a>
-      </nav>
+  
+    
+  
 
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">Clothoids: G2lib::Triangle2D Class Reference</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/doxygen/html/class_g2lib_1_1_triangle2_d.rst.txt" rel="nofollow"> View page source</a>
-      </li>
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
   </ul>
-  <hr/>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: G2lib::Triangle2D Class Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="triangle2d-class-reference">
-<h1>Triangle2D Class Reference<a class="headerlink" href="#triangle2d-class-reference" title="Link to this heading"></a></h1>
+<h1>Triangle2D Class Reference<a class="headerlink" href="#triangle2d-class-reference" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Clothoids: G2lib::Triangle2D Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -183,149 +479,748 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="namespace_g2lib.html">G2lib</a></li><li class="navelem"><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></li>  </ul>
+<li class="navelem"><a href="namespace_g2lib.html">G2lib</a></li><li class="navelem"><a href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div id="doc-content">
 <div class="header">
   <div class="summary">
-<a href="#pub-methods">Public Member Functions</a> &#124;
-<a href="#friends">Friends</a> &#124;
 <a href="class_g2lib_1_1_triangle2_d-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">G2lib::Triangle2D Class Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p><code>#include &lt;<a class="el" href="_triangle2_d_8hxx_source.html">Triangle2D.hxx</a>&gt;</code></p>
+<p>Manages a triangle in 2D space for bounding box computations of clothoid curves.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_triangle2_d_8hxx_source.html">Clothoids/Triangle2D.hxx</a>&gt;</code></p>
 <table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:abe759a8801fbc52b279c5d645eaf20e5" id="r_abe759a8801fbc52b279c5d645eaf20e5"><td class="memItemLeft" align="right" valign="top"><a id="abe759a8801fbc52b279c5d645eaf20e5" name="abe759a8801fbc52b279c5d645eaf20e5"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Triangle2D</b> (<a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;t)</td></tr>
-<tr class="separator:abe759a8801fbc52b279c5d645eaf20e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afa327f410ad0463ff5fc3eade053985c" id="r_afa327f410ad0463ff5fc3eade053985c"><td class="memItemLeft" align="right" valign="top"><a id="afa327f410ad0463ff5fc3eade053985c" name="afa327f410ad0463ff5fc3eade053985c"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Triangle2D</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> icurve)</td></tr>
-<tr class="separator:afa327f410ad0463ff5fc3eade053985c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9f717e3822767b9e228318ca4bd66397" id="r_a9f717e3822767b9e228318ca4bd66397"><td class="memItemLeft" align="right" valign="top"><a id="a9f717e3822767b9e228318ca4bd66397" name="a9f717e3822767b9e228318ca4bd66397"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Triangle2D</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p1[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p2[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p3[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> icurve)</td></tr>
-<tr class="separator:a9f717e3822767b9e228318ca4bd66397"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3a66624dd419be3052f8746dc2b713bb" id="r_a3a66624dd419be3052f8746dc2b713bb"><td class="memItemLeft" align="right" valign="top"><a id="a3a66624dd419be3052f8746dc2b713bb" name="a3a66624dd419be3052f8746dc2b713bb"></a>
-<a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;&#160;</td><td class="memItemRight" valign="bottom"><b>operator=</b> (<a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;t)</td></tr>
-<tr class="separator:a3a66624dd419be3052f8746dc2b713bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a98c609fecb86b76e1f2eb463d512f840" id="r_a98c609fecb86b76e1f2eb463d512f840"><td class="memItemLeft" align="right" valign="top"><a id="a98c609fecb86b76e1f2eb463d512f840" name="a98c609fecb86b76e1f2eb463d512f840"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>build</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p1[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p2[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p3[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> icurve)</td></tr>
-<tr class="separator:a98c609fecb86b76e1f2eb463d512f840"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aed692e088caaefa887d9b000be219776" id="r_aed692e088caaefa887d9b000be219776"><td class="memItemLeft" align="right" valign="top"><a id="aed692e088caaefa887d9b000be219776" name="aed692e088caaefa887d9b000be219776"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>build</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> icurve)</td></tr>
-<tr class="separator:aed692e088caaefa887d9b000be219776"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3b07b8f6bbfd6767369040fde62ef35" id="r_ad3b07b8f6bbfd6767369040fde62ef35"><td class="memItemLeft" align="right" valign="top"><a id="ad3b07b8f6bbfd6767369040fde62ef35" name="ad3b07b8f6bbfd6767369040fde62ef35"></a>
-<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><b>Icurve</b> () const</td></tr>
-<tr class="separator:ad3b07b8f6bbfd6767369040fde62ef35"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a75db7c8ee1accfd3ffb0ef38712e6b7b" id="r_a75db7c8ee1accfd3ffb0ef38712e6b7b"><td class="memItemLeft" align="right" valign="top"><a id="a75db7c8ee1accfd3ffb0ef38712e6b7b" name="a75db7c8ee1accfd3ffb0ef38712e6b7b"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>x1</b> () const</td></tr>
-<tr class="separator:a75db7c8ee1accfd3ffb0ef38712e6b7b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80683285a017d97f3b3718f9c1a95539" id="r_a80683285a017d97f3b3718f9c1a95539"><td class="memItemLeft" align="right" valign="top"><a id="a80683285a017d97f3b3718f9c1a95539" name="a80683285a017d97f3b3718f9c1a95539"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>y1</b> () const</td></tr>
-<tr class="separator:a80683285a017d97f3b3718f9c1a95539"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7becffa8c1980bab4d2428b768daf521" id="r_a7becffa8c1980bab4d2428b768daf521"><td class="memItemLeft" align="right" valign="top"><a id="a7becffa8c1980bab4d2428b768daf521" name="a7becffa8c1980bab4d2428b768daf521"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>x2</b> () const</td></tr>
-<tr class="separator:a7becffa8c1980bab4d2428b768daf521"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8c683340bfecb803c604fdc473f914d7" id="r_a8c683340bfecb803c604fdc473f914d7"><td class="memItemLeft" align="right" valign="top"><a id="a8c683340bfecb803c604fdc473f914d7" name="a8c683340bfecb803c604fdc473f914d7"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>y2</b> () const</td></tr>
-<tr class="separator:a8c683340bfecb803c604fdc473f914d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3494480846ff5fec86076eeae037e09f" id="r_a3494480846ff5fec86076eeae037e09f"><td class="memItemLeft" align="right" valign="top"><a id="a3494480846ff5fec86076eeae037e09f" name="a3494480846ff5fec86076eeae037e09f"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>x3</b> () const</td></tr>
-<tr class="separator:a3494480846ff5fec86076eeae037e09f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a99aef0fef753412b0846a320d8d5cb5a" id="r_a99aef0fef753412b0846a320d8d5cb5a"><td class="memItemLeft" align="right" valign="top"><a id="a99aef0fef753412b0846a320d8d5cb5a" name="a99aef0fef753412b0846a320d8d5cb5a"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>y3</b> () const</td></tr>
-<tr class="separator:a99aef0fef753412b0846a320d8d5cb5a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7108ea6ba7e14dd2ad27fce4acb642b0" id="r_a7108ea6ba7e14dd2ad27fce4acb642b0"><td class="memItemLeft" align="right" valign="top"><a id="a7108ea6ba7e14dd2ad27fce4acb642b0" name="a7108ea6ba7e14dd2ad27fce4acb642b0"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>S0</b> () const</td></tr>
-<tr class="separator:a7108ea6ba7e14dd2ad27fce4acb642b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a904d3d86a46a577567dc7c20e41139df" id="r_a904d3d86a46a577567dc7c20e41139df"><td class="memItemLeft" align="right" valign="top"><a id="a904d3d86a46a577567dc7c20e41139df" name="a904d3d86a46a577567dc7c20e41139df"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>S1</b> () const</td></tr>
-<tr class="separator:a904d3d86a46a577567dc7c20e41139df"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae3813623e80087bc269e79e7af3acd99" id="r_ae3813623e80087bc269e79e7af3acd99"><td class="memItemLeft" align="right" valign="top"><a id="ae3813623e80087bc269e79e7af3acd99" name="ae3813623e80087bc269e79e7af3acd99"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>translate</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> tx, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> ty)</td></tr>
-<tr class="separator:ae3813623e80087bc269e79e7af3acd99"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad21e949f92ed3ad18774f048e85941f2" id="r_ad21e949f92ed3ad18774f048e85941f2"><td class="memItemLeft" align="right" valign="top"><a id="ad21e949f92ed3ad18774f048e85941f2" name="ad21e949f92ed3ad18774f048e85941f2"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>rotate</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> angle, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> cx, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> cy)</td></tr>
-<tr class="separator:ad21e949f92ed3ad18774f048e85941f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aca9fc621930e92ff97115ba3fdca8a7c" id="r_aca9fc621930e92ff97115ba3fdca8a7c"><td class="memItemLeft" align="right" valign="top"><a id="aca9fc621930e92ff97115ba3fdca8a7c" name="aca9fc621930e92ff97115ba3fdca8a7c"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>scale</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> sc)</td></tr>
-<tr class="separator:aca9fc621930e92ff97115ba3fdca8a7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aac6787fd7260a0956dab7c9555b826ce" id="r_aac6787fd7260a0956dab7c9555b826ce"><td class="memItemLeft" align="right" valign="top"><a id="aac6787fd7260a0956dab7c9555b826ce" name="aac6787fd7260a0956dab7c9555b826ce"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>bbox</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;xmin, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;ymin, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;xmax, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;ymax) const</td></tr>
-<tr class="separator:aac6787fd7260a0956dab7c9555b826ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2042e9e9b2919559d641f4798de0dfd8" id="r_a2042e9e9b2919559d641f4798de0dfd8"><td class="memItemLeft" align="right" valign="top"><a id="a2042e9e9b2919559d641f4798de0dfd8" name="a2042e9e9b2919559d641f4798de0dfd8"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>baricenter_x</b> () const</td></tr>
-<tr class="separator:a2042e9e9b2919559d641f4798de0dfd8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2f6879177a24f7187482bd4ce2f518fc" id="r_a2f6879177a24f7187482bd4ce2f518fc"><td class="memItemLeft" align="right" valign="top"><a id="a2f6879177a24f7187482bd4ce2f518fc" name="a2f6879177a24f7187482bd4ce2f518fc"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>baricenter_y</b> () const</td></tr>
-<tr class="separator:a2f6879177a24f7187482bd4ce2f518fc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a390301395046798f296b5f5003991f46" id="r_a390301395046798f296b5f5003991f46"><td class="memItemLeft" align="right" valign="top"><a id="a390301395046798f296b5f5003991f46" name="a390301395046798f296b5f5003991f46"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const *&#160;</td><td class="memItemRight" valign="bottom"><b>P1</b> () const</td></tr>
-<tr class="separator:a390301395046798f296b5f5003991f46"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2cbbd4c358d927e7896a0c1b61c89a88" id="r_a2cbbd4c358d927e7896a0c1b61c89a88"><td class="memItemLeft" align="right" valign="top"><a id="a2cbbd4c358d927e7896a0c1b61c89a88" name="a2cbbd4c358d927e7896a0c1b61c89a88"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const *&#160;</td><td class="memItemRight" valign="bottom"><b>P2</b> () const</td></tr>
-<tr class="separator:a2cbbd4c358d927e7896a0c1b61c89a88"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6b91aa4e946399a3dab6b4b1995e4d32" id="r_a6b91aa4e946399a3dab6b4b1995e4d32"><td class="memItemLeft" align="right" valign="top"><a id="a6b91aa4e946399a3dab6b4b1995e4d32" name="a6b91aa4e946399a3dab6b4b1995e4d32"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const *&#160;</td><td class="memItemRight" valign="bottom"><b>P3</b> () const</td></tr>
-<tr class="separator:a6b91aa4e946399a3dab6b4b1995e4d32"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35368243803de8f6c49d3de25d7c6c88" id="r_a35368243803de8f6c49d3de25d7c6c88"><td class="memItemLeft" align="right" valign="top"><a id="a35368243803de8f6c49d3de25d7c6c88" name="a35368243803de8f6c49d3de25d7c6c88"></a>
-bool&#160;</td><td class="memItemRight" valign="bottom"><b>overlap</b> (<a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;) const</td></tr>
-<tr class="separator:a35368243803de8f6c49d3de25d7c6c88"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7fbd51b5a6a6d96a603bd7579b53ba07" id="r_a7fbd51b5a6a6d96a603bd7579b53ba07"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a7fbd51b5a6a6d96a603bd7579b53ba07">is_counter_clockwise</a> () const</td></tr>
-<tr class="separator:a7fbd51b5a6a6d96a603bd7579b53ba07"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeaa605bda8c25c79121daa3cc193ddde" id="r_aeaa605bda8c25c79121daa3cc193ddde"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#aeaa605bda8c25c79121daa3cc193ddde">is_inside</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y) const</td></tr>
-<tr class="separator:aeaa605bda8c25c79121daa3cc193ddde"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a033a63cbf6126862cdbf67e3e7146aad" id="r_a033a63cbf6126862cdbf67e3e7146aad"><td class="memItemLeft" align="right" valign="top"><a id="a033a63cbf6126862cdbf67e3e7146aad" name="a033a63cbf6126862cdbf67e3e7146aad"></a>
-<a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight" valign="bottom"><b>is_inside</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const pt[2]) const</td></tr>
-<tr class="separator:a033a63cbf6126862cdbf67e3e7146aad"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a98a56b27d7aa8a52eddab103e21bdd9b" id="r_a98a56b27d7aa8a52eddab103e21bdd9b"><td class="memItemLeft" align="right" valign="top"><a id="a98a56b27d7aa8a52eddab103e21bdd9b" name="a98a56b27d7aa8a52eddab103e21bdd9b"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>dist_min</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y) const</td></tr>
-<tr class="separator:a98a56b27d7aa8a52eddab103e21bdd9b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8ec24550042e5bc89bb2e460a5f1be6f" id="r_a8ec24550042e5bc89bb2e460a5f1be6f"><td class="memItemLeft" align="right" valign="top"><a id="a8ec24550042e5bc89bb2e460a5f1be6f" name="a8ec24550042e5bc89bb2e460a5f1be6f"></a>
-<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight" valign="bottom"><b>dist_max</b> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> x, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> y) const</td></tr>
-<tr class="separator:a8ec24550042e5bc89bb2e460a5f1be6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2f37b3b7c58bbf7c344732fa0114ec17" id="r_a2f37b3b7c58bbf7c344732fa0114ec17"><td class="memItemLeft" align="right" valign="top"><a id="a2f37b3b7c58bbf7c344732fa0114ec17" name="a2f37b3b7c58bbf7c344732fa0114ec17"></a>
-string&#160;</td><td class="memItemRight" valign="bottom"><b>info</b> () const</td></tr>
-<tr class="separator:a2f37b3b7c58bbf7c344732fa0114ec17"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee1c0183873de4b13f33e804bf776af4" id="r_aee1c0183873de4b13f33e804bf776af4"><td class="memItemLeft" align="right" valign="top"><a id="aee1c0183873de4b13f33e804bf776af4" name="aee1c0183873de4b13f33e804bf776af4"></a>
-void&#160;</td><td class="memItemRight" valign="bottom"><b>info</b> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream) const</td></tr>
-<tr class="separator:aee1c0183873de4b13f33e804bf776af4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr id="pub-methods-0" class="groupHeader"><td colspan="2"><div class="groupHeader">Constructors and Destructor</div></td></tr>
+<tr class="memitem:abe759a8801fbc52b279c5d645eaf20e5" id="r_abe759a8801fbc52b279c5d645eaf20e5"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> (Triangle2D const &amp;t)</td></tr>
+<tr class="memdesc:abe759a8801fbc52b279c5d645eaf20e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Copy constructor.  <br /></td></tr>
+<tr class="memitem:a00a32f58b377acd241ce77bda50ad75a" id="r_a00a32f58b377acd241ce77bda50ad75a"><td class="memItemLeft"><a id="a00a32f58b377acd241ce77bda50ad75a" name="a00a32f58b377acd241ce77bda50ad75a"></a>
+&#160;</td><td class="memItemRight"><b>Triangle2D</b> ()</td></tr>
+<tr class="memdesc:a00a32f58b377acd241ce77bda50ad75a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. Creates a degenerate triangle at origin. <br /></td></tr>
+<tr class="memitem:a1c26f9839d625d8930699e204dcde222" id="r_a1c26f9839d625d8930699e204dcde222"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#a1c26f9839d625d8930699e204dcde222">Triangle2D</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const icurve)</td></tr>
+<tr class="memdesc:a1c26f9839d625d8930699e204dcde222"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a triangle from coordinates and curve information.  <br /></td></tr>
+<tr class="memitem:ad533722bbf9e1e4f479aa4f655c3421f" id="r_ad533722bbf9e1e4f479aa4f655c3421f"><td class="memItemLeft">&#160;</td><td class="memItemRight"><a class="el" href="#ad533722bbf9e1e4f479aa4f655c3421f">Triangle2D</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p1[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p2[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p3[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const icurve)</td></tr>
+<tr class="memdesc:ad533722bbf9e1e4f479aa4f655c3421f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Construct a triangle from point arrays and curve information.  <br /></td></tr>
+<tr class="memitem:a881e9070ac85af0bbb60bde0a7b7d541" id="r_a881e9070ac85af0bbb60bde0a7b7d541"><td class="memItemLeft"><a id="a881e9070ac85af0bbb60bde0a7b7d541" name="a881e9070ac85af0bbb60bde0a7b7d541"></a>
+&#160;</td><td class="memItemRight"><b>~Triangle2D</b> ()</td></tr>
+<tr class="memdesc:a881e9070ac85af0bbb60bde0a7b7d541"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destructor. <br /></td></tr>
+<tr id="pub-methods-1" class="groupHeader"><td colspan="2"><div class="groupHeader">Assignment Operator</div></td></tr>
+<tr class="memitem:a3a66624dd419be3052f8746dc2b713bb" id="r_a3a66624dd419be3052f8746dc2b713bb"><td class="memItemLeft"><a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a3a66624dd419be3052f8746dc2b713bb">operator=</a> (<a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;t)</td></tr>
+<tr class="memdesc:a3a66624dd419be3052f8746dc2b713bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Assignment operator.  <br /></td></tr>
+<tr id="pub-methods-2" class="groupHeader"><td colspan="2"><div class="groupHeader">Building Methods</div></td></tr>
+<tr class="memitem:a271cfe6d30561ed3de00074c4e8d7ba4" id="r_a271cfe6d30561ed3de00074c4e8d7ba4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a271cfe6d30561ed3de00074c4e8d7ba4">build</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p1[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p2[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const p3[2], <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const icurve)</td></tr>
+<tr class="memdesc:a271cfe6d30561ed3de00074c4e8d7ba4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a triangle from point arrays and curve information.  <br /></td></tr>
+<tr class="memitem:ad3e8036463d916523e553404c8ab42be" id="r_ad3e8036463d916523e553404c8ab42be"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ad3e8036463d916523e553404c8ab42be">build</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y1, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y2, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y3, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s0, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const s1, <a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const icurve)</td></tr>
+<tr class="memdesc:ad3e8036463d916523e553404c8ab42be"><td class="mdescLeft">&#160;</td><td class="mdescRight">Build a triangle from coordinates and curve information.  <br /></td></tr>
+<tr id="pub-methods-3" class="groupHeader"><td colspan="2"><div class="groupHeader">Access Methods</div></td></tr>
+<tr class="memitem:ad3b07b8f6bbfd6767369040fde62ef35" id="r_ad3b07b8f6bbfd6767369040fde62ef35"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad3b07b8f6bbfd6767369040fde62ef35">Icurve</a> () const</td></tr>
+<tr class="memdesc:ad3b07b8f6bbfd6767369040fde62ef35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the curve index.  <br /></td></tr>
+<tr class="memitem:a75db7c8ee1accfd3ffb0ef38712e6b7b" id="r_a75db7c8ee1accfd3ffb0ef38712e6b7b"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a75db7c8ee1accfd3ffb0ef38712e6b7b">x1</a> () const</td></tr>
+<tr class="memdesc:a75db7c8ee1accfd3ffb0ef38712e6b7b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the x-coordinate of the first vertex.  <br /></td></tr>
+<tr class="memitem:a80683285a017d97f3b3718f9c1a95539" id="r_a80683285a017d97f3b3718f9c1a95539"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a80683285a017d97f3b3718f9c1a95539">y1</a> () const</td></tr>
+<tr class="memdesc:a80683285a017d97f3b3718f9c1a95539"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the y-coordinate of the first vertex.  <br /></td></tr>
+<tr class="memitem:a7becffa8c1980bab4d2428b768daf521" id="r_a7becffa8c1980bab4d2428b768daf521"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7becffa8c1980bab4d2428b768daf521">x2</a> () const</td></tr>
+<tr class="memdesc:a7becffa8c1980bab4d2428b768daf521"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the x-coordinate of the second vertex.  <br /></td></tr>
+<tr class="memitem:a8c683340bfecb803c604fdc473f914d7" id="r_a8c683340bfecb803c604fdc473f914d7"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8c683340bfecb803c604fdc473f914d7">y2</a> () const</td></tr>
+<tr class="memdesc:a8c683340bfecb803c604fdc473f914d7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the y-coordinate of the second vertex.  <br /></td></tr>
+<tr class="memitem:a3494480846ff5fec86076eeae037e09f" id="r_a3494480846ff5fec86076eeae037e09f"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a3494480846ff5fec86076eeae037e09f">x3</a> () const</td></tr>
+<tr class="memdesc:a3494480846ff5fec86076eeae037e09f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the x-coordinate of the third vertex.  <br /></td></tr>
+<tr class="memitem:a99aef0fef753412b0846a320d8d5cb5a" id="r_a99aef0fef753412b0846a320d8d5cb5a"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a99aef0fef753412b0846a320d8d5cb5a">y3</a> () const</td></tr>
+<tr class="memdesc:a99aef0fef753412b0846a320d8d5cb5a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the y-coordinate of the third vertex.  <br /></td></tr>
+<tr class="memitem:a7108ea6ba7e14dd2ad27fce4acb642b0" id="r_a7108ea6ba7e14dd2ad27fce4acb642b0"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7108ea6ba7e14dd2ad27fce4acb642b0">S0</a> () const</td></tr>
+<tr class="memdesc:a7108ea6ba7e14dd2ad27fce4acb642b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the starting parameter of the curve segment.  <br /></td></tr>
+<tr class="memitem:a904d3d86a46a577567dc7c20e41139df" id="r_a904d3d86a46a577567dc7c20e41139df"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a904d3d86a46a577567dc7c20e41139df">S1</a> () const</td></tr>
+<tr class="memdesc:a904d3d86a46a577567dc7c20e41139df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the ending parameter of the curve segment.  <br /></td></tr>
+<tr class="memitem:a390301395046798f296b5f5003991f46" id="r_a390301395046798f296b5f5003991f46"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const *&#160;</td><td class="memItemRight"><a class="el" href="#a390301395046798f296b5f5003991f46">P1</a> () const</td></tr>
+<tr class="memdesc:a390301395046798f296b5f5003991f46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to the first vertex.  <br /></td></tr>
+<tr class="memitem:a2cbbd4c358d927e7896a0c1b61c89a88" id="r_a2cbbd4c358d927e7896a0c1b61c89a88"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const *&#160;</td><td class="memItemRight"><a class="el" href="#a2cbbd4c358d927e7896a0c1b61c89a88">P2</a> () const</td></tr>
+<tr class="memdesc:a2cbbd4c358d927e7896a0c1b61c89a88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to the second vertex.  <br /></td></tr>
+<tr class="memitem:a6b91aa4e946399a3dab6b4b1995e4d32" id="r_a6b91aa4e946399a3dab6b4b1995e4d32"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const *&#160;</td><td class="memItemRight"><a class="el" href="#a6b91aa4e946399a3dab6b4b1995e4d32">P3</a> () const</td></tr>
+<tr class="memdesc:a6b91aa4e946399a3dab6b4b1995e4d32"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a pointer to the third vertex.  <br /></td></tr>
+<tr id="pub-methods-4" class="groupHeader"><td colspan="2"><div class="groupHeader">Geometric Transformations</div></td></tr>
+<tr class="memitem:af0f8b190ac870263b146ce75b41bb6e5" id="r_af0f8b190ac870263b146ce75b41bb6e5"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#af0f8b190ac870263b146ce75b41bb6e5">translate</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const tx, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const ty)</td></tr>
+<tr class="memdesc:af0f8b190ac870263b146ce75b41bb6e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate the triangle by (tx, ty).  <br /></td></tr>
+<tr class="memitem:aad36a2044bbf47c2a75ba67e65abea30" id="r_aad36a2044bbf47c2a75ba67e65abea30"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aad36a2044bbf47c2a75ba67e65abea30">rotate</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const angle, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const cx, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const cy)</td></tr>
+<tr class="memdesc:aad36a2044bbf47c2a75ba67e65abea30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Rotate the triangle around a point (cx, cy) by given angle.  <br /></td></tr>
+<tr class="memitem:ac85f28838cd0f0786fed85e995eeeee1" id="r_ac85f28838cd0f0786fed85e995eeeee1"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac85f28838cd0f0786fed85e995eeeee1">scale</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const sc)</td></tr>
+<tr class="memdesc:ac85f28838cd0f0786fed85e995eeeee1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scale the triangle by factor sc (uniform scaling).  <br /></td></tr>
+<tr id="pub-methods-5" class="groupHeader"><td colspan="2"><div class="groupHeader">Geometric Properties</div></td></tr>
+<tr class="memitem:aac6787fd7260a0956dab7c9555b826ce" id="r_aac6787fd7260a0956dab7c9555b826ce"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aac6787fd7260a0956dab7c9555b826ce">bbox</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;xmin, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;ymin, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;xmax, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;ymax) const</td></tr>
+<tr class="memdesc:aac6787fd7260a0956dab7c9555b826ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the bounding box of the triangle.  <br /></td></tr>
+<tr class="memitem:a2042e9e9b2919559d641f4798de0dfd8" id="r_a2042e9e9b2919559d641f4798de0dfd8"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2042e9e9b2919559d641f4798de0dfd8">baricenter_x</a> () const</td></tr>
+<tr class="memdesc:a2042e9e9b2919559d641f4798de0dfd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the x-coordinate of the barycenter (centroid) of the triangle.  <br /></td></tr>
+<tr class="memitem:a2f6879177a24f7187482bd4ce2f518fc" id="r_a2f6879177a24f7187482bd4ce2f518fc"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a2f6879177a24f7187482bd4ce2f518fc">baricenter_y</a> () const</td></tr>
+<tr class="memdesc:a2f6879177a24f7187482bd4ce2f518fc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the y-coordinate of the barycenter (centroid) of the triangle.  <br /></td></tr>
+<tr class="memitem:a89f5d4d71b71c499aa5b9e87a4efd0c3" id="r_a89f5d4d71b71c499aa5b9e87a4efd0c3"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#a89f5d4d71b71c499aa5b9e87a4efd0c3">area</a> () const</td></tr>
+<tr class="memdesc:a89f5d4d71b71c499aa5b9e87a4efd0c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the signed area of the triangle.  <br /></td></tr>
+<tr class="memitem:abd64e2cf95b14ee1372e0786da022bd8" id="r_abd64e2cf95b14ee1372e0786da022bd8"><td class="memItemLeft">bool&#160;</td><td class="memItemRight"><a class="el" href="#abd64e2cf95b14ee1372e0786da022bd8">overlap</a> (<a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;t) const</td></tr>
+<tr class="memdesc:abd64e2cf95b14ee1372e0786da022bd8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check if this triangle overlaps with another triangle.  <br /></td></tr>
+<tr id="pub-methods-6" class="groupHeader"><td colspan="2"><div class="groupHeader">Orientation and Point Inclusion Tests</div></td></tr>
+<tr class="memitem:a7fbd51b5a6a6d96a603bd7579b53ba07" id="r_a7fbd51b5a6a6d96a603bd7579b53ba07"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a7fbd51b5a6a6d96a603bd7579b53ba07">is_counter_clockwise</a> () const</td></tr>
+<tr class="memdesc:a7fbd51b5a6a6d96a603bd7579b53ba07"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the orientation of the triangle vertices.  <br /></td></tr>
+<tr class="memitem:a039287891d4684593e57e08cb31fb39e" id="r_a039287891d4684593e57e08cb31fb39e"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a039287891d4684593e57e08cb31fb39e">is_inside</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y) const</td></tr>
+<tr class="memdesc:a039287891d4684593e57e08cb31fb39e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test if a point (x, y) is inside the triangle.  <br /></td></tr>
+<tr class="memitem:a033a63cbf6126862cdbf67e3e7146aad" id="r_a033a63cbf6126862cdbf67e3e7146aad"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a033a63cbf6126862cdbf67e3e7146aad">is_inside</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const pt[2]) const</td></tr>
+<tr class="memdesc:a033a63cbf6126862cdbf67e3e7146aad"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test if a point given as an array is inside the triangle.  <br /></td></tr>
+<tr id="pub-methods-7" class="groupHeader"><td colspan="2"><div class="groupHeader">Distance Computations</div></td></tr>
+<tr class="memitem:acf321ce585debc824753553b6da8cb52" id="r_acf321ce585debc824753553b6da8cb52"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#acf321ce585debc824753553b6da8cb52">dist_min</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y) const</td></tr>
+<tr class="memdesc:acf321ce585debc824753553b6da8cb52"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the minimum distance from a point to the triangle (to vertices or edges).  <br /></td></tr>
+<tr class="memitem:ac27f73bbdd193dc35ebea51c857a8057" id="r_ac27f73bbdd193dc35ebea51c857a8057"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a>&#160;</td><td class="memItemRight"><a class="el" href="#ac27f73bbdd193dc35ebea51c857a8057">dist_max</a> (<a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const x, <a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const y) const</td></tr>
+<tr class="memdesc:ac27f73bbdd193dc35ebea51c857a8057"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the maximum distance from a point to the triangle (to the farthest vertex).  <br /></td></tr>
 </table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="friends" name="friends"></a>
-Friends</h2></td></tr>
-<tr class="memitem:ae7de5a3897272969a8c3bd2539fb02ad" id="r_ae7de5a3897272969a8c3bd2539fb02ad"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ae7de5a3897272969a8c3bd2539fb02ad">operator&lt;&lt;</a> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;c)</td></tr>
-<tr class="separator:ae7de5a3897272969a8c3bd2539fb02ad"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="heading"><td colspan="2"><h2 id="header-member-group" class="groupheader"><a id="member-group" name="member-group"></a>
+Information and Output</h2></td></tr>
+<tr class="memitem:a2f37b3b7c58bbf7c344732fa0114ec17" id="r_a2f37b3b7c58bbf7c344732fa0114ec17"><td class="memItemLeft">string&#160;</td><td class="memItemRight"><a class="el" href="#a2f37b3b7c58bbf7c344732fa0114ec17">info</a> () const</td></tr>
+<tr class="memdesc:a2f37b3b7c58bbf7c344732fa0114ec17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get a string with information about the triangle.  <br /></td></tr>
+<tr class="memitem:aee1c0183873de4b13f33e804bf776af4" id="r_aee1c0183873de4b13f33e804bf776af4"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#aee1c0183873de4b13f33e804bf776af4">info</a> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream) const</td></tr>
+<tr class="memdesc:aee1c0183873de4b13f33e804bf776af4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write triangle information to an output stream.  <br /></td></tr>
+<tr class="memitem:a6ffbcb03db647867f071bcabb44310ff" id="r_a6ffbcb03db647867f071bcabb44310ff"><td class="memItemLeft"><a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;&#160;</td><td class="memItemRight"><a class="el" href="#a6ffbcb03db647867f071bcabb44310ff">operator&lt;&lt;</a> (<a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;stream, <a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;t)</td></tr>
+<tr class="memdesc:a6ffbcb03db647867f071bcabb44310ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output operator for <a class="el" href="class_g2lib_1_1_triangle2_d.html" title="Manages a triangle in 2D space for bounding box computations of clothoid curves.">Triangle2D</a>.  <br /></td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Class to manage Triangle for BB of clothoid curve </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Manages a triangle in 2D space for bounding box computations of clothoid curves. </p>
+<p>This class represents a triangle defined by three vertices (P1, P2, P3) in 2D space. It is used in the bounding box (BB) computations for clothoid curves. Each triangle stores additional information about the curve segment it represents, including the parameter range [s0, s1] and the curve index. </p>
+</div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="abe759a8801fbc52b279c5d645eaf20e5" name="abe759a8801fbc52b279c5d645eaf20e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abe759a8801fbc52b279c5d645eaf20e5">&#9670;&#160;</a></span>Triangle2D() <span class="overload">[1/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G2lib::Triangle2D::Triangle2D </td>
+          <td>(</td>
+          <td class="paramtype">Triangle2D const &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Copy constructor. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The triangle to copy. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a1c26f9839d625d8930699e204dcde222" name="a1c26f9839d625d8930699e204dcde222"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c26f9839d625d8930699e204dcde222">&#9670;&#160;</a></span>Triangle2D() <span class="overload">[2/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G2lib::Triangle2D::Triangle2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>icurve</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a triangle from coordinates and curve information. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x1</td><td>X-coordinate of the first vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y1</td><td>Y-coordinate of the first vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x2</td><td>X-coordinate of the second vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y2</td><td>Y-coordinate of the second vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x3</td><td>X-coordinate of the third vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y3</td><td>Y-coordinate of the third vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s0</td><td>Starting parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s1</td><td>Ending parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">icurve</td><td>Index of the curve segment. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad533722bbf9e1e4f479aa4f655c3421f" name="ad533722bbf9e1e4f479aa4f655c3421f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad533722bbf9e1e4f479aa4f655c3421f">&#9670;&#160;</a></span>Triangle2D() <span class="overload">[3/3]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">G2lib::Triangle2D::Triangle2D </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>p1</em></span>[2], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>p2</em></span>[2], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>p3</em></span>[2], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>icurve</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Construct a triangle from point arrays and curve information. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p1</td><td>Array containing coordinates of the first vertex [x1, y1]. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p2</td><td>Array containing coordinates of the second vertex [x2, y2]. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p3</td><td>Array containing coordinates of the third vertex [x3, y3]. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s0</td><td>Starting parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s1</td><td>Ending parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">icurve</td><td>Index of the curve segment. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Member Function Documentation</h2>
+<a id="a89f5d4d71b71c499aa5b9e87a4efd0c3" name="a89f5d4d71b71c499aa5b9e87a4efd0c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a89f5d4d71b71c499aa5b9e87a4efd0c3">&#9670;&#160;</a></span>area()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::area </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the signed area of the triangle. </p>
+<dl class="section return"><dt>Returns</dt><dd>The signed area (positive if vertices are counter-clockwise, negative if clockwise, zero if degenerate).</dd></dl>
+<p>The area is computed using the shoelace formula: </p><p class="formulaDsp">
+\[ \text{Area} = \frac{1}{2} \left| x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2) \right| \]
+</p>
+ 
+</div>
+</div>
+<a id="a2042e9e9b2919559d641f4798de0dfd8" name="a2042e9e9b2919559d641f4798de0dfd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2042e9e9b2919559d641f4798de0dfd8">&#9670;&#160;</a></span>baricenter_x()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::baricenter_x </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the x-coordinate of the barycenter (centroid) of the triangle. </p>
+<dl class="section return"><dt>Returns</dt><dd>X-coordinate of the barycenter. </dd></dl>
+
+</div>
+</div>
+<a id="a2f6879177a24f7187482bd4ce2f518fc" name="a2f6879177a24f7187482bd4ce2f518fc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f6879177a24f7187482bd4ce2f518fc">&#9670;&#160;</a></span>baricenter_y()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::baricenter_y </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the y-coordinate of the barycenter (centroid) of the triangle. </p>
+<dl class="section return"><dt>Returns</dt><dd>Y-coordinate of the barycenter. </dd></dl>
+
+</div>
+</div>
+<a id="aac6787fd7260a0956dab7c9555b826ce" name="aac6787fd7260a0956dab7c9555b826ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac6787fd7260a0956dab7c9555b826ce">&#9670;&#160;</a></span>bbox()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::bbox </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>xmin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ymin</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>xmax</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>ymax</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Compute the bounding box of the triangle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[out]</td><td class="paramname">xmin</td><td>Minimum x-coordinate of the bounding box. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ymin</td><td>Minimum y-coordinate of the bounding box. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">xmax</td><td>Maximum x-coordinate of the bounding box. </td></tr>
+    <tr><td class="paramdir">[out]</td><td class="paramname">ymax</td><td>Maximum y-coordinate of the bounding box. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a271cfe6d30561ed3de00074c4e8d7ba4" name="a271cfe6d30561ed3de00074c4e8d7ba4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a271cfe6d30561ed3de00074c4e8d7ba4">&#9670;&#160;</a></span>build() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::build </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>p1</em></span>[2], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>p2</em></span>[2], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>p3</em></span>[2], </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>icurve</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a triangle from point arrays and curve information. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">p1</td><td>Array containing coordinates of the first vertex [x1, y1]. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p2</td><td>Array containing coordinates of the second vertex [x2, y2]. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">p3</td><td>Array containing coordinates of the third vertex [x3, y3]. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s0</td><td>Starting parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s1</td><td>Ending parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">icurve</td><td>Index of the curve segment. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ad3e8036463d916523e553404c8ab42be" name="ad3e8036463d916523e553404c8ab42be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3e8036463d916523e553404c8ab42be">&#9670;&#160;</a></span>build() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::build </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y2</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y3</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s0</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>s1</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> const</td>          <td class="paramname"><span class="paramname"><em>icurve</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Build a triangle from coordinates and curve information. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x1</td><td>X-coordinate of the first vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y1</td><td>Y-coordinate of the first vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x2</td><td>X-coordinate of the second vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y2</td><td>Y-coordinate of the second vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">x3</td><td>X-coordinate of the third vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y3</td><td>Y-coordinate of the third vertex. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s0</td><td>Starting parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">s1</td><td>Ending parameter of the curve segment. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">icurve</td><td>Index of the curve segment. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="ac27f73bbdd193dc35ebea51c857a8057" name="ac27f73bbdd193dc35ebea51c857a8057"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac27f73bbdd193dc35ebea51c857a8057">&#9670;&#160;</a></span>dist_max()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::dist_max </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute the maximum distance from a point to the triangle (to the farthest vertex). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>X-coordinate of the point. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>Y-coordinate of the point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The maximum Euclidean distance from the point to the triangle vertices. </dd></dl>
+
+</div>
+</div>
+<a id="acf321ce585debc824753553b6da8cb52" name="acf321ce585debc824753553b6da8cb52"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf321ce585debc824753553b6da8cb52">&#9670;&#160;</a></span>dist_min()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::dist_min </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Compute the minimum distance from a point to the triangle (to vertices or edges). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>X-coordinate of the point. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>Y-coordinate of the point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The minimum Euclidean distance from the point to the triangle. </dd></dl>
+
+</div>
+</div>
+<a id="ad3b07b8f6bbfd6767369040fde62ef35" name="ad3b07b8f6bbfd6767369040fde62ef35"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad3b07b8f6bbfd6767369040fde62ef35">&#9670;&#160;</a></span>Icurve()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> G2lib::Triangle2D::Icurve </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the curve index. </p>
+<dl class="section return"><dt>Returns</dt><dd>The index of the curve segment represented by this triangle. </dd></dl>
+
+</div>
+</div>
+<a id="a2f37b3b7c58bbf7c344732fa0114ec17" name="a2f37b3b7c58bbf7c344732fa0114ec17"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2f37b3b7c58bbf7c344732fa0114ec17">&#9670;&#160;</a></span>info() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">string G2lib::Triangle2D::info </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Get a string with information about the triangle. </p>
+<dl class="section return"><dt>Returns</dt><dd>A formatted string containing triangle vertices, curve index, and parameter range.</dd></dl>
+<p>Print on strem the <span class="tt"><a class="el" href="class_g2lib_1_1_triangle2_d.html" title="Manages a triangle in 2D space for bounding box computations of clothoid curves.">Triangle2D</a></span> object</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">stream</td><td>the output stream </td></tr>
+    <tr><td class="paramname">t</td><td>an instance of <span class="tt"><a class="el" href="class_g2lib_1_1_triangle2_d.html" title="Manages a triangle in 2D space for bounding box computations of clothoid curves.">Triangle2D</a></span> object </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the output stream </dd></dl>
+
+</div>
+</div>
+<a id="aee1c0183873de4b13f33e804bf776af4" name="aee1c0183873de4b13f33e804bf776af4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee1c0183873de4b13f33e804bf776af4">&#9670;&#160;</a></span>info() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::info </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#a3beb82d20ee75367fbcf9cf79d908ed7">ostream_type</a> &amp;</td>          <td class="paramname"><span class="paramname"><em>stream</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Write triangle information to an output stream. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">stream</td><td>The output stream to write to. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="a7fbd51b5a6a6d96a603bd7579b53ba07" name="a7fbd51b5a6a6d96a603bd7579b53ba07"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7fbd51b5a6a6d96a603bd7579b53ba07">&#9670;&#160;</a></span>is_counter_clockwise()</h2>
 
@@ -344,16 +1239,18 @@ Friends</h2></td></tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>return +1 = CounterClockwise return -1 = Clockwise return 0 = degenerate triangle </p>
+
+<p>Check the orientation of the triangle vertices. </p>
+<dl class="section return"><dt>Returns</dt><dd>+1 if vertices are in counter-clockwise order, -1 if vertices are in clockwise order, 0 if the triangle is degenerate (collinear vertices). </dd></dl>
 
 </div>
 </div>
-<a id="aeaa605bda8c25c79121daa3cc193ddde" name="aeaa605bda8c25c79121daa3cc193ddde"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeaa605bda8c25c79121daa3cc193ddde">&#9670;&#160;</a></span>is_inside()</h2>
+<a id="a033a63cbf6126862cdbf67e3e7146aad" name="a033a63cbf6126862cdbf67e3e7146aad"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a033a63cbf6126862cdbf67e3e7146aad">&#9670;&#160;</a></span>is_inside() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -364,27 +1261,545 @@ Friends</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> G2lib::Triangle2D::is_inside </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a></td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>pt</em></span>[2]</td><td>)</td>
+          <td> const</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>return +1 = inside return -1 = outside return 0 = on the border </p>
+
+<p>Test if a point given as an array is inside the triangle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">pt</td><td>Array containing the point coordinates [x, y]. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>+1 if the point is strictly inside the triangle, -1 if the point is strictly outside, 0 if the point lies on the border (within numerical tolerance). </dd></dl>
 
 </div>
 </div>
-<h2 class="groupheader">Friends And Related Symbol Documentation</h2>
-<a id="ae7de5a3897272969a8c3bd2539fb02ad" name="ae7de5a3897272969a8c3bd2539fb02ad"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae7de5a3897272969a8c3bd2539fb02ad">&#9670;&#160;</a></span>operator&lt;&lt;</h2>
+<a id="a039287891d4684593e57e08cb31fb39e" name="a039287891d4684593e57e08cb31fb39e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a039287891d4684593e57e08cb31fb39e">&#9670;&#160;</a></span>is_inside() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#affd533209e1ea0ddab7324812690f0b8">integer</a> G2lib::Triangle2D::is_inside </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>x</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>y</em></span>&#160;) const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Test if a point (x, y) is inside the triangle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">x</td><td>X-coordinate of the point. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">y</td><td>Y-coordinate of the point. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>+1 if the point is strictly inside the triangle, -1 if the point is strictly outside, 0 if the point lies on the border (within numerical tolerance). </dd></dl>
+
+</div>
+</div>
+<a id="a3a66624dd419be3052f8746dc2b713bb" name="a3a66624dd419be3052f8746dc2b713bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3a66624dd419be3052f8746dc2b713bb">&#9670;&#160;</a></span>operator=()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const  &amp; G2lib::Triangle2D::operator= </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Assignment operator. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The triangle to assign. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the assigned triangle. </dd></dl>
+
+</div>
+</div>
+<a id="abd64e2cf95b14ee1372e0786da022bd8" name="abd64e2cf95b14ee1372e0786da022bd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd64e2cf95b14ee1372e0786da022bd8">&#9670;&#160;</a></span>overlap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool G2lib::Triangle2D::overlap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Check if this triangle overlaps with another triangle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The triangle to check for overlap. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if triangles overlap, false otherwise. </dd></dl>
+
+</div>
+</div>
+<a id="a390301395046798f296b5f5003991f46" name="a390301395046798f296b5f5003991f46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a390301395046798f296b5f5003991f46">&#9670;&#160;</a></span>P1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const  * G2lib::Triangle2D::P1 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get a pointer to the first vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>Constant pointer to the array containing P1 coordinates. </dd></dl>
+
+</div>
+</div>
+<a id="a2cbbd4c358d927e7896a0c1b61c89a88" name="a2cbbd4c358d927e7896a0c1b61c89a88"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cbbd4c358d927e7896a0c1b61c89a88">&#9670;&#160;</a></span>P2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const  * G2lib::Triangle2D::P2 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get a pointer to the second vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>Constant pointer to the array containing P2 coordinates. </dd></dl>
+
+</div>
+</div>
+<a id="a6b91aa4e946399a3dab6b4b1995e4d32" name="a6b91aa4e946399a3dab6b4b1995e4d32"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b91aa4e946399a3dab6b4b1995e4d32">&#9670;&#160;</a></span>P3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const  * G2lib::Triangle2D::P3 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get a pointer to the third vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>Constant pointer to the array containing P3 coordinates. </dd></dl>
+
+</div>
+</div>
+<a id="aad36a2044bbf47c2a75ba67e65abea30" name="aad36a2044bbf47c2a75ba67e65abea30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aad36a2044bbf47c2a75ba67e65abea30">&#9670;&#160;</a></span>rotate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::rotate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>angle</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>cx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>cy</em></span>&#160;)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Rotate the triangle around a point (cx, cy) by given angle. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">angle</td><td>Rotation angle in radians. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cx</td><td>X-coordinate of the rotation center. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">cy</td><td>Y-coordinate of the rotation center. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a7108ea6ba7e14dd2ad27fce4acb642b0" name="a7108ea6ba7e14dd2ad27fce4acb642b0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7108ea6ba7e14dd2ad27fce4acb642b0">&#9670;&#160;</a></span>S0()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::S0 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the starting parameter of the curve segment. </p>
+<dl class="section return"><dt>Returns</dt><dd>The parameter s0. </dd></dl>
+
+</div>
+</div>
+<a id="a904d3d86a46a577567dc7c20e41139df" name="a904d3d86a46a577567dc7c20e41139df"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a904d3d86a46a577567dc7c20e41139df">&#9670;&#160;</a></span>S1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::S1 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the ending parameter of the curve segment. </p>
+<dl class="section return"><dt>Returns</dt><dd>The parameter s1. </dd></dl>
+
+</div>
+</div>
+<a id="ac85f28838cd0f0786fed85e995eeeee1" name="ac85f28838cd0f0786fed85e995eeeee1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac85f28838cd0f0786fed85e995eeeee1">&#9670;&#160;</a></span>scale()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::scale </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>sc</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Scale the triangle by factor sc (uniform scaling). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">sc</td><td>Scaling factor. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="af0f8b190ac870263b146ce75b41bb6e5" name="af0f8b190ac870263b146ce75b41bb6e5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0f8b190ac870263b146ce75b41bb6e5">&#9670;&#160;</a></span>translate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void G2lib::Triangle2D::translate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>tx</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> const</td>          <td class="paramname"><span class="paramname"><em>ty</em></span>&#160;)</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Translate the triangle by (tx, ty). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">tx</td><td>Translation in the x-direction. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ty</td><td>Translation in the y-direction. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a75db7c8ee1accfd3ffb0ef38712e6b7b" name="a75db7c8ee1accfd3ffb0ef38712e6b7b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a75db7c8ee1accfd3ffb0ef38712e6b7b">&#9670;&#160;</a></span>x1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::x1 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the x-coordinate of the first vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>X-coordinate of P1. </dd></dl>
+
+</div>
+</div>
+<a id="a7becffa8c1980bab4d2428b768daf521" name="a7becffa8c1980bab4d2428b768daf521"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7becffa8c1980bab4d2428b768daf521">&#9670;&#160;</a></span>x2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::x2 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the x-coordinate of the second vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>X-coordinate of P2. </dd></dl>
+
+</div>
+</div>
+<a id="a3494480846ff5fec86076eeae037e09f" name="a3494480846ff5fec86076eeae037e09f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3494480846ff5fec86076eeae037e09f">&#9670;&#160;</a></span>x3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::x3 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the x-coordinate of the third vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>X-coordinate of P3. </dd></dl>
+
+</div>
+</div>
+<a id="a80683285a017d97f3b3718f9c1a95539" name="a80683285a017d97f3b3718f9c1a95539"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a80683285a017d97f3b3718f9c1a95539">&#9670;&#160;</a></span>y1()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::y1 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the y-coordinate of the first vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>Y-coordinate of P1. </dd></dl>
+
+</div>
+</div>
+<a id="a8c683340bfecb803c604fdc473f914d7" name="a8c683340bfecb803c604fdc473f914d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c683340bfecb803c604fdc473f914d7">&#9670;&#160;</a></span>y2()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::y2 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the y-coordinate of the second vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>Y-coordinate of P2. </dd></dl>
+
+</div>
+</div>
+<a id="a99aef0fef753412b0846a320d8d5cb5a" name="a99aef0fef753412b0846a320d8d5cb5a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a99aef0fef753412b0846a320d8d5cb5a">&#9670;&#160;</a></span>y3()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_g2lib.html#ae423292c032f3d4aa336b13bf317cac9">real_type</a> G2lib::Triangle2D::y3 </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel inline">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Get the y-coordinate of the third vertex. </p>
+<dl class="section return"><dt>Returns</dt><dd>Y-coordinate of P3. </dd></dl>
+
+</div>
+</div>
+<a name="doc-related-members" id="doc-related-members"></a><h2 id="header-doc-related-members" class="groupheader">Friends And Related Symbol Documentation</h2>
+<a id="a6ffbcb03db647867f071bcabb44310ff" name="a6ffbcb03db647867f071bcabb44310ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6ffbcb03db647867f071bcabb44310ff">&#9670;&#160;</a></span>operator&lt;&lt;</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -400,35 +1815,36 @@ Friends</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>c</em></span>&#160;)</td>
+          <td class="paramtype"><a class="el" href="#abe759a8801fbc52b279c5d645eaf20e5">Triangle2D</a> const &amp;</td>          <td class="paramname"><span class="paramname"><em>t</em></span>&#160;)</td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">friend</span></span>  </td>
+<span class="mlabels"><span class="mlabel friend">friend</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Print on strem the <code><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></code> object</p>
+
+<p>Output operator for <a class="el" href="class_g2lib_1_1_triangle2_d.html" title="Manages a triangle in 2D space for bounding box computations of clothoid curves.">Triangle2D</a>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">stream</td><td>the output stream </td></tr>
-    <tr><td class="paramname">t</td><td>an instance of <code><a class="el" href="class_g2lib_1_1_triangle2_d.html">Triangle2D</a></code> object </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">stream</td><td>The output stream. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The triangle to output. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>the output stream </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Reference to the output stream. </dd></dl>
 
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following files:<ul>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/<a class="el" href="_triangle2_d_8hxx_source.html">Triangle2D.hxx</a></li>
-<li>/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/<b>Triangle2D.cc</b></li>
+<li>include/Clothoids/<a class="el" href="_triangle2_d_8hxx_source.html">Triangle2D.hxx</a></li>
+<li>src/<b>Triangle2D.cc</b></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -437,31 +1853,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-           </div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-          <footer>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
   </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
 
-</body>
+  </footer>
+  </body>
 </html>

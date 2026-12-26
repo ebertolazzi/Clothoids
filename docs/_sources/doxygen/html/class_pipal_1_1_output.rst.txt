@@ -1,0 +1,14 @@
+.. meta::a0d44f0313775816454b1af7cec7bf4f2467e0111588c0e1b0508305b694e71e40a57f184bf8e0146499929f892b90a9bacccd2a351e2de374fe7ba5a076aeda
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Output&lt; Real &gt; Class Template Reference
+
+Output&lt; Real &gt; Class Template Reference
+=============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_pipal_1_1_output.html

@@ -1,0 +1,14 @@
+.. meta::facbe45b632c939b85f71e055680ec2bd84f254a6cd8910c17c16d1b7880eae2c8198c106010ec55b90252f402b5232a50682b1190b1e86c9ee0e0feeb9763df
+
+:orphan:
+
+.. title:: Clothoids: include/Clothoids/Triangle2D.hxx File Reference
+
+include/Clothoids/Triangle2D.hxx File Reference
+===============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _triangle2_d_8hxx.html

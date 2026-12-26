@@ -1,0 +1,14 @@
+.. meta::e7679adb89038252445aac36e70b17bd1efca4e519ff6e90c1cf37a02c98c1d6426e439dc147a96e93676a09db4805af3d5988686d260d891c67651cf863e3fb
+
+:orphan:
+
+.. title:: Clothoids: include/Pipal/Acceptance.hxx Source File
+
+include/Pipal/Acceptance.hxx Source File
+========================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _acceptance_8hxx_source.html

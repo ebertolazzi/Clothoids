@@ -1,0 +1,14 @@
+.. meta::975b95c6372aab1bf1974a32840f41e240b7a076d86acee32431652a02a1a2c97ef86ca4b15d77d6d57d02f51a0587767f0ba79fa8ad26ceec55b8139dcf891c
+
+:orphan:
+
+.. title:: Clothoids: Class Members - Variables
+
+Class Members - Variables
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_vars.html

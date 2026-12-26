@@ -1,8 +1,8 @@
-.. meta::cb962dcf21429ca4c7e274f9c4d4007274deda2cf0f5e26068a0765cec8cfa4804348d9b57664f775e6a44764a32457bbbaa39bcb0203e49b33c20b2388d9eb3
+.. meta::91b0c76c13028c9bf6f785ec53b5ddf357e9839f27be44e74fbd662d8a65df0e282a29c1f39956eedcb18df6d6780f2b2913c393cc961e6c3227cb3413035ff6
 
 :orphan:
 
-.. title:: Clothoids: Main Page
+.. title:: Clothoids: Clothoids MATLAB toolbox
 
 Clothoids
 =========
@@ -12,6 +12,7 @@ Clothoids
    :maxdepth: 2
    :hidden:
 
+   Related Pages <pages>
    Classes <annotated_classes>
 
 .. container:: doxygen-content

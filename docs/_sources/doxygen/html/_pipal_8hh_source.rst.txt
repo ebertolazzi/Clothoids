@@ -1,0 +1,14 @@
+.. meta::9ddc031d0b159a71c71e46722f027abfa15273f4089b281e4a4c6206677f103e519ca15d46e0c3fe1d946e261413f076e1ee799844eae44fd5d4f6025e496134
+
+:orphan:
+
+.. title:: Clothoids: include/Pipal.hh Source File
+
+include/Pipal.hh Source File
+============================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _pipal_8hh_source.html

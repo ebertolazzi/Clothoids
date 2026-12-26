@@ -1,0 +1,14 @@
+.. meta::bfe5d6fe644e606e4120702ab8462b7c5f53ed2d6ccb1d76bac74d83b0eab114063fcc54e83d54400ea0145019765e4f0ce4e65bcec6ab7c1a1c7c1742d59e79
+
+:orphan:
+
+.. title:: Clothoids: Class Members - Functions
+
+Class Members - Functions
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_func_v.html

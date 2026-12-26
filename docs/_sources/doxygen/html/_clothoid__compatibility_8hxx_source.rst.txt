@@ -1,11 +1,11 @@
-.. meta::cf3653be205d56e3e97dffd36f1f768e49697bb131f2b874b23875158c0ecab8e03bddc72af5315af7c8e4fffac25b8227bf4efa83136de0c448fa3713f2209f
+.. meta::4f20f8989dd31a53ab89e4508c90838b5bba46cfd46318b254861ce8b673403f6e42b4bfeb41fec04343b4e644a6e1449980e2ad1ad2c23b48e020d25b477556
 
 :orphan:
 
-.. title:: Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Clothoid_compatibility.hxx Source File
+.. title:: Clothoids: include/Clothoids/Clothoid_compatibility.hxx Source File
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Clothoid\_compatibility.hxx Source File
-=========================================================================================================================================
+include/Clothoids/Clothoid\_compatibility.hxx Source File
+=========================================================
 
 .. container:: doxygen-content
 

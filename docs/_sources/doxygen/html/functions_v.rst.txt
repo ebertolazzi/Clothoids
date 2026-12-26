@@ -1,0 +1,14 @@
+.. meta::1dc2b3e202bcf47bd317ff2dcc77d704870a22454399b7df5756695cdb8203d5c3100429920fd059042a62a174244ddfbe7b4b9c58bf26d67daaf0ab629d23df
+
+:orphan:
+
+.. title:: Clothoids: Class Members
+
+Class Members
+=============
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: functions_v.html

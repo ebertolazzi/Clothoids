@@ -1,0 +1,14 @@
+.. meta::44e8e5230029c945c50476e3a51cacd8e883d3998980457110ac906b41e65c97506c5ab92e35e67c225e2b6c8969b974df1523a10a69d8660a123a31bf1d8e9d
+
+:orphan:
+
+.. title:: Clothoids: include/Pipal/Direction.hxx Source File
+
+include/Pipal/Direction.hxx Source File
+=======================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _direction_8hxx_source.html

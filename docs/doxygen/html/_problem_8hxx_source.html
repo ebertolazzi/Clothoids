@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: include/Pipal/Problem.hxx Source File &#8212; Clothoids</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/_problem_8hxx_source';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: include/Pipal/Problem.hxx Source File</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="include-pipal-problem-hxx-source-file">
+<h1>include/Pipal/Problem.hxx Source File<a class="headerlink" href="#include-pipal-problem-hxx-source-file" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clothoids: include/Pipal/Problem.hxx Source File</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Clothoids
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><b>include</b></li><li class="navelem"><b>Pipal</b></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="headertitle"><div class="title">Problem.hxx</div></div>
+</div><!--header-->
+<div class="contents">
+<div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span><span class="comment">/* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * *\</span></div>
+<div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span><span class="comment"> * Copyright (c) 2025, Davide Stocco and Enrico Bertolazzi.                                      *</span></div>
+<div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"> *                                                                                               *</span></div>
+<div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"> * The Pipal project is distributed under the MIT License.                                       *</span></div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="comment"> *                                                                                               *</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="comment"> * Davide Stocco                                                               Enrico Bertolazzi *</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="comment"> * University of Trento                                                     University of Trento *</span></div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="comment"> * e-mail: davide.stocco@unitn.it                             e-mail: enrico.bertolazzi@unitn.it *</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="comment">\* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#pragma once</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="preprocessor">#ifndef INCLUDE_PIPAL_PROBLEM_HXX</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span><span class="preprocessor">#define INCLUDE_PIPAL_PROBLEM_HXX</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespace_pipal.html">Pipal</a></div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>{</div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span></div>
+<div class="foldopen" id="foldopen00027" data-start="{" data-end="};">
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html">   27</a></span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Real&gt; <span class="keyword">class </span><a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a></div>
+<div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  {</div>
+<div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>    <span class="keyword">static_assert</span>( std::is_floating_point_v&lt;Real&gt;, <span class="stringliteral">&quot;Pipal::Problem&lt;Real&gt;: Real must be a floating-point type.&quot;</span> );</div>
+<div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span> </div>
+<div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span>    std::string m_name{ <span class="stringliteral">&quot;(Unnamed Pipal Problem)&quot;</span> }; </div>
+<div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
+<div class="line"><a id="l00033" name="l00033"></a><span class="lineno">   33</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00034" name="l00034"></a><span class="lineno">   34</span>    <span class="keyword">using </span>UniquePtr = std::unique_ptr&lt;Problem&gt;;</div>
+<div class="line"><a id="l00035" name="l00035"></a><span class="lineno">   35</span></div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">   42</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span></div>
+<div class="line"><a id="l00048" name="l00048"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a624edfa6b48d5875f64f85ac6833af69">   48</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem.html#a624edfa6b48d5875f64f85ac6833af69">Problem</a>( std::string t_name ) : m_name( std::move( t_name ) ) {};</div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno">   49</span></div>
+<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#ac269b23eaf78f8d72bf6a97a234c7dc8">   54</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem.html#ac269b23eaf78f8d72bf6a97a234c7dc8">Problem</a>( <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> <span class="keyword">const</span> &amp; ) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span></div>
+<div class="line"><a id="l00060" name="l00060"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a6a45850267f913a81ba8276ea5e0bf83">   60</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp; <a class="code hl_function" href="class_pipal_1_1_problem.html#a6a45850267f913a81ba8276ea5e0bf83">operator=</a>( <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> <span class="keyword">const</span> &amp; ) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno">   61</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#ab34dec6c8a6cb3a2220c2287f8750a53">   66</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem.html#ab34dec6c8a6cb3a2220c2287f8750a53">Problem</a>( <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp;&amp; ) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span></div>
+<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#adc9727c83348943e2149d2b2d84dedd2">   72</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp; <a class="code hl_function" href="class_pipal_1_1_problem.html#adc9727c83348943e2149d2b2d84dedd2">operator=</a>( <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a> &amp;&amp; ) = <span class="keyword">delete</span>;</div>
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span></div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a0a891d7ae61e53df1ca479280b086c78">   77</a></span>    <span class="keyword">virtual</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a0a891d7ae61e53df1ca479280b086c78">~Problem</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#adcc5ed78fcff43dcdf3f5f57f55b8348">   83</a></span>    std::string <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem.html#adcc5ed78fcff43dcdf3f5f57f55b8348">name</a>()<span class="keyword"> const </span>{ <span class="keywordflow">return</span> this-&gt;m_name; }</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno">   84</span></div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a609c95afa02ee066db995e125f6bf7ce">   89</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a609c95afa02ee066db995e125f6bf7ce">name</a>( std::string <span class="keyword">const</span> &amp; t_name ) { this-&gt;m_name = t_name; }</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span></div>
+<div class="line"><a id="l00097" name="l00097"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a975d102522783557d6df7eb4ae51c3af">   97</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a975d102522783557d6df7eb4ae51c3af">objective</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Real &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno">   98</span></div>
+<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#af7f73cf7913eb5d1da02079546a9106d">  105</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#af7f73cf7913eb5d1da02079546a9106d">objective_gradient</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Vector&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#aa31435389ab16e7fa8ce559de9f63166">  113</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#aa31435389ab16e7fa8ce559de9f63166">constraints</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Vector&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span></div>
+<div class="line"><a id="l00121" name="l00121"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#ac7e8fda6a27f09fa1f4a14d87a5b9b43">  121</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#ac7e8fda6a27f09fa1f4a14d87a5b9b43">constraints_jacobian</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, SparseMatrix&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a17a09a4f7e33fe51351ffc9527fd17e3">  130</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a17a09a4f7e33fe51351ffc9527fd17e3">lagrangian_hessian</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Vector&lt;Real&gt; <span class="keyword">const</span> &amp; l, SparseMatrix&lt;Real&gt; &amp; out )</div>
+<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span>      <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno">  132</span></div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a006fe563cfa33baea45665fc268df371">  138</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a006fe563cfa33baea45665fc268df371">primal_lower_bounds</a>( Vector&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span></div>
+<div class="line"><a id="l00145" name="l00145"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a9286997812db11c48626a29da725858a">  145</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a9286997812db11c48626a29da725858a">primal_upper_bounds</a>( Vector&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00146" name="l00146"></a><span class="lineno">  146</span></div>
+<div class="line"><a id="l00152" name="l00152"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a8e36a44394e6555abc0e5a33f12b4b02">  152</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a8e36a44394e6555abc0e5a33f12b4b02">constraints_lower_bounds</a>( Vector&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem.html#a9dd0cd10c4b59950b87abc1c6af8775c">  159</a></span>    <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#a9dd0cd10c4b59950b87abc1c6af8775c">constraints_upper_bounds</a>( Vector&lt;Real&gt; &amp; out ) <span class="keyword">const</span> = 0;</div>
+<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno">  161</span>  };  <span class="comment">// class Problem</span></div>
+</div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span></div>
+<div class="foldopen" id="foldopen00170" data-start="{" data-end="};">
+<div class="line"><a id="l00170" name="l00170"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html">  170</a></span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Real&gt; <span class="keyword">class </span><a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a82f9ea956bd235cbb56efafdd0ed0323">ProblemWrapper</a> : <span class="keyword">public</span> <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a>&lt;Real&gt;</div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>  {</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span>  <span class="keyword">public</span>:</div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span>    <span class="keyword">using </span>ObjectiveFunc           = std::function&lt;bool( Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, Real &amp; )&gt;;</div>
+<div class="line"><a id="l00174" name="l00174"></a><span class="lineno">  174</span>    <span class="keyword">using </span>ConstraintsFunc         = std::function&lt;bool( Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, Vector&lt;Real&gt; &amp; )&gt;;</div>
+<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span>    <span class="keyword">using </span>ObjectiveGradientFunc   = std::function&lt;bool( Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, Vector&lt;Real&gt; &amp; )&gt;;</div>
+<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span>    <span class="keyword">using </span>ConstraintsJacobianFunc = std::function&lt;bool( Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, SparseMatrix&lt;Real&gt; &amp; )&gt;;</div>
+<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span>    <span class="keyword">using </span>LagrangianHessianFunc =</div>
+<div class="line"><a id="l00178" name="l00178"></a><span class="lineno">  178</span>      std::function&lt;bool( Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, Vector&lt;Real&gt; <span class="keyword">const</span> &amp;, SparseMatrix&lt;Real&gt; &amp; )&gt;;</div>
+<div class="line"><a id="l00179" name="l00179"></a><span class="lineno">  179</span>    <span class="keyword">using </span>BoundsFunc = std::function&lt;bool( Vector&lt;Real&gt; &amp; )&gt;;</div>
+<div class="line"><a id="l00180" name="l00180"></a><span class="lineno">  180</span> </div>
+<div class="line"><a id="l00181" name="l00181"></a><span class="lineno">  181</span>  <span class="keyword">private</span>:</div>
+<div class="line"><a id="l00182" name="l00182"></a><span class="lineno">  182</span>    <span class="comment">// Problem functions</span></div>
+<div class="line"><a id="l00183" name="l00183"></a><span class="lineno">  183</span>    ObjectiveFunc           m_objective{ <span class="keyword">nullptr</span> };            </div>
+<div class="line"><a id="l00184" name="l00184"></a><span class="lineno">  184</span>    ObjectiveGradientFunc   m_objective_gradient{ <span class="keyword">nullptr</span> };   </div>
+<div class="line"><a id="l00185" name="l00185"></a><span class="lineno">  185</span>    ConstraintsFunc         m_constraints{ <span class="keyword">nullptr</span> };          </div>
+<div class="line"><a id="l00186" name="l00186"></a><span class="lineno">  186</span>    ConstraintsJacobianFunc m_constraints_jacobian{ <span class="keyword">nullptr</span> }; </div>
+<div class="line"><a id="l00187" name="l00187"></a><span class="lineno">  187</span>    LagrangianHessianFunc   m_lagrangian_hessian{ <span class="keyword">nullptr</span> };   </div>
+<div class="line"><a id="l00188" name="l00188"></a><span class="lineno">  188</span> </div>
+<div class="line"><a id="l00189" name="l00189"></a><span class="lineno">  189</span>    <span class="comment">// Bounds functions</span></div>
+<div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span>    BoundsFunc m_primal_lower_bounds{ <span class="keyword">nullptr</span> };      </div>
+<div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    BoundsFunc m_primal_upper_bounds{ <span class="keyword">nullptr</span> };      </div>
+<div class="line"><a id="l00192" name="l00192"></a><span class="lineno">  192</span>    BoundsFunc m_constraints_lower_bounds{ <span class="keyword">nullptr</span> }; </div>
+<div class="line"><a id="l00193" name="l00193"></a><span class="lineno">  193</span>    BoundsFunc m_constraints_upper_bounds{ <span class="keyword">nullptr</span> }; </div>
+<div class="line"><a id="l00194" name="l00194"></a><span class="lineno">  194</span> </div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno">  195</span>  <span class="keyword">public</span>:</div>
+<div class="foldopen" id="foldopen00212" data-start="{" data-end="}">
+<div class="line"><a id="l00212" name="l00212"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a82f9ea956bd235cbb56efafdd0ed0323">  212</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a82f9ea956bd235cbb56efafdd0ed0323">ProblemWrapper</a>(</div>
+<div class="line"><a id="l00213" name="l00213"></a><span class="lineno">  213</span>      std::string <span class="keyword">const</span> &amp;             t_name,</div>
+<div class="line"><a id="l00214" name="l00214"></a><span class="lineno">  214</span>      ObjectiveFunc <span class="keyword">const</span> &amp;           t_objective,</div>
+<div class="line"><a id="l00215" name="l00215"></a><span class="lineno">  215</span>      ObjectiveGradientFunc <span class="keyword">const</span> &amp;   t_objective_gradient,</div>
+<div class="line"><a id="l00216" name="l00216"></a><span class="lineno">  216</span>      ConstraintsFunc <span class="keyword">const</span> &amp;         t_constraints,</div>
+<div class="line"><a id="l00217" name="l00217"></a><span class="lineno">  217</span>      ConstraintsJacobianFunc <span class="keyword">const</span> &amp; t_constraints_jacobian,</div>
+<div class="line"><a id="l00218" name="l00218"></a><span class="lineno">  218</span>      LagrangianHessianFunc <span class="keyword">const</span> &amp;   t_lagrangian_hessian,</div>
+<div class="line"><a id="l00219" name="l00219"></a><span class="lineno">  219</span>      BoundsFunc <span class="keyword">const</span> &amp;              t_primal_lower_bounds,</div>
+<div class="line"><a id="l00220" name="l00220"></a><span class="lineno">  220</span>      BoundsFunc <span class="keyword">const</span> &amp;              t_primal_upper_bounds,</div>
+<div class="line"><a id="l00221" name="l00221"></a><span class="lineno">  221</span>      BoundsFunc <span class="keyword">const</span> &amp;              t_constraints_lower_bounds,</div>
+<div class="line"><a id="l00222" name="l00222"></a><span class="lineno">  222</span>      BoundsFunc <span class="keyword">const</span> &amp;              t_constraints_upper_bounds )</div>
+<div class="line"><a id="l00223" name="l00223"></a><span class="lineno">  223</span>      : <a class="code hl_function" href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Problem</a>&lt;Real&gt;( t_name )</div>
+<div class="line"><a id="l00224" name="l00224"></a><span class="lineno">  224</span>      , m_objective( t_objective )</div>
+<div class="line"><a id="l00225" name="l00225"></a><span class="lineno">  225</span>      , m_objective_gradient( t_objective_gradient )</div>
+<div class="line"><a id="l00226" name="l00226"></a><span class="lineno">  226</span>      , m_constraints( t_constraints )</div>
+<div class="line"><a id="l00227" name="l00227"></a><span class="lineno">  227</span>      , m_constraints_jacobian( t_constraints_jacobian )</div>
+<div class="line"><a id="l00228" name="l00228"></a><span class="lineno">  228</span>      , m_lagrangian_hessian( t_lagrangian_hessian )</div>
+<div class="line"><a id="l00229" name="l00229"></a><span class="lineno">  229</span>      , m_primal_lower_bounds( t_primal_lower_bounds )</div>
+<div class="line"><a id="l00230" name="l00230"></a><span class="lineno">  230</span>      , m_primal_upper_bounds( t_primal_upper_bounds )</div>
+<div class="line"><a id="l00231" name="l00231"></a><span class="lineno">  231</span>      , m_constraints_lower_bounds( t_constraints_lower_bounds )</div>
+<div class="line"><a id="l00232" name="l00232"></a><span class="lineno">  232</span>      , m_constraints_upper_bounds( t_constraints_upper_bounds )</div>
+<div class="line"><a id="l00233" name="l00233"></a><span class="lineno">  233</span>    {</div>
+<div class="line"><a id="l00234" name="l00234"></a><span class="lineno">  234</span>    }</div>
+</div>
+<div class="line"><a id="l00235" name="l00235"></a><span class="lineno">  235</span></div>
+<div class="line"><a id="l00239" name="l00239"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a9f36a55911dd82defc3fc9c36e1fd675">  239</a></span>    <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a9f36a55911dd82defc3fc9c36e1fd675">~ProblemWrapper</a>()<span class="keyword"> override </span>{};</div>
+<div class="line"><a id="l00240" name="l00240"></a><span class="lineno">  240</span></div>
+<div class="line"><a id="l00245" name="l00245"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a964de0c9fffbb79cacdeaeb670f88ad0">  245</a></span>    ObjectiveFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a964de0c9fffbb79cacdeaeb670f88ad0">objective</a>() { <span class="keywordflow">return</span> this-&gt;m_objective; }</div>
+<div class="line"><a id="l00246" name="l00246"></a><span class="lineno">  246</span></div>
+<div class="line"><a id="l00251" name="l00251"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#ab1e5e27b8ebf51b65c9f3be5574eb0f1">  251</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ab1e5e27b8ebf51b65c9f3be5574eb0f1">objective</a>( ObjectiveFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a964de0c9fffbb79cacdeaeb670f88ad0">objective</a> ) { this-&gt;m_objective = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a964de0c9fffbb79cacdeaeb670f88ad0">objective</a>; }</div>
+<div class="line"><a id="l00252" name="l00252"></a><span class="lineno">  252</span></div>
+<div class="line"><a id="l00257" name="l00257"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#aaf1a601b2f07c5d5f74a32e776c1d0bd">  257</a></span>    ObjectiveGradientFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#aaf1a601b2f07c5d5f74a32e776c1d0bd">objective_gradient</a>() { <span class="keywordflow">return</span> this-&gt;m_objective_gradient; }</div>
+<div class="line"><a id="l00258" name="l00258"></a><span class="lineno">  258</span></div>
+<div class="foldopen" id="foldopen00263" data-start="{" data-end="}">
+<div class="line"><a id="l00263" name="l00263"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a213996cfe218a6966382ac5fe4581ee1">  263</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a213996cfe218a6966382ac5fe4581ee1">objective_gradient</a>( ObjectiveGradientFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#aaf1a601b2f07c5d5f74a32e776c1d0bd">objective_gradient</a> )</div>
+<div class="line"><a id="l00264" name="l00264"></a><span class="lineno">  264</span>    { this-&gt;m_objective_gradient = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#aaf1a601b2f07c5d5f74a32e776c1d0bd">objective_gradient</a>; }</div>
+</div>
+<div class="line"><a id="l00265" name="l00265"></a><span class="lineno">  265</span></div>
+<div class="line"><a id="l00270" name="l00270"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#af2587d77f864838a6222b5939332e556">  270</a></span>    ConstraintsFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#af2587d77f864838a6222b5939332e556">constraints</a>() { <span class="keywordflow">return</span> this-&gt;m_constraints; }</div>
+<div class="line"><a id="l00271" name="l00271"></a><span class="lineno">  271</span></div>
+<div class="line"><a id="l00276" name="l00276"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a71f376fcf7cc287907796afa22a0ec0d">  276</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a71f376fcf7cc287907796afa22a0ec0d">constraints</a>( ConstraintsFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#af2587d77f864838a6222b5939332e556">constraints</a> ) { this-&gt;m_constraints = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#af2587d77f864838a6222b5939332e556">constraints</a>; }</div>
+<div class="line"><a id="l00277" name="l00277"></a><span class="lineno">  277</span></div>
+<div class="line"><a id="l00282" name="l00282"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#ab3523826899cb5804189890c81d33e16">  282</a></span>    ConstraintsJacobianFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ab3523826899cb5804189890c81d33e16">constraints_jacobian</a>() { <span class="keywordflow">return</span> this-&gt;m_constraints_jacobian; }</div>
+<div class="line"><a id="l00283" name="l00283"></a><span class="lineno">  283</span></div>
+<div class="foldopen" id="foldopen00288" data-start="{" data-end="}">
+<div class="line"><a id="l00288" name="l00288"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a75d79ace71a796d86537e48e5a5d15ee">  288</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a75d79ace71a796d86537e48e5a5d15ee">constraints_jacobian</a>( ConstraintsJacobianFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ab3523826899cb5804189890c81d33e16">constraints_jacobian</a> )</div>
+<div class="line"><a id="l00289" name="l00289"></a><span class="lineno">  289</span>    { this-&gt;m_constraints_jacobian = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ab3523826899cb5804189890c81d33e16">constraints_jacobian</a>; }</div>
+</div>
+<div class="line"><a id="l00290" name="l00290"></a><span class="lineno">  290</span></div>
+<div class="line"><a id="l00295" name="l00295"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#adb257967d0b354296856859fa819caec">  295</a></span>    BoundsFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#adb257967d0b354296856859fa819caec">primal_lower_bounds</a>() { <span class="keywordflow">return</span> this-&gt;m_primal_lower_bounds; }</div>
+<div class="line"><a id="l00296" name="l00296"></a><span class="lineno">  296</span></div>
+<div class="foldopen" id="foldopen00301" data-start="{" data-end="}">
+<div class="line"><a id="l00301" name="l00301"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a0478665a272f7bca3944351a3c17204f">  301</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a0478665a272f7bca3944351a3c17204f">primal_lower_bounds</a>( BoundsFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#adb257967d0b354296856859fa819caec">primal_lower_bounds</a> )</div>
+<div class="line"><a id="l00302" name="l00302"></a><span class="lineno">  302</span>    { this-&gt;m_primal_lower_bounds = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#adb257967d0b354296856859fa819caec">primal_lower_bounds</a>; }</div>
+</div>
+<div class="line"><a id="l00303" name="l00303"></a><span class="lineno">  303</span></div>
+<div class="line"><a id="l00308" name="l00308"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#ad86f8cd99b9d47a5bb593818ffd601b8">  308</a></span>    BoundsFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ad86f8cd99b9d47a5bb593818ffd601b8">primal_upper_bounds</a>() { <span class="keywordflow">return</span> this-&gt;m_primal_upper_bounds; }</div>
+<div class="line"><a id="l00309" name="l00309"></a><span class="lineno">  309</span></div>
+<div class="foldopen" id="foldopen00314" data-start="{" data-end="}">
+<div class="line"><a id="l00314" name="l00314"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#ab65a2dc0bad727cdd3026ae562734ee1">  314</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ab65a2dc0bad727cdd3026ae562734ee1">primal_upper_bounds</a>( BoundsFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ad86f8cd99b9d47a5bb593818ffd601b8">primal_upper_bounds</a> )</div>
+<div class="line"><a id="l00315" name="l00315"></a><span class="lineno">  315</span>    { this-&gt;m_primal_upper_bounds = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ad86f8cd99b9d47a5bb593818ffd601b8">primal_upper_bounds</a>; }</div>
+</div>
+<div class="line"><a id="l00316" name="l00316"></a><span class="lineno">  316</span></div>
+<div class="line"><a id="l00321" name="l00321"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a05990389301771657ea18eaa4e2c8f2b">  321</a></span>    BoundsFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a05990389301771657ea18eaa4e2c8f2b">constraints_lower_bounds</a>() { <span class="keywordflow">return</span> this-&gt;m_constraints_lower_bounds; }</div>
+<div class="line"><a id="l00322" name="l00322"></a><span class="lineno">  322</span></div>
+<div class="foldopen" id="foldopen00327" data-start="{" data-end="}">
+<div class="line"><a id="l00327" name="l00327"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a64038eded24bd69c303a260a99942277">  327</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a64038eded24bd69c303a260a99942277">constraints_lower_bounds</a>( BoundsFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a05990389301771657ea18eaa4e2c8f2b">constraints_lower_bounds</a> )</div>
+<div class="line"><a id="l00328" name="l00328"></a><span class="lineno">  328</span>    { this-&gt;m_constraints_lower_bounds = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a05990389301771657ea18eaa4e2c8f2b">constraints_lower_bounds</a>; }</div>
+</div>
+<div class="line"><a id="l00329" name="l00329"></a><span class="lineno">  329</span></div>
+<div class="line"><a id="l00334" name="l00334"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#ad3cc0b1c826912b10a3ae70596894970">  334</a></span>    BoundsFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ad3cc0b1c826912b10a3ae70596894970">constraints_upper_bounds</a>() { <span class="keywordflow">return</span> this-&gt;m_constraints_upper_bounds; }</div>
+<div class="line"><a id="l00335" name="l00335"></a><span class="lineno">  335</span></div>
+<div class="foldopen" id="foldopen00340" data-start="{" data-end="}">
+<div class="line"><a id="l00340" name="l00340"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a05a32b19db233fcdc81cfffb005add8e">  340</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a05a32b19db233fcdc81cfffb005add8e">constraints_upper_bounds</a>( BoundsFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ad3cc0b1c826912b10a3ae70596894970">constraints_upper_bounds</a> )</div>
+<div class="line"><a id="l00341" name="l00341"></a><span class="lineno">  341</span>    { this-&gt;m_constraints_upper_bounds = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ad3cc0b1c826912b10a3ae70596894970">constraints_upper_bounds</a>; }</div>
+</div>
+<div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span></div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#abce2cb2564550989d3cab81c52b38ddd">  347</a></span>    LagrangianHessianFunc &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#abce2cb2564550989d3cab81c52b38ddd">lagrangian_hessian</a>() { <span class="keywordflow">return</span> this-&gt;m_lagrangian_hessian; }</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span></div>
+<div class="foldopen" id="foldopen00353" data-start="{" data-end="}">
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a451f40caf7a30a68523042ab42a9d059">  353</a></span>    <span class="keywordtype">void</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a451f40caf7a30a68523042ab42a9d059">lagrangian_hessian</a>( LagrangianHessianFunc <span class="keyword">const</span> &amp; <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#abce2cb2564550989d3cab81c52b38ddd">lagrangian_hessian</a> )</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>    { this-&gt;m_lagrangian_hessian = <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#abce2cb2564550989d3cab81c52b38ddd">lagrangian_hessian</a>; }</div>
+</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#af9c4118fd13070cc8ee966fd2dd11914">  362</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#af9c4118fd13070cc8ee966fd2dd11914">objective</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Real &amp; out )<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> this-&gt;m_objective( x, out ); }</div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span></div>
+<div class="foldopen" id="foldopen00370" data-start="{" data-end="}">
+<div class="line"><a id="l00370" name="l00370"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#ae8f7a5f08d3e0c6554df469cf03a9f16">  370</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#ae8f7a5f08d3e0c6554df469cf03a9f16">objective_gradient</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Vector&lt;Real&gt; &amp; out )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00371" name="l00371"></a><span class="lineno">  371</span><span class="keyword">    </span>{ <span class="keywordflow">return</span> this-&gt;m_objective_gradient( x, out ); }</div>
+</div>
+<div class="line"><a id="l00372" name="l00372"></a><span class="lineno">  372</span></div>
+<div class="foldopen" id="foldopen00379" data-start="{" data-end="}">
+<div class="line"><a id="l00379" name="l00379"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#aba316516f087147b7bdf148db6b82e24">  379</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#aba316516f087147b7bdf148db6b82e24">constraints</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Vector&lt;Real&gt; &amp; out )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00380" name="l00380"></a><span class="lineno">  380</span><span class="keyword">    </span>{ <span class="keywordflow">return</span> this-&gt;m_constraints( x, out ); }</div>
+</div>
+<div class="line"><a id="l00381" name="l00381"></a><span class="lineno">  381</span></div>
+<div class="foldopen" id="foldopen00388" data-start="{" data-end="}">
+<div class="line"><a id="l00388" name="l00388"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a4f5fb6c050f04521ce7e8db73a6a1567">  388</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a4f5fb6c050f04521ce7e8db73a6a1567">constraints_jacobian</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, SparseMatrix&lt;Real&gt; &amp; out )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00389" name="l00389"></a><span class="lineno">  389</span><span class="keyword">    </span>{ <span class="keywordflow">return</span> this-&gt;m_constraints_jacobian( x, out ); }</div>
+</div>
+<div class="line"><a id="l00390" name="l00390"></a><span class="lineno">  390</span></div>
+<div class="foldopen" id="foldopen00398" data-start="{" data-end="}">
+<div class="line"><a id="l00398" name="l00398"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a62b58d6c700ee62ffa49216c50dc8fe8">  398</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a62b58d6c700ee62ffa49216c50dc8fe8">lagrangian_hessian</a>( Vector&lt;Real&gt; <span class="keyword">const</span> &amp; x, Vector&lt;Real&gt; <span class="keyword">const</span> &amp; l, SparseMatrix&lt;Real&gt; &amp; out )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00399" name="l00399"></a><span class="lineno">  399</span><span class="keyword">    </span>{ <span class="keywordflow">return</span> this-&gt;m_lagrangian_hessian( x, l, out ); }</div>
+</div>
+<div class="line"><a id="l00400" name="l00400"></a><span class="lineno">  400</span></div>
+<div class="line"><a id="l00406" name="l00406"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a47ee509bd3a911a3098ec25d7a746726">  406</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a47ee509bd3a911a3098ec25d7a746726">primal_lower_bounds</a>( Vector&lt;Real&gt; &amp; out )<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> this-&gt;m_primal_lower_bounds( out ); }</div>
+<div class="line"><a id="l00407" name="l00407"></a><span class="lineno">  407</span></div>
+<div class="line"><a id="l00413" name="l00413"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#afc53161e878dd58ead7bcb6f84af77fa">  413</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#afc53161e878dd58ead7bcb6f84af77fa">primal_upper_bounds</a>( Vector&lt;Real&gt; &amp; out )<span class="keyword"> const override </span>{ <span class="keywordflow">return</span> this-&gt;m_primal_upper_bounds( out ); }</div>
+<div class="line"><a id="l00414" name="l00414"></a><span class="lineno">  414</span></div>
+<div class="foldopen" id="foldopen00420" data-start="{" data-end="}">
+<div class="line"><a id="l00420" name="l00420"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a1d2b52971808871806b4f3833a72e223">  420</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a1d2b52971808871806b4f3833a72e223">constraints_lower_bounds</a>( Vector&lt;Real&gt; &amp; out )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00421" name="l00421"></a><span class="lineno">  421</span><span class="keyword">    </span>{ <span class="keywordflow">return</span> this-&gt;m_constraints_lower_bounds( out ); }</div>
+</div>
+<div class="line"><a id="l00422" name="l00422"></a><span class="lineno">  422</span></div>
+<div class="foldopen" id="foldopen00428" data-start="{" data-end="}">
+<div class="line"><a id="l00428" name="l00428"></a><span class="lineno"><a class="line" href="class_pipal_1_1_problem_wrapper.html#a0165ac5927265dee8fd1608ebe255036">  428</a></span>    <span class="keywordtype">bool</span> <a class="code hl_function" href="class_pipal_1_1_problem_wrapper.html#a0165ac5927265dee8fd1608ebe255036">constraints_upper_bounds</a>( Vector&lt;Real&gt; &amp; out )<span class="keyword"> const override</span></div>
+<div class="line"><a id="l00429" name="l00429"></a><span class="lineno">  429</span><span class="keyword">    </span>{ <span class="keywordflow">return</span> this-&gt;m_constraints_upper_bounds( out ); }</div>
+</div>
+<div class="line"><a id="l00430" name="l00430"></a><span class="lineno">  430</span> </div>
+<div class="line"><a id="l00431" name="l00431"></a><span class="lineno">  431</span>  };  <span class="comment">// class ProblemWrapper</span></div>
+</div>
+<div class="line"><a id="l00432" name="l00432"></a><span class="lineno">  432</span> </div>
+<div class="line"><a id="l00433" name="l00433"></a><span class="lineno">  433</span>}  <span class="comment">// namespace Pipal</span></div>
+<div class="line"><a id="l00434" name="l00434"></a><span class="lineno">  434</span> </div>
+<div class="line"><a id="l00435" name="l00435"></a><span class="lineno">  435</span><span class="preprocessor">#endif  </span><span class="comment">// INCLUDE_PIPAL_PROBLEM_HXX</span></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a006fe563cfa33baea45665fc268df371"><div class="ttname"><a href="class_pipal_1_1_problem.html#a006fe563cfa33baea45665fc268df371">Pipal::Problem::primal_lower_bounds</a></div><div class="ttdeci">virtual bool primal_lower_bounds(Vector&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Lower bounds on the primal variables.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a0a891d7ae61e53df1ca479280b086c78"><div class="ttname"><a href="class_pipal_1_1_problem.html#a0a891d7ae61e53df1ca479280b086c78">Pipal::Problem::~Problem</a></div><div class="ttdeci">virtual ~Problem()=default</div><div class="ttdoc">Default destructor.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a17a09a4f7e33fe51351ffc9527fd17e3"><div class="ttname"><a href="class_pipal_1_1_problem.html#a17a09a4f7e33fe51351ffc9527fd17e3">Pipal::Problem::lagrangian_hessian</a></div><div class="ttdeci">virtual bool lagrangian_hessian(Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; const &amp;l, SparseMatrix&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Evaluate the Hessian of the Lagrangian function with respect to the primal variables.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a609c95afa02ee066db995e125f6bf7ce"><div class="ttname"><a href="class_pipal_1_1_problem.html#a609c95afa02ee066db995e125f6bf7ce">Pipal::Problem::name</a></div><div class="ttdeci">void name(std::string const &amp;t_name)</div><div class="ttdoc">Set the name of the optimization problem.</div><div class="ttdef"><b>Definition</b> Problem.hxx:89</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a624edfa6b48d5875f64f85ac6833af69"><div class="ttname"><a href="class_pipal_1_1_problem.html#a624edfa6b48d5875f64f85ac6833af69">Pipal::Problem::Problem</a></div><div class="ttdeci">Problem(std::string t_name)</div><div class="ttdoc">Problem constructor.</div><div class="ttdef"><b>Definition</b> Problem.hxx:48</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a6a45850267f913a81ba8276ea5e0bf83"><div class="ttname"><a href="class_pipal_1_1_problem.html#a6a45850267f913a81ba8276ea5e0bf83">Pipal::Problem::operator=</a></div><div class="ttdeci">Problem &amp; operator=(Problem const &amp;)=delete</div><div class="ttdoc">Deleted assignment operator.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a8e36a44394e6555abc0e5a33f12b4b02"><div class="ttname"><a href="class_pipal_1_1_problem.html#a8e36a44394e6555abc0e5a33f12b4b02">Pipal::Problem::constraints_lower_bounds</a></div><div class="ttdeci">virtual bool constraints_lower_bounds(Vector&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Lower bounds on the constraints.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a9286997812db11c48626a29da725858a"><div class="ttname"><a href="class_pipal_1_1_problem.html#a9286997812db11c48626a29da725858a">Pipal::Problem::primal_upper_bounds</a></div><div class="ttdeci">virtual bool primal_upper_bounds(Vector&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Upper bounds on the primal variables.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a975d102522783557d6df7eb4ae51c3af"><div class="ttname"><a href="class_pipal_1_1_problem.html#a975d102522783557d6df7eb4ae51c3af">Pipal::Problem::objective</a></div><div class="ttdeci">virtual bool objective(Vector&lt; Real &gt; const &amp;x, Real &amp;out) const =0</div><div class="ttdoc">Evaluate the objective function.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_a9dd0cd10c4b59950b87abc1c6af8775c"><div class="ttname"><a href="class_pipal_1_1_problem.html#a9dd0cd10c4b59950b87abc1c6af8775c">Pipal::Problem::constraints_upper_bounds</a></div><div class="ttdeci">virtual bool constraints_upper_bounds(Vector&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Upper bounds on the constraints.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_aa31435389ab16e7fa8ce559de9f63166"><div class="ttname"><a href="class_pipal_1_1_problem.html#aa31435389ab16e7fa8ce559de9f63166">Pipal::Problem::constraints</a></div><div class="ttdeci">virtual bool constraints(Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Evaluate the constraints function.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_ab34dec6c8a6cb3a2220c2287f8750a53"><div class="ttname"><a href="class_pipal_1_1_problem.html#ab34dec6c8a6cb3a2220c2287f8750a53">Pipal::Problem::Problem</a></div><div class="ttdeci">Problem(Problem &amp;&amp;)=delete</div><div class="ttdoc">Deleted move constructor.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_ac269b23eaf78f8d72bf6a97a234c7dc8"><div class="ttname"><a href="class_pipal_1_1_problem.html#ac269b23eaf78f8d72bf6a97a234c7dc8">Pipal::Problem::Problem</a></div><div class="ttdeci">Problem(Problem const &amp;)=delete</div><div class="ttdoc">Deleted copy constructor.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_ac7e8fda6a27f09fa1f4a14d87a5b9b43"><div class="ttname"><a href="class_pipal_1_1_problem.html#ac7e8fda6a27f09fa1f4a14d87a5b9b43">Pipal::Problem::constraints_jacobian</a></div><div class="ttdeci">virtual bool constraints_jacobian(Vector&lt; Real &gt; const &amp;x, SparseMatrix&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Evaluate the Jacobian of the constraints function with respect to the primal variables.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_adc9727c83348943e2149d2b2d84dedd2"><div class="ttname"><a href="class_pipal_1_1_problem.html#adc9727c83348943e2149d2b2d84dedd2">Pipal::Problem::operator=</a></div><div class="ttdeci">Problem &amp; operator=(Problem &amp;&amp;)=delete</div><div class="ttdoc">Deleted move assignment operator.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_adca4611908092835d82a56c167e9dda1"><div class="ttname"><a href="class_pipal_1_1_problem.html#adca4611908092835d82a56c167e9dda1">Pipal::Problem::Problem</a></div><div class="ttdeci">Problem()=default</div><div class="ttdoc">Default constructor.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_adcc5ed78fcff43dcdf3f5f57f55b8348"><div class="ttname"><a href="class_pipal_1_1_problem.html#adcc5ed78fcff43dcdf3f5f57f55b8348">Pipal::Problem::name</a></div><div class="ttdeci">std::string const &amp; name() const</div><div class="ttdoc">Get the name of the optimization problem.</div><div class="ttdef"><b>Definition</b> Problem.hxx:83</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_html_af7f73cf7913eb5d1da02079546a9106d"><div class="ttname"><a href="class_pipal_1_1_problem.html#af7f73cf7913eb5d1da02079546a9106d">Pipal::Problem::objective_gradient</a></div><div class="ttdeci">virtual bool objective_gradient(Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; &amp;out) const =0</div><div class="ttdoc">Evaluate the gradient of the objective function.</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a0165ac5927265dee8fd1608ebe255036"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a0165ac5927265dee8fd1608ebe255036">Pipal::ProblemWrapper::constraints_upper_bounds</a></div><div class="ttdeci">bool constraints_upper_bounds(Vector&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Upper bounds on the constraints.</div><div class="ttdef"><b>Definition</b> Problem.hxx:428</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a0478665a272f7bca3944351a3c17204f"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a0478665a272f7bca3944351a3c17204f">Pipal::ProblemWrapper::primal_lower_bounds</a></div><div class="ttdeci">void primal_lower_bounds(BoundsFunc const &amp;primal_lower_bounds)</div><div class="ttdoc">Set the lower bounds on the primal variables function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:301</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a05990389301771657ea18eaa4e2c8f2b"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a05990389301771657ea18eaa4e2c8f2b">Pipal::ProblemWrapper::constraints_lower_bounds</a></div><div class="ttdeci">BoundsFunc &amp; constraints_lower_bounds()</div><div class="ttdoc">Get the lower bounds on the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:321</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a05a32b19db233fcdc81cfffb005add8e"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a05a32b19db233fcdc81cfffb005add8e">Pipal::ProblemWrapper::constraints_upper_bounds</a></div><div class="ttdeci">void constraints_upper_bounds(BoundsFunc const &amp;constraints_upper_bounds)</div><div class="ttdoc">Set the upper bounds on the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:340</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a1d2b52971808871806b4f3833a72e223"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a1d2b52971808871806b4f3833a72e223">Pipal::ProblemWrapper::constraints_lower_bounds</a></div><div class="ttdeci">bool constraints_lower_bounds(Vector&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Lower bounds on the constraints.</div><div class="ttdef"><b>Definition</b> Problem.hxx:420</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a213996cfe218a6966382ac5fe4581ee1"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a213996cfe218a6966382ac5fe4581ee1">Pipal::ProblemWrapper::objective_gradient</a></div><div class="ttdeci">void objective_gradient(ObjectiveGradientFunc const &amp;objective_gradient)</div><div class="ttdoc">Set the gradient of the objective function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:263</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a451f40caf7a30a68523042ab42a9d059"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a451f40caf7a30a68523042ab42a9d059">Pipal::ProblemWrapper::lagrangian_hessian</a></div><div class="ttdeci">void lagrangian_hessian(LagrangianHessianFunc const &amp;lagrangian_hessian)</div><div class="ttdoc">Set the Hessian of the Lagrangian function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:353</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a47ee509bd3a911a3098ec25d7a746726"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a47ee509bd3a911a3098ec25d7a746726">Pipal::ProblemWrapper::primal_lower_bounds</a></div><div class="ttdeci">bool primal_lower_bounds(Vector&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Lower bounds on the primal variables.</div><div class="ttdef"><b>Definition</b> Problem.hxx:406</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a4f5fb6c050f04521ce7e8db73a6a1567"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a4f5fb6c050f04521ce7e8db73a6a1567">Pipal::ProblemWrapper::constraints_jacobian</a></div><div class="ttdeci">bool constraints_jacobian(Vector&lt; Real &gt; const &amp;x, SparseMatrix&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Evaluate the Jacobian of the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:388</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a62b58d6c700ee62ffa49216c50dc8fe8"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a62b58d6c700ee62ffa49216c50dc8fe8">Pipal::ProblemWrapper::lagrangian_hessian</a></div><div class="ttdeci">bool lagrangian_hessian(Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; const &amp;l, SparseMatrix&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Evaluate the Hessian of the Lagrangian function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:398</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a64038eded24bd69c303a260a99942277"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a64038eded24bd69c303a260a99942277">Pipal::ProblemWrapper::constraints_lower_bounds</a></div><div class="ttdeci">void constraints_lower_bounds(BoundsFunc const &amp;constraints_lower_bounds)</div><div class="ttdoc">Set the lower bounds on the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:327</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a71f376fcf7cc287907796afa22a0ec0d"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a71f376fcf7cc287907796afa22a0ec0d">Pipal::ProblemWrapper::constraints</a></div><div class="ttdeci">void constraints(ConstraintsFunc const &amp;constraints)</div><div class="ttdoc">Set the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:276</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a75d79ace71a796d86537e48e5a5d15ee"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a75d79ace71a796d86537e48e5a5d15ee">Pipal::ProblemWrapper::constraints_jacobian</a></div><div class="ttdeci">void constraints_jacobian(ConstraintsJacobianFunc const &amp;constraints_jacobian)</div><div class="ttdoc">Set the Jacobian of the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:288</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a82f9ea956bd235cbb56efafdd0ed0323"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a82f9ea956bd235cbb56efafdd0ed0323">Pipal::ProblemWrapper::ProblemWrapper</a></div><div class="ttdeci">ProblemWrapper(std::string const &amp;t_name, ObjectiveFunc const &amp;t_objective, ObjectiveGradientFunc const &amp;t_objective_gradient, ConstraintsFunc const &amp;t_constraints, ConstraintsJacobianFunc const &amp;t_constraints_jacobian, LagrangianHessianFunc const &amp;t_lagrangian_hessian, BoundsFunc const &amp;t_primal_lower_bounds, BoundsFunc const &amp;t_primal_upper_bounds, BoundsFunc const &amp;t_constraints_lower_bounds, BoundsFunc const &amp;t_constraints_upper_bounds)</div><div class="ttdoc">Constructor for the ProblemWrapper class (without the Hessian of the Lagrangian).</div><div class="ttdef"><b>Definition</b> Problem.hxx:212</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a964de0c9fffbb79cacdeaeb670f88ad0"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a964de0c9fffbb79cacdeaeb670f88ad0">Pipal::ProblemWrapper::objective</a></div><div class="ttdeci">ObjectiveFunc &amp; objective()</div><div class="ttdoc">Get the objective function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:245</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_a9f36a55911dd82defc3fc9c36e1fd675"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#a9f36a55911dd82defc3fc9c36e1fd675">Pipal::ProblemWrapper::~ProblemWrapper</a></div><div class="ttdeci">~ProblemWrapper() override</div><div class="ttdoc">Default destructor for the ProblemWrapper class.</div><div class="ttdef"><b>Definition</b> Problem.hxx:239</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_aaf1a601b2f07c5d5f74a32e776c1d0bd"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#aaf1a601b2f07c5d5f74a32e776c1d0bd">Pipal::ProblemWrapper::objective_gradient</a></div><div class="ttdeci">ObjectiveGradientFunc &amp; objective_gradient()</div><div class="ttdoc">Get the gradient of the objective function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:257</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_ab1e5e27b8ebf51b65c9f3be5574eb0f1"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#ab1e5e27b8ebf51b65c9f3be5574eb0f1">Pipal::ProblemWrapper::objective</a></div><div class="ttdeci">void objective(ObjectiveFunc const &amp;objective)</div><div class="ttdoc">Set the objective function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:251</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_ab3523826899cb5804189890c81d33e16"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#ab3523826899cb5804189890c81d33e16">Pipal::ProblemWrapper::constraints_jacobian</a></div><div class="ttdeci">ConstraintsJacobianFunc &amp; constraints_jacobian()</div><div class="ttdoc">Get the Jacobian of the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:282</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_ab65a2dc0bad727cdd3026ae562734ee1"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#ab65a2dc0bad727cdd3026ae562734ee1">Pipal::ProblemWrapper::primal_upper_bounds</a></div><div class="ttdeci">void primal_upper_bounds(BoundsFunc const &amp;primal_upper_bounds)</div><div class="ttdoc">Set the upper bounds on the primal variables function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:314</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_aba316516f087147b7bdf148db6b82e24"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#aba316516f087147b7bdf148db6b82e24">Pipal::ProblemWrapper::constraints</a></div><div class="ttdeci">bool constraints(Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Evaluate the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:379</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_abce2cb2564550989d3cab81c52b38ddd"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#abce2cb2564550989d3cab81c52b38ddd">Pipal::ProblemWrapper::lagrangian_hessian</a></div><div class="ttdeci">LagrangianHessianFunc &amp; lagrangian_hessian()</div><div class="ttdoc">Get the Hessian of the Lagrangian function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:347</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_ad3cc0b1c826912b10a3ae70596894970"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#ad3cc0b1c826912b10a3ae70596894970">Pipal::ProblemWrapper::constraints_upper_bounds</a></div><div class="ttdeci">BoundsFunc &amp; constraints_upper_bounds()</div><div class="ttdoc">Get the upper bounds on the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:334</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_ad86f8cd99b9d47a5bb593818ffd601b8"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#ad86f8cd99b9d47a5bb593818ffd601b8">Pipal::ProblemWrapper::primal_upper_bounds</a></div><div class="ttdeci">BoundsFunc &amp; primal_upper_bounds()</div><div class="ttdoc">Get the upper bounds on the primal variables function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:308</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_adb257967d0b354296856859fa819caec"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#adb257967d0b354296856859fa819caec">Pipal::ProblemWrapper::primal_lower_bounds</a></div><div class="ttdeci">BoundsFunc &amp; primal_lower_bounds()</div><div class="ttdoc">Get the lower bounds on the primal variables function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:295</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_ae8f7a5f08d3e0c6554df469cf03a9f16"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#ae8f7a5f08d3e0c6554df469cf03a9f16">Pipal::ProblemWrapper::objective_gradient</a></div><div class="ttdeci">bool objective_gradient(Vector&lt; Real &gt; const &amp;x, Vector&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Evaluate the gradient of the objective function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:370</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_af2587d77f864838a6222b5939332e556"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#af2587d77f864838a6222b5939332e556">Pipal::ProblemWrapper::constraints</a></div><div class="ttdeci">ConstraintsFunc &amp; constraints()</div><div class="ttdoc">Get the constraints function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:270</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_af9c4118fd13070cc8ee966fd2dd11914"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#af9c4118fd13070cc8ee966fd2dd11914">Pipal::ProblemWrapper::objective</a></div><div class="ttdeci">bool objective(Vector&lt; Real &gt; const &amp;x, Real &amp;out) const override</div><div class="ttdoc">Evaluate the objective function.</div><div class="ttdef"><b>Definition</b> Problem.hxx:362</div></div>
+<div class="ttc" id="aclass_pipal_1_1_problem_wrapper_html_afc53161e878dd58ead7bcb6f84af77fa"><div class="ttname"><a href="class_pipal_1_1_problem_wrapper.html#afc53161e878dd58ead7bcb6f84af77fa">Pipal::ProblemWrapper::primal_upper_bounds</a></div><div class="ttdeci">bool primal_upper_bounds(Vector&lt; Real &gt; &amp;out) const override</div><div class="ttdoc">Upper bounds on the primal variables.</div><div class="ttdef"><b>Definition</b> Problem.hxx:413</div></div>
+<div class="ttc" id="anamespace_pipal_html"><div class="ttname"><a href="namespace_pipal.html">Pipal</a></div><div class="ttdoc">Namespace for the Pipal library.</div><div class="ttdef"><b>Definition</b> Acceptance.hxx:17</div></div>
+</div><!-- fragment --></div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+.. meta::92ecba29d6345b7b773fb96f2bd5908755aa560edd1e5bb6b4a7b4e008fe84cd2d04d571ce52ee330b9f7099d300095257e9162892c43d1b43860122ad8bb6d3
+
+:orphan:
+
+.. title:: Clothoids: Pipal Namespace Reference
+
+Pipal Namespace Reference
+=========================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: namespace_pipal.html

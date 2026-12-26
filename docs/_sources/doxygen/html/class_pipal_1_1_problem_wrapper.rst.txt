@@ -1,0 +1,14 @@
+.. meta::4276af292e7500874f1f61d15a8dbc45799cfc546c1744b85b5c84b2ff56e2772daef4c261f59182935b818bc16a12e440ffe80beba2eb7d5f7f44c3a0e6061c
+
+:orphan:
+
+.. title:: Clothoids: Pipal::ProblemWrapper&lt; Real &gt; Class Template Reference
+
+ProblemWrapper&lt; Real &gt; Class Template Reference
+=====================================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_pipal_1_1_problem_wrapper.html

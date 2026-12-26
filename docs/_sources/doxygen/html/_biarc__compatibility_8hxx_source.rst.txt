@@ -1,11 +1,11 @@
-.. meta::6bc36cd605e9b0896f181d64b59a5ad36e891d28cc84afcc8bbf88aa0c9090519adb2d2beaf5b8362716afded1940aa882fb6dc2407b2b4be05775af8e58c4aa
+.. meta::5434c45ebd6b544735217537b2828b3e5135d6616f937446af79d5025b043635ac7a3850a649db0da8b7a5eb29da6f3a754d53096ce7d7cb71383ccdf2105425
 
 :orphan:
 
-.. title:: Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Biarc_compatibility.hxx Source File
+.. title:: Clothoids: include/Clothoids/Biarc_compatibility.hxx Source File
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/src/Clothoids/Biarc\_compatibility.hxx Source File
-======================================================================================================================================
+include/Clothoids/Biarc\_compatibility.hxx Source File
+======================================================
 
 .. container:: doxygen-content
 

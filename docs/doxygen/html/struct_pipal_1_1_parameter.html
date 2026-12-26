@@ -1,0 +1,1408 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: Pipal::Parameter&amp;lt; Real &amp;gt; Struct Template Reference &#8212; Clothoids</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/struct_pipal_1_1_parameter';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: Pipal::Parameter&amp;lt; Real &amp;gt; Struct Template Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="parameter-lt-real-gt-struct-template-reference">
+<h1>Parameter&amp;lt; Real &amp;gt; Struct Template Reference<a class="headerlink" href="#parameter-lt-real-gt-struct-template-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clothoids: Pipal::Parameter&lt; Real &gt; Struct Template Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Clothoids
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+<div id="nav-path" class="navpath">
+  <ul>
+<li class="navelem"><a href="namespace_pipal.html">Pipal</a></li><li class="navelem"><a href="struct_pipal_1_1_parameter.html">Parameter</a></li>  </ul>
+</div>
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
+<a href="#pub-static-attribs">Static Public Attributes</a> &#124;
+<a href="struct_pipal_1_1_parameter-members.html">List of all members</a>  </div>
+  <div class="headertitle"><div class="title">Pipal::Parameter&lt; Real &gt; Struct Template Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Internal parameters for the solver algorithm.  
+ <a href="#details">More...</a></p>
+
+<p><code>#include &lt;<a class="el" href="_types_8hxx_source.html">Pipal/Types.hxx</a>&gt;</code></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
+Public Member Functions</h2></td></tr>
+<tr class="memitem:a9db7e373f757c650d6393d4df7e42061" id="r_a9db7e373f757c650d6393d4df7e42061"><td class="memItemLeft"><a id="a9db7e373f757c650d6393d4df7e42061" name="a9db7e373f757c650d6393d4df7e42061"></a>
+&#160;</td><td class="memItemRight"><b>Parameter</b> ()=default</td></tr>
+<tr class="memdesc:a9db7e373f757c650d6393d4df7e42061"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default constructor. <br /></td></tr>
+<tr class="memitem:ac7132da098396d99e07d88375309977d" id="r_ac7132da098396d99e07d88375309977d"><td class="memItemLeft"><a id="ac7132da098396d99e07d88375309977d" name="ac7132da098396d99e07d88375309977d"></a>
+&#160;</td><td class="memItemRight"><b>Parameter</b> (Parameter const &amp;)=delete</td></tr>
+<tr class="memdesc:ac7132da098396d99e07d88375309977d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete copy constructor and assignment operator. <br /></td></tr>
+<tr class="memitem:a7139a8449fdc8912741c3213f15e28d3" id="r_a7139a8449fdc8912741c3213f15e28d3"><td class="memItemLeft"><a id="a7139a8449fdc8912741c3213f15e28d3" name="a7139a8449fdc8912741c3213f15e28d3"></a>
+<a class="el" href="#a9db7e373f757c650d6393d4df7e42061">Parameter</a> &amp;&#160;</td><td class="memItemRight"><b>operator=</b> (<a class="el" href="#a9db7e373f757c650d6393d4df7e42061">Parameter</a> const &amp;)=delete</td></tr>
+<tr class="memdesc:a7139a8449fdc8912741c3213f15e28d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete copy constructor and assignment operator. <br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-attribs" class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:adef54a2a4d69f6070f77dee82ea5d471" id="r_adef54a2a4d69f6070f77dee82ea5d471"><td class="memItemLeft">Real&#160;</td><td class="memItemRight"><a class="el" href="#adef54a2a4d69f6070f77dee82ea5d471">opt_err_tol</a> { 1.0e-6 }</td></tr>
+<tr class="memitem:a435c1e0779568d3530e53cbe937e679c" id="r_a435c1e0779568d3530e53cbe937e679c"><td class="memItemLeft"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a435c1e0779568d3530e53cbe937e679c">iter_max</a> { 1000 }</td></tr>
+<tr class="memitem:a1f001154d72fdafdcbc3daba7587acee" id="r_a1f001154d72fdafdcbc3daba7587acee"><td class="memItemLeft"><a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354">Algorithm</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1f001154d72fdafdcbc3daba7587acee">algorithm</a> { Algorithm::ADAPTIVE }</td></tr>
+<tr class="memitem:a5a0e0f1203ad9b090615cff78176ef9d" id="r_a5a0e0f1203ad9b090615cff78176ef9d"><td class="memItemLeft">Real&#160;</td><td class="memItemRight"><a class="el" href="#a5a0e0f1203ad9b090615cff78176ef9d">mu_max_exp</a> { 0.0 }</td></tr>
+<tr class="memitem:a012ae56745c303de4601a96fce9c307f" id="r_a012ae56745c303de4601a96fce9c307f"><td class="memItemLeft"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a012ae56745c303de4601a96fce9c307f">bfgs_update_freq</a> { 20 }</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-pub-static-attribs" class="groupheader"><a id="pub-static-attribs" name="pub-static-attribs"></a>
+Static Public Attributes</h2></td></tr>
+<tr class="memitem:ab3ce5d9073b8e922608026940439553d" id="r_ab3ce5d9073b8e922608026940439553d"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#ab3ce5d9073b8e922608026940439553d">rhs_bnd</a> { 1.0e+18 }</td></tr>
+<tr class="memitem:a0cecdaffd9c9a74e0cc8913aa265fd33" id="r_a0cecdaffd9c9a74e0cc8913aa265fd33"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a0cecdaffd9c9a74e0cc8913aa265fd33">grad_max</a> { 1.0e+02 }</td></tr>
+<tr class="memitem:a81f3469318c2c8ea092b8cd03f99f931" id="r_a81f3469318c2c8ea092b8cd03f99f931"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a81f3469318c2c8ea092b8cd03f99f931">infeas_max</a> { 1.0e+02 }</td></tr>
+<tr class="memitem:a2a907dda1714d8a3b281650232229dd8" id="r_a2a907dda1714d8a3b281650232229dd8"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a2a907dda1714d8a3b281650232229dd8">nnz_max</a> { 2.0e+04 }</td></tr>
+<tr class="memitem:a8c9e7b9c7f0866b21e069c792d7eba80" id="r_a8c9e7b9c7f0866b21e069c792d7eba80"><td class="memItemLeft">static constexpr <a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a8c9e7b9c7f0866b21e069c792d7eba80">opt_err_mem</a> { 6 }</td></tr>
+<tr class="memitem:a25cac1d32b88fddcde60b01571016814" id="r_a25cac1d32b88fddcde60b01571016814"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a25cac1d32b88fddcde60b01571016814">ls_factor</a> { 5.0e-01 }</td></tr>
+<tr class="memitem:a0853b150f86e41f713aa48be8589b7fe" id="r_a0853b150f86e41f713aa48be8589b7fe"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a0853b150f86e41f713aa48be8589b7fe">ls_thresh</a> { 1.0e-08 }</td></tr>
+<tr class="memitem:a9e7a0e0033056fd8d4e6c350f9ed369c" id="r_a9e7a0e0033056fd8d4e6c350f9ed369c"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a9e7a0e0033056fd8d4e6c350f9ed369c">ls_frac</a> { 1.0e-02 }</td></tr>
+<tr class="memitem:a65a9987646dc7966238aed7d9f274021" id="r_a65a9987646dc7966238aed7d9f274021"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a65a9987646dc7966238aed7d9f274021">slack_min</a> { 1.0e-20 }</td></tr>
+<tr class="memitem:a7dda0b3e83df12147ce1f41eebbc3db3" id="r_a7dda0b3e83df12147ce1f41eebbc3db3"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a7dda0b3e83df12147ce1f41eebbc3db3">shift_min</a> { 1.0e-12 }</td></tr>
+<tr class="memitem:ac73fa42efb447a4ca650bfeb454ccdf8" id="r_ac73fa42efb447a4ca650bfeb454ccdf8"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#ac73fa42efb447a4ca650bfeb454ccdf8">shift_factor1</a> { 5.0e-01 }</td></tr>
+<tr class="memitem:a15a7082d4bbc814bac17ec301193a82f" id="r_a15a7082d4bbc814bac17ec301193a82f"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a15a7082d4bbc814bac17ec301193a82f">shift_factor2</a> { 6.0e-01 }</td></tr>
+<tr class="memitem:a431160334b8e523e214025cbd143d263" id="r_a431160334b8e523e214025cbd143d263"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a431160334b8e523e214025cbd143d263">shift_max</a> { 1.0e+08 }</td></tr>
+<tr class="memitem:a609a0ef72143948a6e804557266e231a" id="r_a609a0ef72143948a6e804557266e231a"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a609a0ef72143948a6e804557266e231a">rho_init</a> { 1.0e-01 }</td></tr>
+<tr class="memitem:a070db3f153465a5cc8521571c99aec46" id="r_a070db3f153465a5cc8521571c99aec46"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a070db3f153465a5cc8521571c99aec46">rho_min</a> { 1.0e-12 }</td></tr>
+<tr class="memitem:a0a98c7be5fc714c6a158ed22b7c5b426" id="r_a0a98c7be5fc714c6a158ed22b7c5b426"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a0a98c7be5fc714c6a158ed22b7c5b426">rho_factor</a> { 5.0e-01 }</td></tr>
+<tr class="memitem:ad80d4acaa947366a117718bbd2e5f12a" id="r_ad80d4acaa947366a117718bbd2e5f12a"><td class="memItemLeft">static constexpr <a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#ad80d4acaa947366a117718bbd2e5f12a">rho_trials</a> { 8 }</td></tr>
+<tr class="memitem:a908565d1e671b5027ad6f243f0e61479" id="r_a908565d1e671b5027ad6f243f0e61479"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a908565d1e671b5027ad6f243f0e61479">mu_init</a> { 1.0e-01 }</td></tr>
+<tr class="memitem:a35f1a39e28806a35b188536ab1064a20" id="r_a35f1a39e28806a35b188536ab1064a20"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a35f1a39e28806a35b188536ab1064a20">mu_min</a> { 1.0e-12 }</td></tr>
+<tr class="memitem:ae513aea70cb5e3895df1d88f7c313eb5" id="r_ae513aea70cb5e3895df1d88f7c313eb5"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#ae513aea70cb5e3895df1d88f7c313eb5">mu_factor</a> { 1.0e-01 }</td></tr>
+<tr class="memitem:a739363d15362653975328a5e715314d8" id="r_a739363d15362653975328a5e715314d8"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a739363d15362653975328a5e715314d8">mu_factor_exp</a> { 1.5 }</td></tr>
+<tr class="memitem:a1dcc27758b8f8f22a0ca21cdf6ee6a0e" id="r_a1dcc27758b8f8f22a0ca21cdf6ee6a0e"><td class="memItemLeft">static constexpr <a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>&#160;</td><td class="memItemRight"><a class="el" href="#a1dcc27758b8f8f22a0ca21cdf6ee6a0e">mu_trials</a> { 4 }</td></tr>
+<tr class="memitem:a7f6d40e1212215e714cf2581e3f19d3d" id="r_a7f6d40e1212215e714cf2581e3f19d3d"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a7f6d40e1212215e714cf2581e3f19d3d">mu_max</a> { 1.0e-01 }</td></tr>
+<tr class="memitem:a05a6ae82c2700a88765b69eb14a86c07" id="r_a05a6ae82c2700a88765b69eb14a86c07"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#a05a6ae82c2700a88765b69eb14a86c07">mu_max_exp0</a> { 0.0 }</td></tr>
+<tr class="memitem:ab342bfa1b305bdbec7542794b7fc2dd3" id="r_ab342bfa1b305bdbec7542794b7fc2dd3"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#ab342bfa1b305bdbec7542794b7fc2dd3">update_con_1</a> { 1.0e-02 }</td></tr>
+<tr class="memitem:ace93dfa7cd13dd18ece0468a665e9cb5" id="r_ace93dfa7cd13dd18ece0468a665e9cb5"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#ace93dfa7cd13dd18ece0468a665e9cb5">update_con_2</a> { 1.0e-02 }</td></tr>
+<tr class="memitem:ae44d8b932544462656b802702215d3dc" id="r_ae44d8b932544462656b802702215d3dc"><td class="memItemLeft">static constexpr Real&#160;</td><td class="memItemRight"><a class="el" href="#ae44d8b932544462656b802702215d3dc">update_con_3</a> { 1.01 }</td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><div class="compoundTemplParams">template&lt;typename Real&gt;<br />
+struct Pipal::Parameter&lt; Real &gt;</div><p>Internal parameters for the solver algorithm. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Real</td><td>The real number type. </td></tr>
+  </table>
+  </dd>
+</dl>
+</div><a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Member Data Documentation</h2>
+<a id="a1f001154d72fdafdcbc3daba7587acee" name="a1f001154d72fdafdcbc3daba7587acee"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f001154d72fdafdcbc3daba7587acee">&#9670;&#160;</a></span>algorithm</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354">Algorithm</a> <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::algorithm { Algorithm::ADAPTIVE }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p><a class="el" href="namespace_pipal.html#ac5316f9796723d36072f76a10c30e354" title="Enumeration for the algorithm choice.">Algorithm</a> choice. </p>
+
+</div>
+</div>
+<a id="a012ae56745c303de4601a96fce9c307f" name="a012ae56745c303de4601a96fce9c307f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a012ae56745c303de4601a96fce9c307f">&#9670;&#160;</a></span>bfgs_update_freq</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::bfgs_update_freq { 20 }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>BFGS update frequency. </p>
+
+</div>
+</div>
+<a id="a0cecdaffd9c9a74e0cc8913aa265fd33" name="a0cecdaffd9c9a74e0cc8913aa265fd33"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0cecdaffd9c9a74e0cc8913aa265fd33">&#9670;&#160;</a></span>grad_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::grad_max { 1.0e+02 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Gradient norm limit for scaling. </p>
+
+</div>
+</div>
+<a id="a81f3469318c2c8ea092b8cd03f99f931" name="a81f3469318c2c8ea092b8cd03f99f931"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a81f3469318c2c8ea092b8cd03f99f931">&#9670;&#160;</a></span>infeas_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::infeas_max { 1.0e+02 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Infeasibility limit for penalty parameter update. </p>
+
+</div>
+</div>
+<a id="a435c1e0779568d3530e53cbe937e679c" name="a435c1e0779568d3530e53cbe937e679c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a435c1e0779568d3530e53cbe937e679c">&#9670;&#160;</a></span>iter_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::iter_max { 1000 }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Default iteration limit. </p>
+
+</div>
+</div>
+<a id="a25cac1d32b88fddcde60b01571016814" name="a25cac1d32b88fddcde60b01571016814"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25cac1d32b88fddcde60b01571016814">&#9670;&#160;</a></span>ls_factor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::ls_factor { 5.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Line search reduction factor. </p>
+
+</div>
+</div>
+<a id="a9e7a0e0033056fd8d4e6c350f9ed369c" name="a9e7a0e0033056fd8d4e6c350f9ed369c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e7a0e0033056fd8d4e6c350f9ed369c">&#9670;&#160;</a></span>ls_frac</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::ls_frac { 1.0e-02 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Line search fraction-to-boundary constant. </p>
+
+</div>
+</div>
+<a id="a0853b150f86e41f713aa48be8589b7fe" name="a0853b150f86e41f713aa48be8589b7fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0853b150f86e41f713aa48be8589b7fe">&#9670;&#160;</a></span>ls_thresh</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::ls_thresh { 1.0e-08 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Line search threshold value. </p>
+
+</div>
+</div>
+<a id="ae513aea70cb5e3895df1d88f7c313eb5" name="ae513aea70cb5e3895df1d88f7c313eb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae513aea70cb5e3895df1d88f7c313eb5">&#9670;&#160;</a></span>mu_factor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_factor { 1.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter reduction factor. </p>
+
+</div>
+</div>
+<a id="a739363d15362653975328a5e715314d8" name="a739363d15362653975328a5e715314d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a739363d15362653975328a5e715314d8">&#9670;&#160;</a></span>mu_factor_exp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_factor_exp { 1.5 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter reduction exponent. </p>
+
+</div>
+</div>
+<a id="a908565d1e671b5027ad6f243f0e61479" name="a908565d1e671b5027ad6f243f0e61479"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a908565d1e671b5027ad6f243f0e61479">&#9670;&#160;</a></span>mu_init</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_init { 1.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter initial value. </p>
+
+</div>
+</div>
+<a id="a7f6d40e1212215e714cf2581e3f19d3d" name="a7f6d40e1212215e714cf2581e3f19d3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f6d40e1212215e714cf2581e3f19d3d">&#9670;&#160;</a></span>mu_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_max { 1.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter maximum value. </p>
+
+</div>
+</div>
+<a id="a5a0e0f1203ad9b090615cff78176ef9d" name="a5a0e0f1203ad9b090615cff78176ef9d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a0e0f1203ad9b090615cff78176ef9d">&#9670;&#160;</a></span>mu_max_exp</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_max_exp { 0.0 }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Interior-point parameter maximum exponent in increases. </p>
+
+</div>
+</div>
+<a id="a05a6ae82c2700a88765b69eb14a86c07" name="a05a6ae82c2700a88765b69eb14a86c07"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a05a6ae82c2700a88765b69eb14a86c07">&#9670;&#160;</a></span>mu_max_exp0</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_max_exp0 { 0.0 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter maximum exponent in increases (default). </p>
+
+</div>
+</div>
+<a id="a35f1a39e28806a35b188536ab1064a20" name="a35f1a39e28806a35b188536ab1064a20"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a35f1a39e28806a35b188536ab1064a20">&#9670;&#160;</a></span>mu_min</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_min { 1.0e-12 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter minimum value. </p>
+
+</div>
+</div>
+<a id="a1dcc27758b8f8f22a0ca21cdf6ee6a0e" name="a1dcc27758b8f8f22a0ca21cdf6ee6a0e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1dcc27758b8f8f22a0ca21cdf6ee6a0e">&#9670;&#160;</a></span>mu_trials</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::mu_trials { 4 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Interior-point parameter number of trial values per iteration. </p>
+
+</div>
+</div>
+<a id="a2a907dda1714d8a3b281650232229dd8" name="a2a907dda1714d8a3b281650232229dd8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2a907dda1714d8a3b281650232229dd8">&#9670;&#160;</a></span>nnz_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::nnz_max { 2.0e+04 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Maximum non-zeros in (upper triangle of) Newton matrix. </p>
+
+</div>
+</div>
+<a id="a8c9e7b9c7f0866b21e069c792d7eba80" name="a8c9e7b9c7f0866b21e069c792d7eba80"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c9e7b9c7f0866b21e069c792d7eba80">&#9670;&#160;</a></span>opt_err_mem</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::opt_err_mem { 6 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Optimality error history length. </p>
+
+</div>
+</div>
+<a id="adef54a2a4d69f6070f77dee82ea5d471" name="adef54a2a4d69f6070f77dee82ea5d471"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adef54a2a4d69f6070f77dee82ea5d471">&#9670;&#160;</a></span>opt_err_tol</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::opt_err_tol { 1.0e-6 }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Default optimality tolerance. </p>
+
+</div>
+</div>
+<a id="a0a98c7be5fc714c6a158ed22b7c5b426" name="a0a98c7be5fc714c6a158ed22b7c5b426"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a98c7be5fc714c6a158ed22b7c5b426">&#9670;&#160;</a></span>rho_factor</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::rho_factor { 5.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Penalty parameter reduction factor. </p>
+
+</div>
+</div>
+<a id="a609a0ef72143948a6e804557266e231a" name="a609a0ef72143948a6e804557266e231a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a609a0ef72143948a6e804557266e231a">&#9670;&#160;</a></span>rho_init</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::rho_init { 1.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Penalty parameter initial value. </p>
+
+</div>
+</div>
+<a id="a070db3f153465a5cc8521571c99aec46" name="a070db3f153465a5cc8521571c99aec46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a070db3f153465a5cc8521571c99aec46">&#9670;&#160;</a></span>rho_min</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::rho_min { 1.0e-12 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Penalty parameter minimum value. </p>
+
+</div>
+</div>
+<a id="ad80d4acaa947366a117718bbd2e5f12a" name="ad80d4acaa947366a117718bbd2e5f12a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad80d4acaa947366a117718bbd2e5f12a">&#9670;&#160;</a></span>rho_trials</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespace_pipal.html#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::rho_trials { 8 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Penalty parameter number of trial values per iteration. </p>
+
+</div>
+</div>
+<a id="ab3ce5d9073b8e922608026940439553d" name="ab3ce5d9073b8e922608026940439553d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3ce5d9073b8e922608026940439553d">&#9670;&#160;</a></span>rhs_bnd</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::rhs_bnd { 1.0e+18 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Maximum absolute value allowed for constraint right-hand side. </p>
+
+</div>
+</div>
+<a id="ac73fa42efb447a4ca650bfeb454ccdf8" name="ac73fa42efb447a4ca650bfeb454ccdf8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac73fa42efb447a4ca650bfeb454ccdf8">&#9670;&#160;</a></span>shift_factor1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::shift_factor1 { 5.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Hessian shift update value (for decreases). </p>
+
+</div>
+</div>
+<a id="a15a7082d4bbc814bac17ec301193a82f" name="a15a7082d4bbc814bac17ec301193a82f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a15a7082d4bbc814bac17ec301193a82f">&#9670;&#160;</a></span>shift_factor2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::shift_factor2 { 6.0e-01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Hessian shift update value (for increases). </p>
+
+</div>
+</div>
+<a id="a431160334b8e523e214025cbd143d263" name="a431160334b8e523e214025cbd143d263"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a431160334b8e523e214025cbd143d263">&#9670;&#160;</a></span>shift_max</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::shift_max { 1.0e+08 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Hessian shift maximum value. </p>
+
+</div>
+</div>
+<a id="a7dda0b3e83df12147ce1f41eebbc3db3" name="a7dda0b3e83df12147ce1f41eebbc3db3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7dda0b3e83df12147ce1f41eebbc3db3">&#9670;&#160;</a></span>shift_min</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::shift_min { 1.0e-12 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Hessian shift (non-zero) minimum value. </p>
+
+</div>
+</div>
+<a id="a65a9987646dc7966238aed7d9f274021" name="a65a9987646dc7966238aed7d9f274021"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65a9987646dc7966238aed7d9f274021">&#9670;&#160;</a></span>slack_min</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::slack_min { 1.0e-20 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Slack variable bound. </p>
+
+</div>
+</div>
+<a id="ab342bfa1b305bdbec7542794b7fc2dd3" name="ab342bfa1b305bdbec7542794b7fc2dd3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab342bfa1b305bdbec7542794b7fc2dd3">&#9670;&#160;</a></span>update_con_1</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::update_con_1 { 1.0e-02 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Steering rule constant 1. </p>
+
+</div>
+</div>
+<a id="ace93dfa7cd13dd18ece0468a665e9cb5" name="ace93dfa7cd13dd18ece0468a665e9cb5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace93dfa7cd13dd18ece0468a665e9cb5">&#9670;&#160;</a></span>update_con_2</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::update_con_2 { 1.0e-02 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Steering rule constant 2. </p>
+
+</div>
+</div>
+<a id="ae44d8b932544462656b802702215d3dc" name="ae44d8b932544462656b802702215d3dc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae44d8b932544462656b802702215d3dc">&#9670;&#160;</a></span>update_con_3</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename Real&gt; </div>
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">Real <a class="el" href="struct_pipal_1_1_parameter.html">Pipal::Parameter</a>&lt; Real &gt;::update_con_3 { 1.01 }</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel constexpr">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Adaptive interior-point rule constant. </p>
+
+</div>
+</div>
+<hr/>The documentation for this struct was generated from the following file:<ul>
+<li>include/Pipal/<a class="el" href="_types_8hxx_source.html">Types.hxx</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -1,11 +1,11 @@
-.. meta::f40fa5e20eed125f7da07dc9a9847369afca429b1c2ec2d6d457a9997d10b717f7525ca2a84cf296731f85dd5a27fbf88558ae5d3d08957e10896608008d58c4
+.. meta::966fd7157026a5672be2299fc1db3936e8f0ae3f9acc5326f98deeaba9d7b99fb3f6908eaaf95a7de7c662d8a43bc747098f79c13378d96c9bca59a1e5bd0935
 
 :orphan:
 
-.. title:: Clothoids: /Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/toolbox Directory Reference
+.. title:: Clothoids: toolbox Directory Reference
 
-/Users/enrico/Ricerca/develop/PINS/pins-mechatronix/LibSources/submodules/Clothoids/toolbox Directory Reference
-===============================================================================================================
+toolbox Directory Reference
+===========================
 
 .. container:: doxygen-content
 

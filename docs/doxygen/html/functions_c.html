@@ -1,167 +1,508 @@
+
 <!DOCTYPE html>
-<html class="writer-html5" lang="en" data-content_root="../../">
-<head>
-  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Clothoids: Class Members &mdash; Clothoids</title>
-      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=80d5e7a1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=19f00094" />
-      <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=fd3f3429" />
-      <link rel="stylesheet" type="text/css" href="../../_static/plot_directive.css?v=7f9a90b1" />
-      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-data-viewer/jsonview.bundle.css?v=f6ef2277" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/libs/html/datatables.min.css?v=4b4fd840" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_style.css?v=678fb11e" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_core.css?v=f5b60a78" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/needstable.css?v=5e1b6797" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_links.css?v=2150a916" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/common_css/need_toggle.css?v=5c6620df" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-needs/modern.css?v=803738c0" />
-      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-rtd-theme-custom.css?v=76d57d84" />
 
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: Class Members &#8212; Clothoids</title>
   
-  <!--[if lt IE 9]>
-    <script src="../../_static/js/html5shiv.min.js"></script>
-  <![endif]-->
   
-        <script src="../../_static/jquery.js?v=5d32c60e"></script>
-        <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="../../_static/documentation_options.js?v=60dbed4a"></script>
-        <script src="../../_static/doctools.js?v=9a2dae69"></script>
-        <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
-        <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-        <script src="../../_static/copybutton.js?v=f281be69"></script>
-        <script src="../../_static/design-tabs.js?v=f930bc37"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview.bundle.js?v=18cd53c5"></script>
-        <script src="../../_static/sphinx-data-viewer/jsonview_loader.js?v=f7ff7e7d"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables.min.js?v=8a4aee21"></script>
-        <script src="../../_static/sphinx-needs/libs/html/datatables_loader.js?v=a2cae175"></script>
-        <script src="../../_static/sphinx-needs/libs/html/sphinx_needs_collapse.js?v=dca66431"></script>
-    <script src="../../_static/js/theme.js"></script>
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/functions_c';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="Class Members" href="functions_d.html" />
-    <link rel="prev" title="Class Members" href="functions_b.html" /> 
-</head>
+    <link rel="prev" title="Class Members" href="functions_b.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<body class="wy-body-for-nav"> 
-  <div class="wy-grid-for-nav">
-    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
-      <div class="wy-side-scroll">
-        <div class="wy-side-nav-search" >
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
-          
-          
-          <a href="../../index.html" class="icon icon-home">
-            Clothoids
-              <img src="../../_static/logo.png" class="logo" alt="Logo"/>
-          </a>
-              <div class="version">
-                2.0.13
-
-              </div>
-<div role="search">
-  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
-    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
-    <input type="hidden" name="check_keywords" value="yes" />
-    <input type="hidden" name="area" value="default" />
-  </form>
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
 </div>
-        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="../../README.html">Clothoids</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../../index_CPP.html">Clothoids C++ interface</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><ul>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="pages.html">Related Pages</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_func.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="namespacemembers_type.html">Typedefs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a></li>
 </ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2 current"><a class="reference internal" href="annotated_classes.html">Classes</a><ul class="current">
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="annotated_classes.html">Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
 <li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
 <li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3 current"><a class="reference internal" href="functions_class_members.html">Class Members</a><ul class="current">
-<li class="toctree-l4 current"><a class="reference internal" href="functions_all.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_func_functions.html">Functions</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_type.html">Typedefs</a></li>
-<li class="toctree-l4"><a class="reference internal" href="functions_rela.html">Related Symbols</a></li>
+<li class="toctree-l3 current active"><a class="reference internal" href="functions_class_members.html">Class Members</a></li>
 </ul>
-</li>
-</ul>
-</li>
+</details></li>
 <li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
 </ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../index_MATLAB.html">Clothoids MATLAB interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/annotated_classes.html">Classes</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/annotated.html">Class List</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/classes.html">Class Index</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/hierarchy.html">Class Hierarchy</a></li>
-<li class="toctree-l3"><a class="reference internal" href="../../doxygen2/html/functions_class_members.html">Class Members</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions.html">All</a></li>
-<li class="toctree-l4"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
+</details></li>
 </ul>
-</li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="../../doxygen2/html/functions_func.html">Functions</a></li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="../../LICENSE.html">LICENSE</a></li>
-</ul>
-
-        </div>
-      </div>
-    </nav>
-
-    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
-          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
-          <a href="../../index.html">Clothoids</a>
-      </nav>
-
-      <div class="wy-nav-content">
-        <div class="rst-content">
-          <div role="navigation" aria-label="Page navigation">
-  <ul class="wy-breadcrumbs">
-      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
-          <li class="breadcrumb-item"><a href="../../index_CPP.html">Clothoids C++ interface</a></li>
-          <li class="breadcrumb-item"><a href="annotated_classes.html">Classes</a></li>
-          <li class="breadcrumb-item"><a href="functions_class_members.html">Class Members</a></li>
-          <li class="breadcrumb-item"><a href="functions_all.html">All</a></li>
-      <li class="breadcrumb-item active">Clothoids: Class Members</li>
-      <li class="wy-breadcrumbs-aside">
-            <a href="../../_sources/doxygen/html/functions_c.rst.txt" rel="nofollow"> View page source</a>
-      </li>
-  </ul>
-  <hr/>
 </div>
-          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
-           <div itemprop="articleBody">
-             
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index_CPP.html" class="nav-link">C++ API</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Clothoids</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="annotated_classes.html" class="nav-link">Classes</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="functions_class_members.html" class="nav-link">Class Members</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="functions_all.html" class="nav-link">All</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: Class Members</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
   <section id="class-members">
-<h1>Class Members<a class="headerlink" href="#class-members" title="Link to this heading"></a></h1>
+<h1>Class Members<a class="headerlink" href="#class-members" title="Link to this heading">#</a></h1>
 <div class="doxygen-content docutils container">
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
 <head>
 <meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
-<meta name="generator" content="Doxygen 1.12.0"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Clothoids: Class Members</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="jquery.js"></script>
-<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
 <script type="text/javascript" src="clipboard.js"></script>
-<link href="navtree.css" rel="stylesheet" type="text/css"/>
-<script type="text/javascript" src="resize.js"></script>
 <script type="text/javascript">
 window.MathJax = {
   options: {
@@ -189,71 +530,88 @@ window.MathJax = {
 </table>
 </div>
 <!-- end header part -->
-<!-- Generated by Doxygen 1.12.0 -->
+<!-- Generated by Doxygen 1.18.0 -->
 <script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() { codefold.init(0); });
-/* @license-end */
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
 </script>
 <script type="text/javascript" src="menudata.js"></script>
 <script type="text/javascript" src="menu.js"></script>
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function() {
-  initMenu('',false,false,'search.php','Search',false);
-});
-/* @license-end */
-</script>
-<div id="main-nav"></div>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
 </div><!-- top -->
 <div id="doc-content">
-<script type="text/javascript">
-/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
-$(function(){ initResizable(false); });
-/* @license-end */
-</script>
 <div class="contents">
-<div class="textblock">Here is a list of all documented class members with links to the class documentation for each member:</div>
+<div class="textblock">Here is a list of all documented class members with links to the class documentation for each member:</div><br/>
+<div class="qindex"><a class="qindex" href="functions.html#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="functions_b.html#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="functions_c.html#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="functions_d.html#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="functions_e.html#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="functions_f.html#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="functions_g.html#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="functions_h.html#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="functions_i.html#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="functions_j.html#index_j">J</a><div class="alphasepar"></div><a class="qindex" href="functions_k.html#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="functions_l.html#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="functions_m.html#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="functions_n.html#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="functions_o.html#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="functions_p.html#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="functions_q.html#index_q">Q</a><div class="alphasepar"></div><a class="qindex" href="functions_r.html#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="functions_s.html#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="functions_t.html#index_t">T</a><div class="alphasepar"></div><a class="qindex" href="functions_u.html#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="functions_v.html#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="functions_w.html#index_w">W</a><div class="alphasepar"></div><a class="qindex" href="functions_x.html#index_x">X</a><div class="alphasepar"></div><a class="qindex" href="functions_y.html#index_y">Y</a><div class="alphasepar"></div><a class="qindex" href="functions_~.html#index_~">~</a></div>
 
-<h3><a id="index_c" name="index_c"></a>- c -</h3><ul>
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
 <li>C0()&#160;:&#160;<a class="el" href="class_g2lib_1_1_biarc.html#a76ec439b8f1e13b21eb0523abf2536f6">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a05795a8fdf654ea060ff8b437e1fd80c">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#a658d4be3c32068af6e5a0ebcf42eb087">G2lib::Dubins</a></li>
 <li>C1()&#160;:&#160;<a class="el" href="class_g2lib_1_1_biarc.html#aa640d0c36e44c9677e1f8a098b832aba">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a47bc6a56fdbd0e37c64fb72d87d30310">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#a5b2765c187b73559585225695c63537e">G2lib::Dubins</a></li>
 <li>C2()&#160;:&#160;<a class="el" href="class_g2lib_1_1_dubins3p.html#a2ec9b1f9178ba0ebccc7fe9bde3d1a01">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#af8bc4bc485b0522c78244328c14a63aa">G2lib::Dubins</a></li>
 <li>C3()&#160;:&#160;<a class="el" href="class_g2lib_1_1_dubins3p.html#a025f505b12df64dcc533cb21042ac5d8">G2lib::Dubins3p</a></li>
 <li>C4()&#160;:&#160;<a class="el" href="class_g2lib_1_1_dubins3p.html#a571d49aaf041cf19f683d5e3e7063fb0">G2lib::Dubins3p</a></li>
 <li>C5()&#160;:&#160;<a class="el" href="class_g2lib_1_1_dubins3p.html#af2f4b13194146b8ed70e8c27c06aac0d">G2lib::Dubins3p</a></li>
+<li>cE&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a0c9f0ab50875ee3458fe4bf12ff69636">Pipal::Iterate&lt; Real &gt;</a></li>
 <li>center()&#160;:&#160;<a class="el" href="class_g2lib_1_1_circle_arc.html#a911f187240f83f577adfbe6c49776934">G2lib::CircleArc</a></li>
-<li>change_curvilinear_origin()&#160;:&#160;<a class="el" href="class_g2lib_1_1_circle_arc.html#afe1124a3554db46108c4a85e915fc219">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#a9fe3513bd553c8d6572054b4b56eed05">G2lib::ClothoidCurve</a></li>
-<li>change_origin()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#a301aee32196afe335a04cbffc3dbe3ce">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a36258e5e5914a1f3f1ad8f48505bdbad">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#a88e79fc760f55b77111309af9d510067">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#ad2572b8c5be03b70b7256a9326b31245">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#a64f6b5b2bf0eba0e2ecc0aabffa4849f">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#aeea2563592c3b193ebd68f82fd2c7f2e">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a2f4b25023ce9b74d1d0691345b6ddabc">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#ae485fea968ed119376e99cc224a50b6a">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#a39934e4d5d0d538a6c3bc6bd0bb3aa96">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#aaad58356d0ea7bbc1a90425b71e9893f">G2lib::PolyLine</a></li>
+<li>cEs&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a05c79522f7ff7d448d03e3db0b3fa2d8">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cEu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ac3228262fb7114fe3a5a9f692dfd7439">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>change_curvilinear_origin()&#160;:&#160;<a class="el" href="class_g2lib_1_1_circle_arc.html#a8458691e2bc302ed3e96744edbdb5e80">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#a2694a79135f04c4f6ea64ee52adcf6f0">G2lib::ClothoidCurve</a></li>
+<li>change_origin()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#aad38809f90b6c7203a3114e5fa1e02ec">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a8c434c8374e2876f6d49009505bd8476">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#ac427be893e1bf9a2348c0c09e5c20544">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#a3ed5ae0a9adc0426679ab41d87327c55">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#a0148bfc5719ca6162e156a68331f07b3">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#a355db7c0efce169780f33be4c1041d17">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a9d7a0c9c76bb80ac0b4a58ade6849bb9">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#adeb1bf5311a7585599d8d480b7d94784">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#af9bedabb479de5d04a3166ac3f760d41">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#a7d4e7a0d411950cb443d92e134c88776">G2lib::PolyLine</a></li>
+<li>cI&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a663eb6c6ec4fd7a3451e13d006002f16">Pipal::Iterate&lt; Real &gt;</a></li>
 <li>CircleArc()&#160;:&#160;<a class="el" href="class_g2lib_1_1_circle_arc.html#a546c4fa6c7c19444c15dabfb113f57a8">G2lib::CircleArc</a></li>
-<li>closest_point_by_sample()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_curve.html#a5372c20572b9a80c710ecf6e55e419e3">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#a9fa00a7d4d1b949a5746f488964e4412">G2lib::ClothoidList</a></li>
-<li>closest_point_in_range_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a6e2e7d409cc4da6e4a0d0ab8b90ef02d">G2lib::ClothoidList</a></li>
-<li>closest_point_in_range_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a454340594db5bf89cb40ec42097bd923">G2lib::ClothoidList</a></li>
-<li>closest_point_in_s_range_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a2d5739caa99cd369d6b1e98b36151d48">G2lib::ClothoidList</a></li>
-<li>closest_point_in_s_range_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#af7bdb79a22ab5af75d5d34385385951b">G2lib::ClothoidList</a></li>
-<li>closest_point_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#abfa1b5a7ebf24a6068512df027025a4f">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a40c7c61429afb907a8ae0fb560177db0">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#ab9b8e71ecf7b47ee07fb8b546d808232">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#a20f429bcd90a811b26cc015a5e19c972">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#a81829b959c99694ff61e4daad18e4853">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#a8bf1fed31f64dc5b4e61010b3e914463">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a729457dc26e04f7da709b3ee52a1b2bc">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#a4ac634fa9f92ed777b1a82d93ef6da65">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#ace25f3fd876794a5bb2923ea05c8a265">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#abae1f26e8ce62b0365b0cd4d2d5c2943">G2lib::PolyLine</a></li>
-<li>closest_point_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#a4c289422bb6cac3c90ecdbfd3f123f41">G2lib::LineSegment</a></li>
+<li>cIs&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a90600537f530a394cf329115db863e9d">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cIu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a31e855f94dbef2a4d1bdce0123c0181d">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>closest_point_by_sample()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_curve.html#a5a898a2274796383796ac86259501269">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#abcd952c7fbcd944b35e0b23c752f6ce3">G2lib::ClothoidList</a></li>
+<li>closest_point_in_range_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a584dfe521884e83f4d79dbf00ed8e7db">G2lib::ClothoidList</a></li>
+<li>closest_point_in_range_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#ac1f2d735f542d6a2c05abf3d44ede78f">G2lib::ClothoidList</a></li>
+<li>closest_point_in_s_range_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a64300983a8c2adef5915b1f5c1cb67ba">G2lib::ClothoidList</a></li>
+<li>closest_point_in_s_range_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a3287a58103deb24c9cc1aa51620bc8a7">G2lib::ClothoidList</a></li>
+<li>closest_point_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#a60deb3281f4145675e8589ae17113869">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a4cbad42d7cc4285d3ed5d6fa847279ec">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#aacbf436b1e9ab75f49a6bfeb99b2ff2c">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#aff1ab5b75d1094a3bba15a066e50d5da">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#ab5680fbc49717d4861db10834c1f6624">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#aaae3cc1f9df30ce2ba66acfb7cf7409a">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#adb2c9b667b357c192ce82a1392ab7610">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#a4f0d7220cd8be5d67e03f08b95062930">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#acb8e88813e17ff918b7e3887d4253956">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#aaf496638e0db5ab319efe5531c3e1736">G2lib::PolyLine</a></li>
+<li>closest_point_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#ac4ee821349766d2936d15506fce58c0f">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#ac4ee821349766d2936d15506fce58c0f">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#ac4ee821349766d2936d15506fce58c0f">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#ac4ee821349766d2936d15506fce58c0f">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#ac4ee821349766d2936d15506fce58c0f">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#ac4ee821349766d2936d15506fce58c0f">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#ac4ee821349766d2936d15506fce58c0f">G2lib::LineSegment</a></li>
 <li>closest_segment()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#ace6df718de41ac965e999916c45885e6">G2lib::ClothoidList</a></li>
-<li>closure_check()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#abc87f5d776b055f3a79292556222f534">G2lib::ClothoidList</a></li>
+<li>closure_check()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#aa486a8f18f469b5b2a4aa709bd3bc4cd">G2lib::ClothoidList</a></li>
 <li>closure_gap_tx()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a34848d5aa4592147e1b0595b4c9d8184">G2lib::ClothoidList</a></li>
 <li>closure_gap_ty()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a0cd03ed10f7183d5a7b4c590b9648203">G2lib::ClothoidList</a></li>
 <li>closure_gap_x()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a931c296edc2b9600163802f91b46fd87">G2lib::ClothoidList</a></li>
 <li>closure_gap_y()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a3cd7a3fbaf63e4f0f09580bf588f41a3">G2lib::ClothoidList</a></li>
-<li>ClothoidCurve()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_curve.html#ad6463aa0d8cba5cfdd113b537a868169">G2lib::ClothoidCurve</a></li>
+<li>ClothoidCurve()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_curve.html#a995d4e3133995d826d961f492fe8db60">G2lib::ClothoidCurve</a></li>
 <li>ClothoidList()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_list.html#a83322609956e5df2ab25c43e6a0f8fc1">G2lib::ClothoidList</a></li>
 <li>collision()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#a0d8ebec8c2a968685307daa29278a3d0">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_b_box.html#a3b98db48add6859ab67fb00a0710a21e">G2lib::BBox</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a7cac92c72313e1833b94c81394a6eac5">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#a71b5b34235222e5a32d5b45adc9464bd">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#ac5287bffb401b9f4ce15824c7312eb7b">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#aaf70762240d1a8e144891e906648ffd9">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#a186c3656a902d3e0fbd293fd8f554862">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a1f8aa354d34a225e2b17a1d2cb9c1a07">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#ae0b9dcf7638a9e82fc5a62f819fd1091">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#a52758a4dfd1c9eba05bd6cbc8793af9f">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#a8d89fc55e9b533398645d024f864bf57">G2lib::PolyLine</a></li>
-<li>collision_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#aa5b664cf05285def70bb3c4fe8e5bb42">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a28af0dc0022ef8e99f8f4e64694bbf0d">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#a90d953a7cff03136745d12af93991021">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#a55a587da15115f483c277cd533809ee1">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#aa055c61260c9e0ee6ed52082419fe774">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#aeb547333c77a4adc99d9e5163e3da9bf">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a7da2f6f74493934ce3f253d81dfcea54">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#ab7bd830c2ccc72079561a2f9e05a7bf1">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#ac6323e14a0adfbd0b35444c95d01b28d">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#a4ce5865f3f494fffa97baae7ff59ea3e">G2lib::PolyLine</a></li>
-<li>collision_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#a15dd6f4c647f4444a0713a555c70b6a8">G2lib::BaseCurve</a></li>
+<li>collision_ISO()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#a7cc01fbdd6dbf46aa3aa561490550457">G2lib::BaseCurve</a>, <a class="el" href="class_g2lib_1_1_biarc.html#a7d472d626a23b1b5e0744e9702df30b5">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#a99f0ca73720903775b4437ce79ca0cd0">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#ae31bec0ecab943043f15f981a6f0f576">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#aadfd897a6e2e6346e3b32c9be7525396">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#a90554a64de19fdaedeebe17a456e80d9">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#aac1a6444d2a9021ea06d464e15ecf2f0">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#a79ed6708ffb46fab3acd8423fc1fa0cc">G2lib::Dubins</a>, <a class="el" href="class_g2lib_1_1_line_segment.html#a47ecb7a23be7a414f6b5c2e781459d4e">G2lib::LineSegment</a>, <a class="el" href="class_g2lib_1_1_poly_line.html#a602667254c2a6bddff32575859744197">G2lib::PolyLine</a></li>
+<li>collision_SAE()&#160;:&#160;<a class="el" href="class_g2lib_1_1_base_curve.html#ab0fefff8f2ebed99397eda50bb9ff4ee">G2lib::BaseCurve</a></li>
+<li>constraints()&#160;:&#160;<a class="el" href="class_pipal_1_1_problem.html#aa31435389ab16e7fa8ce559de9f63166">Pipal::Problem&lt; Real &gt;</a>, <a class="el" href="class_pipal_1_1_problem_wrapper.html#af2587d77f864838a6222b5939332e556">Pipal::ProblemWrapper&lt; Real &gt;</a></li>
+<li>constraints_jacobian()&#160;:&#160;<a class="el" href="class_pipal_1_1_problem.html#ac7e8fda6a27f09fa1f4a14d87a5b9b43">Pipal::Problem&lt; Real &gt;</a>, <a class="el" href="class_pipal_1_1_problem_wrapper.html#ab3523826899cb5804189890c81d33e16">Pipal::ProblemWrapper&lt; Real &gt;</a></li>
+<li>constraints_lower_bounds()&#160;:&#160;<a class="el" href="class_pipal_1_1_problem.html#a8e36a44394e6555abc0e5a33f12b4b02">Pipal::Problem&lt; Real &gt;</a>, <a class="el" href="class_pipal_1_1_problem_wrapper.html#a05990389301771657ea18eaa4e2c8f2b">Pipal::ProblemWrapper&lt; Real &gt;</a></li>
+<li>constraints_upper_bounds()&#160;:&#160;<a class="el" href="class_pipal_1_1_problem.html#a9dd0cd10c4b59950b87abc1c6af8775c">Pipal::Problem&lt; Real &gt;</a>, <a class="el" href="class_pipal_1_1_problem_wrapper.html#ad3cc0b1c826912b10a3ae70596894970">Pipal::ProblemWrapper&lt; Real &gt;</a></li>
 <li>copy()&#160;:&#160;<a class="el" href="class_g2lib_1_1_biarc.html#a9a7d82566f58d86c5a3cf672258a0b21">G2lib::Biarc</a>, <a class="el" href="class_g2lib_1_1_biarc_list.html#aef377761c51f7e9588b73094f072851e">G2lib::BiarcList</a>, <a class="el" href="class_g2lib_1_1_circle_arc.html#a82888971e482e1b190974116e0e90b88">G2lib::CircleArc</a>, <a class="el" href="class_g2lib_1_1_clothoid_curve.html#ab90a25aee88df3a5157b155c3b0b272f">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_clothoid_list.html#aff5763d644bab623100ed7fd591202a0">G2lib::ClothoidList</a>, <a class="el" href="class_g2lib_1_1_dubins3p.html#a757c8ffba293d61b660a838993e2e0ae">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#af77ff6087da141ca46c5c4e3ec8d1575">G2lib::Dubins</a></li>
 <li>cos_theta0()&#160;:&#160;<a class="el" href="class_g2lib_1_1_circle_arc.html#aed641e7b1b275cbf80e2417a3e915168">G2lib::CircleArc</a></li>
 <li>curvature()&#160;:&#160;<a class="el" href="class_g2lib_1_1_circle_arc.html#a7591c06736925b06e03aabd9e70b91fb">G2lib::CircleArc</a></li>
 <li>curvature_min_max()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_curve.html#aeacd371fcbd0c71fe609169730fd334a">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_g2solve3arc.html#a4b732ecd5e1f5e4ce9eedf4e3a362feb">G2lib::G2solve3arc</a></li>
 <li>curvature_total_variation()&#160;:&#160;<a class="el" href="class_g2lib_1_1_clothoid_curve.html#a596df374430c5fb528275e6ac037bc7b">G2lib::ClothoidCurve</a>, <a class="el" href="class_g2lib_1_1_g2solve3arc.html#a286fb126ca8d9d24bf65ab3493bd10ee">G2lib::G2solve3arc</a></li>
+<li>cut_&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ae4d5589794dc0d7b4bc67fffdae2de9a">Pipal::Iterate&lt; Real &gt;</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>
-Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.12.0
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
 </small></address>
 </div><!-- doc-content -->
 </body>
@@ -262,34 +620,49 @@ Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="foote
 </section>
 
 
-           </div>
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
           </div>
-          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="functions_b.html" class="btn btn-neutral float-left" title="Class Members" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="functions_d.html" class="btn btn-neutral float-right" title="Class Members" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
     </div>
-
-  <hr/>
-
-  <div role="contentinfo">
-    <p></p>
   </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
 
-  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
-    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
-    provided by <a href="https://readthedocs.org">Read the Docs</a>.
-   
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
 
-</footer>
-        </div>
-      </div>
-    </section>
-  </div>
-  <script>
-      jQuery(function () {
-          SphinxRtdTheme.Navigation.enable(true);
-      });
-  </script> 
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
 
-</body>
+  </footer>
+  </body>
 </html>

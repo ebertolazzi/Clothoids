@@ -1,0 +1,710 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: Pipal Namespace Reference &#8212; Clothoids</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/namespace_pipal';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: Pipal Namespace Reference</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="pipal-namespace-reference">
+<h1>Pipal Namespace Reference<a class="headerlink" href="#pipal-namespace-reference" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clothoids: Pipal Namespace Reference</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Clothoids
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="header">
+  <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#typedef-members">Typedefs</a>  </div>
+  <div class="headertitle"><div class="title">Pipal Namespace Reference</div></div>
+</div><!--header-->
+<div class="contents">
+
+<p>Namespace for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> library.  
+<a href="#details">More...</a></p>
+<table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:Acceptance" id="r_Acceptance"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_pipal_1_1_acceptance.html">Acceptance</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class for managing the acceptance criteria of the solver.  <a href="struct_pipal_1_1_acceptance.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Direction" id="r_Direction"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_pipal_1_1_direction.html">Direction</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class for managing the current search direction of the solver.  <a href="struct_pipal_1_1_direction.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Input" id="r_Input"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_pipal_1_1_input.html">Input</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="struct_pipal_1_1_input.html" title="Input structure holding all the data defining the optimization problem.">Input</a> structure holding all the data defining the optimization problem.  <a href="struct_pipal_1_1_input.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Iterate" id="r_Iterate"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_pipal_1_1_iterate.html">Iterate</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Class for managing the current iterate of the solver.  <a href="struct_pipal_1_1_iterate.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Output" id="r_Output"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_output.html">Output</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pretty-printing and timing utilities for solver output.  <a href="class_pipal_1_1_output.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Parameter" id="r_Parameter"><td class="memItemLeft">struct &#160;</td><td class="memItemRight"><a class="el" href="struct_pipal_1_1_parameter.html">Parameter</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal parameters for the solver algorithm.  <a href="struct_pipal_1_1_parameter.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Problem" id="r_Problem"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem.html">Problem</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> library.  <a href="class_pipal_1_1_problem.html#details">More...</a><br /></td></tr>
+<tr class="memitem:ProblemWrapper" id="r_ProblemWrapper"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_problem_wrapper.html">ProblemWrapper</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wrapper class for the <a class="el" href="class_pipal_1_1_problem.html" title="Problem class for the Pipal library.">Problem</a> class.  <a href="class_pipal_1_1_problem_wrapper.html#details">More...</a><br /></td></tr>
+<tr class="memitem:Solver" id="r_Solver"><td class="memItemLeft">class &#160;</td><td class="memItemRight"><a class="el" href="class_pipal_1_1_solver.html">Solver</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="class_pipal_1_1_solver.html" title="Solver class for the Pipal library.">Solver</a> class for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> library.  <a href="class_pipal_1_1_solver.html#details">More...</a><br /></td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 id="header-typedef-members" class="groupheader"><a id="typedef-members" name="typedef-members"></a>
+Typedefs</h2></td></tr>
+<tr class="memitem:a5614603aab2f062f05ae6b99cdbd8f72" id="r_a5614603aab2f062f05ae6b99cdbd8f72"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> = PIPAL_DEFAULT_INTEGER_TYPE</td></tr>
+<tr class="memdesc:a5614603aab2f062f05ae6b99cdbd8f72"><td class="mdescLeft">&#160;</td><td class="mdescRight">The <a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72" title="The Integer type as used for the API.">Integer</a> type as used for the API.  <br /></td></tr>
+<tr class="memitem:adc99e85cd5bca62ce7ebfa6308504103" id="r_adc99e85cd5bca62ce7ebfa6308504103"><td class="memTemplParams" colspan="2"><a id="adc99e85cd5bca62ce7ebfa6308504103" name="adc99e85cd5bca62ce7ebfa6308504103"></a>
+template&lt;typename Real&gt; </td></tr>
+<tr class="memitem:adc99e85cd5bca62ce7ebfa6308504103 template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>Vector</b> = Eigen::Vector&lt;Real, Eigen::Dynamic&gt;</td></tr>
+<tr class="memitem:a235e107a65ec24fec67ce606ac7457ee" id="r_a235e107a65ec24fec67ce606ac7457ee"><td class="memTemplParams" colspan="2"><a id="a235e107a65ec24fec67ce606ac7457ee" name="a235e107a65ec24fec67ce606ac7457ee"></a>
+template&lt;typename Real&gt; </td></tr>
+<tr class="memitem:a235e107a65ec24fec67ce606ac7457ee template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>Matrix</b> = Eigen::Matrix&lt;Real, Eigen::Dynamic, Eigen::Dynamic&gt;</td></tr>
+<tr class="memitem:a1240305d403fc471f0f0853814e705ed" id="r_a1240305d403fc471f0f0853814e705ed"><td class="memTemplParams" colspan="2"><a id="a1240305d403fc471f0f0853814e705ed" name="a1240305d403fc471f0f0853814e705ed"></a>
+template&lt;typename Real&gt; </td></tr>
+<tr class="memitem:a1240305d403fc471f0f0853814e705ed template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>SparseMatrix</b> = Eigen::SparseMatrix&lt;Real&gt;</td></tr>
+<tr class="memitem:a5b5f4931b4a8b74794242fe5f614b7fc" id="r_a5b5f4931b4a8b74794242fe5f614b7fc"><td class="memTemplParams" colspan="2"><a id="a5b5f4931b4a8b74794242fe5f614b7fc" name="a5b5f4931b4a8b74794242fe5f614b7fc"></a>
+template&lt;typename Real&gt; </td></tr>
+<tr class="memitem:a5b5f4931b4a8b74794242fe5f614b7fc template"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><b>Array</b> = Eigen::Array&lt;Real, Eigen::Dynamic, 1&gt;</td></tr>
+<tr class="memitem:a091599d47d8f52d1a63ff9e474ab3869" id="r_a091599d47d8f52d1a63ff9e474ab3869"><td class="memItemLeft"><a id="a091599d47d8f52d1a63ff9e474ab3869" name="a091599d47d8f52d1a63ff9e474ab3869"></a>
+using&#160;</td><td class="memItemRight"><b>Indices</b> = Eigen::Array&lt;<a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a>, Eigen::Dynamic, 1&gt;</td></tr>
+<tr class="memitem:ac3cd5f27f7e9f5586d2bae4ef55302ad" id="r_ac3cd5f27f7e9f5586d2bae4ef55302ad"><td class="memItemLeft"><a id="ac3cd5f27f7e9f5586d2bae4ef55302ad" name="ac3cd5f27f7e9f5586d2bae4ef55302ad"></a>
+using&#160;</td><td class="memItemRight"><b>Mask</b> = Eigen::Array&lt;bool, Eigen::Dynamic, 1&gt;</td></tr>
+<tr class="memitem:ac5316f9796723d36072f76a10c30e354" id="r_ac5316f9796723d36072f76a10c30e354"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#ac5316f9796723d36072f76a10c30e354">Algorithm</a> = enum class <a class="el" href="#ac5316f9796723d36072f76a10c30e354">Algorithm</a> : <a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> { CONSERVATIVE = 0, ADAPTIVE = 1 }</td></tr>
+<tr class="memdesc:ac5316f9796723d36072f76a10c30e354"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enumeration for the algorithm choice.  <br /></td></tr>
+<tr class="memitem:a4263a27da637b4c66fd3074057d5f984" id="r_a4263a27da637b4c66fd3074057d5f984"><td class="memItemLeft">using&#160;</td><td class="memItemRight"><a class="el" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a></td></tr>
+<tr class="memdesc:a4263a27da637b4c66fd3074057d5f984"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal counters for solver statistics.  <br /></td></tr>
+</table>
+<a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Namespace for the <a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a> library. </p>
+<p>Penalty-interior-point algorithm (<a class="el" href="namespace_pipal.html" title="Namespace for the Pipal library.">Pipal</a>) is a library for nonlinear constrained optimization with inequality constraints (it does not explicitly handle equality constraints). Precisely speaking, it will compute the solution to the optimization problem      </p><p class="formulaDsp">
+\[ \begin{array}{l}
+   \text{minimize} ~ f(\mathbf{x}) \\
+   \text{subject to} ~ \mathbf{c}(\mathbf{x}) \leq \mathbf{0}
+ \end{array} \text{,}
+\]
+</p>
+<p> where \(\mathbf{x} \in \mathbb{R}^n\) is the vector of optimization variables,  \(f: \mathbb{R}^n
+\to \mathbb{R}\) is the objective function, and \(\mathbf{c}: \mathbb{R}^n \to \mathbb{R}^m\) are the constraints.</p>
+<dl class="section note"><dt>Note</dt><dd>To create an equality constraint \( h(\mathbf{x}) = 0 \), one can define two inequality constraints \( h(\mathbf{x}) \leq 0 \) and \( -h(\mathbf{x}) \leq 0 \).</dd></dl>
+<p>This code is mostly based on the descriptions provided in this reference:</p>
+<ul>
+<li>Frank E. Curtis. A penalty-interior-point algorithm for nonlinear constrained optimization. Mathematical Programming Computation (2012) 4:181-209. DOI: 10.1007/s12532-012-0041-4. </li>
+</ul>
+</div><a name="doc-typedef-members" id="doc-typedef-members"></a><h2 id="header-doc-typedef-members" class="groupheader">Typedef Documentation</h2>
+<a id="ac5316f9796723d36072f76a10c30e354" name="ac5316f9796723d36072f76a10c30e354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac5316f9796723d36072f76a10c30e354">&#9670;&#160;</a></span>Algorithm</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#ac5316f9796723d36072f76a10c30e354">Pipal::Algorithm</a> = enum class <a class="el" href="#ac5316f9796723d36072f76a10c30e354">Algorithm</a> : <a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> { CONSERVATIVE = 0, ADAPTIVE = 1 }</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Enumeration for the algorithm choice. </p>
+<p>The <a class="el" href="#ac5316f9796723d36072f76a10c30e354" title="Enumeration for the algorithm choice.">Algorithm</a> enumeration defines the possible algorithm choices for the solver. The options are <code>CONSERVATIVE</code> and <code>ADAPTIVE</code>. </p>
+
+</div>
+</div>
+<a id="a4263a27da637b4c66fd3074057d5f984" name="a4263a27da637b4c66fd3074057d5f984"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4263a27da637b4c66fd3074057d5f984">&#9670;&#160;</a></span>Counter</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a4263a27da637b4c66fd3074057d5f984">Pipal::Counter</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line"><span class="keyword">struct </span><a class="code hl_typedef" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a></div>
+<div class="line"> {</div>
+<div class="line">   <a class="code hl_typedef" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> f{ 0 }; </div>
+<div class="line">   <a class="code hl_typedef" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> g{ 0 }; </div>
+<div class="line">   <a class="code hl_typedef" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> H{ 0 }; </div>
+<div class="line">   <a class="code hl_typedef" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> k{ 0 }; </div>
+<div class="line">   <a class="code hl_typedef" href="#a5614603aab2f062f05ae6b99cdbd8f72">Integer</a> M{ 0 }; </div>
+<div class="line"> </div>
+<div class="line">   </div>
+<div class="line">   <a class="code hl_typedef" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a>() = <span class="keywordflow">default</span>;</div>
+<div class="line"> </div>
+<div class="line">   </div>
+<div class="line">   <a class="code hl_typedef" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a>( <a class="code hl_typedef" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a> <span class="keyword">const</span> &amp; ) = <span class="keyword">delete</span>;</div>
+<div class="line"> </div>
+<div class="line">   </div>
+<div class="line">   <a class="code hl_typedef" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a> &amp; operator=( <a class="code hl_typedef" href="#a4263a27da637b4c66fd3074057d5f984">Counter</a> <span class="keyword">const</span> &amp; ) = <span class="keyword">delete</span>;</div>
+<div class="line"> </div>
+<div class="line"> }</div>
+<div class="ttc" id="anamespace_pipal_html_a4263a27da637b4c66fd3074057d5f984"><div class="ttname"><a href="#a4263a27da637b4c66fd3074057d5f984">Pipal::Counter</a></div><div class="ttdeci">struct Counter { Integer f{ 0 }; Integer g{ 0 }; Integer H{ 0 }; Integer k{ 0 }; Integer M{ 0 }; Counter()=default; Counter(Counter const &amp;)=delete; Counter &amp;operator=(Counter const &amp;)=delete; } Counter</div><div class="ttdoc">Internal counters for solver statistics.</div><div class="ttdef"><b>Definition</b> Types.hxx:316</div></div>
+<div class="ttc" id="anamespace_pipal_html_a5614603aab2f062f05ae6b99cdbd8f72"><div class="ttname"><a href="#a5614603aab2f062f05ae6b99cdbd8f72">Pipal::Integer</a></div><div class="ttdeci">PIPAL_DEFAULT_INTEGER_TYPE Integer</div><div class="ttdoc">The Integer type as used for the API.</div><div class="ttdef"><b>Definition</b> Types.hxx:108</div></div>
+</div><!-- fragment -->
+<p>Internal counters for solver statistics. </p>
+
+</div>
+</div>
+<a id="a5614603aab2f062f05ae6b99cdbd8f72" name="a5614603aab2f062f05ae6b99cdbd8f72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5614603aab2f062f05ae6b99cdbd8f72">&#9670;&#160;</a></span>Integer</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72">Pipal::Integer</a> = PIPAL_DEFAULT_INTEGER_TYPE</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The <a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72" title="The Integer type as used for the API.">Integer</a> type as used for the API. </p>
+<p>The <a class="el" href="#a5614603aab2f062f05ae6b99cdbd8f72" title="The Integer type as used for the API.">Integer</a> type, <code>#define</code> the preprocessor symbol <code>PIPAL_DEFAULT_INTEGER_TYPE</code>. The default value is <code>int</code>. </p>
+
+</div>
+</div>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

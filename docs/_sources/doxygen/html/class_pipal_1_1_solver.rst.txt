@@ -1,0 +1,14 @@
+.. meta::f47b044d4f90f1d2dbcfde75450db9bffc4ed397ca435e17c463ac309beb18cacfa1a5136ec491407adc054cb221b1f111a85c80640648272e64560ad228c6d6
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Solver&lt; Real &gt; Class Template Reference
+
+Solver&lt; Real &gt; Class Template Reference
+=============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_pipal_1_1_solver.html

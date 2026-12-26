@@ -1,0 +1,14 @@
+.. meta::9cba2e03fd1c373b55d533778a9bc6e7201ce796a7323fc8786362d1761fbb0cf624635c9bdacc827bbee3109ebd02163224ac71693efaab55d9da79f4a21be8
+
+:orphan:
+
+.. title:: Clothoids: include/Pipal/Types.hxx Source File
+
+include/Pipal/Types.hxx Source File
+===================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _types_8hxx_source.html

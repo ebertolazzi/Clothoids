@@ -1,0 +1,14 @@
+.. meta::e683240760b501f546c00ee42febb681f503d34e55f0f110411f81724853a69d828a41a612f15719d740fc0b429d39507bb14172de51ffb8241aadba98fb3001
+
+:orphan:
+
+.. title:: Clothoids: include/Pipal/Solver.hxx Source File
+
+include/Pipal/Solver.hxx Source File
+====================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: _solver_8hxx_source.html

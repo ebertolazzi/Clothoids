@@ -1,0 +1,14 @@
+.. meta::87bf1d132def8066aaeb5224db217374976a1c83b7fc153d2eb14a76d3403fa056af18f8dc8dccbbb54f94d7739476a587209c2e77ce78595232f0c82184b907
+
+:orphan:
+
+.. title:: Clothoids: Pipal::Problem&lt; Real &gt; Class Template Reference
+
+Problem&lt; Real &gt; Class Template Reference
+==============================================
+
+.. container:: doxygen-content
+
+   
+   .. raw:: html
+     :file: class_pipal_1_1_problem.html

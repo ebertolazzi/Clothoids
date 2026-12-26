@@ -1,0 +1,92 @@
+/*
+  Clothoids documentation: tweaks on top of pydata-sphinx-theme.
+*/
+
+/* brand colours, shared by the theme and the Doxygen pages */
+html {
+  --pst-color-primary: #1f6fb2;
+  --pst-color-secondary: #d9480f;
+  --spl-accent: #d9480f;
+}
+html[data-theme="dark"] {
+  --pst-color-primary: #6cb4f0;
+  --pst-color-secondary: #ff8a4c;
+  --spl-accent: #ff8a4c;
+}
+
+/* the logo is a black curve with red nodes: make it white on the dark theme,
+   keeping the nodes red */
+html[data-theme="dark"] .navbar-brand img.logo__image {
+  filter: invert(1) hue-rotate(180deg);
+}
+.navbar-brand .logo__title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ---------------------------------------------------------------------------
+   Landing page
+   --------------------------------------------------------------------------- */
+img.spl-logo {
+  max-width: 80%;
+  margin: 1rem auto 0 auto;
+}
+html[data-theme="dark"] img.spl-logo {
+  filter: invert(1) hue-rotate(180deg);
+}
+.spl-tagline {
+  font-size: 1.25rem;
+  color: var(--pst-color-text-muted);
+  text-align: center;
+  max-width: 46rem;
+  margin: 0.5rem auto 1.5rem auto;
+}
+.sd-card {
+  transition: transform 0.12s ease-in-out, box-shadow 0.12s ease-in-out;
+}
+.sd-card:hover {
+  transform: translateY(-2px);
+}
+.sd-card .sd-card-title {
+  color: var(--pst-color-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   Doxygen pages (raw HTML embedded by doxysphinx in `.doxygen-content`)
+   --------------------------------------------------------------------------- */
+
+/* the API tables are wide: give them the full article width */
+.bd-article-container:has(.doxygen-content) {
+  max-width: 100%;
+}
+.doxygen-content {
+  font-size: 0.95rem;
+}
+/* keep the Doxygen text readable on both themes */
+.doxygen-content,
+.doxygen-content p,
+.doxygen-content td,
+.doxygen-content dd,
+.doxygen-content li {
+  color: var(--pst-color-text-base);
+}
+.doxygen-content a,
+.doxygen-content a.el {
+  color: var(--pst-color-link);
+}
+.doxygen-content a:hover {
+  color: var(--pst-color-link-hover);
+}
+.doxygen-content .title,
+.doxygen-content h2.groupheader {
+  color: var(--pst-color-heading);
+}
+/* Doxygen's own header/footer duplicate the theme ones */
+.doxygen-content address.footer,
+.doxygen-content hr.footer {
+  display: none;
+}
+/* the Doxygen title area repeats the project name shown in the navbar */
+.doxygen-content #titlearea {
+  display: none;
+}

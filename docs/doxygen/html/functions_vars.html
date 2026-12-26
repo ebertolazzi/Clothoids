@@ -1,0 +1,827 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" data-theme="auto">
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Clothoids: Class Members - Variables &#8212; Clothoids</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "auto";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "auto";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=40753a50" />
+    <link rel="stylesheet" type="text/css" href="../../_static/doxygen-dark.css?v=b1a858a4" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../../_static/documentation_options.js?v=110ea713"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=fc97db16"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'doxygen/html/functions_vars';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Class Members - Related Symbols" href="functions_rela.html" />
+    <link rel="prev" title="Class Members - Functions" href="functions_func_~.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="3.0.0" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="auto">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class=" navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt="Clothoids - home"/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt="Clothoids - home"/>
+  
+  
+    <p class="title logo__title">Clothoids</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class=" navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../usage.html">
+    Getting started
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../index_CPP.html">
+    C++ API
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../index_MATLAB.html">
+    MATLAB
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../python.html">
+    Python
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../author.html">
+    Author
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../LICENSE.html">
+    License
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ebertolazzi/Clothoids/releases" title="Releases (MATLAB toolbox)" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-solid fa-box-open fa-lg" aria-hidden="true"></i><span class="visually-hidden">Releases (MATLAB toolbox)</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Tutorial</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="pages.html">Related Pages</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="namespaces_namespaces.html">Namespaces</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="namespaces.html">Namespace List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="namespacemembers_namespace_members.html">Namespace Members</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="annotated_classes.html">Classes</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="annotated.html">Class List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="classes.html">Class Index</a></li>
+<li class="toctree-l3"><a class="reference internal" href="hierarchy.html">Class Hierarchy</a></li>
+<li class="toctree-l3 current active"><a class="reference internal" href="functions_class_members.html">Class Members</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="files.html">Files</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../index_CPP.html" class="nav-link">C++ API</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">Clothoids</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="annotated_classes.html" class="nav-link">Classes</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="functions_class_members.html" class="nav-link">Class Members</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Clothoids: Class Members - Variables</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="class-members-variables">
+<h1>Class Members - Variables<a class="headerlink" href="#class-members-variables" title="Link to this heading">#</a></h1>
+<div class="doxygen-content docutils container">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-US">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Clothoids: Class Members - Variables</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript">
+window.MathJax = {
+  options: {
+    ignoreHtmlClass: 'tex2jax_ignore',
+    processHtmlClass: 'tex2jax_process'
+  }
+};
+</script>
+<script type="text/javascript" id="MathJax-script" async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+<link href="doxygen-awesome.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">Clothoids
+   </div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- Generated by Doxygen 1.18.0 -->
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": false,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<div class="contents">
+<div class="textblock">Here is a list of all documented variables with links to the class documentation for each member:</div><br/>
+<div class="qindex"><a class="qindex" href="#index_a">A</a><div class="alphasepar"></div><a class="qindex" href="#index_b">B</a><div class="alphasepar"></div><a class="qindex" href="#index_c">C</a><div class="alphasepar"></div><a class="qindex" href="#index_d">D</a><div class="alphasepar"></div><a class="qindex" href="#index_e">E</a><div class="alphasepar"></div><a class="qindex" href="#index_f">F</a><div class="alphasepar"></div><a class="qindex" href="#index_g">G</a><div class="alphasepar"></div><a class="qindex" href="#index_h">H</a><div class="alphasepar"></div><a class="qindex" href="#index_i">I</a><div class="alphasepar"></div><a class="qindex" href="#index_j">J</a><div class="alphasepar"></div><a class="qindex" href="#index_k">K</a><div class="alphasepar"></div><a class="qindex" href="#index_l">L</a><div class="alphasepar"></div><a class="qindex" href="#index_m">M</a><div class="alphasepar"></div><a class="qindex" href="#index_n">N</a><div class="alphasepar"></div><a class="qindex" href="#index_o">O</a><div class="alphasepar"></div><a class="qindex" href="#index_p">P</a><div class="alphasepar"></div><a class="qindex" href="#index_q">Q</a><div class="alphasepar"></div><a class="qindex" href="#index_r">R</a><div class="alphasepar"></div><a class="qindex" href="#index_s">S</a><div class="alphasepar"></div><a class="qindex" href="#index_u">U</a><div class="alphasepar"></div><a class="qindex" href="#index_v">V</a><div class="alphasepar"></div><a class="qindex" href="#index_x">X</a></div>
+
+
+<h3 class="doxsection"><a id="index_a" name="index_a"></a>- a -</h3><ul>
+<li>A&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a6cac7771c2318f749af12a453678883d">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>algorithm&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a1f001154d72fdafdcbc3daba7587acee">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>Annz&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a6f9c8d3a7057ebf5411ea5d934232902">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_b" name="index_b"></a>- b -</h3><ul>
+<li>b&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a736c5a69bf08a66bf27e1dccc985d7c8">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>b2&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#af3b2b79d1defcdb185b37d6ec854ab00">Pipal::Input&lt; Real &gt;</a></li>
+<li>b6&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a81899e48dc88c1244ce1d1634677674c">Pipal::Input&lt; Real &gt;</a></li>
+<li>bfgs_update_freq&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a012ae56745c303de4601a96fce9c307f">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_c" name="index_c"></a>- c -</h3><ul>
+<li>cE&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a0c9f0ab50875ee3458fe4bf12ff69636">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cEs&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a05c79522f7ff7d448d03e3db0b3fa2d8">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cEu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ac3228262fb7114fe3a5a9f692dfd7439">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cI&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a663eb6c6ec4fd7a3451e13d006002f16">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cIs&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a90600537f530a394cf329115db863e9d">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cIu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a31e855f94dbef2a4d1bdce0123c0181d">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>cut_&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ae4d5589794dc0d7b4bc67fffdae2de9a">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_d" name="index_d"></a>- d -</h3><ul>
+<li>d&#160;:&#160;<a class="el" href="struct_pipal_1_1_acceptance.html#a60895347251b63fa2337af6fbbd4a313">Pipal::Acceptance&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_e" name="index_e"></a>- e -</h3><ul>
+<li>err&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ac4f6b8218af9e6a40a31fffb5baa8f52">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_f" name="index_f"></a>- f -</h3><ul>
+<li>f&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#abdd2f8453b1e99790618f8d29a30f439">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>fs&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a79e8d282258a2d747b852979f57db029">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>fu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a544818dcedce8a64aa8e32c7abb8696d">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_g" name="index_g"></a>- g -</h3><ul>
+<li>g&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#af498595cec3e074401da79a0b43eec36">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>grad_max&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a0cecdaffd9c9a74e0cc8913aa265fd33">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_h" name="index_h"></a>- h -</h3><ul>
+<li>H&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a2e82a827468d5c61e0c37bfa6e4490b5">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>Hnnz&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a0e70eabf32144af150a7302f256b9fa7">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_i" name="index_i"></a>- i -</h3><ul>
+<li>I1&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a169e79b3edc7f8560075c6e8f43782f0">Pipal::Input&lt; Real &gt;</a></li>
+<li>I2&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#aa101b9a5403ae125f116325dec784504">Pipal::Input&lt; Real &gt;</a></li>
+<li>I3&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a6f85ac8e2f1d45a412f6181f536a4a4c">Pipal::Input&lt; Real &gt;</a></li>
+<li>I4&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a9597c37da1dbdb0f6913fb9f59493f08">Pipal::Input&lt; Real &gt;</a></li>
+<li>I5&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#adecee331553fddf26b2ba5ef70779f53">Pipal::Input&lt; Real &gt;</a></li>
+<li>I6&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a864611606aa2564ffd8b42c1a86b2099">Pipal::Input&lt; Real &gt;</a></li>
+<li>I7&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a3b640a3718028bd718b6399e1d9efed9">Pipal::Input&lt; Real &gt;</a></li>
+<li>I8&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#aa7175f7ed16509962335c3cf0db763c3">Pipal::Input&lt; Real &gt;</a></li>
+<li>I9&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a9f18d9d635dfb283588923062224ac3b">Pipal::Input&lt; Real &gt;</a></li>
+<li>infeas_max&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a81f3469318c2c8ea092b8cd03f99f931">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>iter_max&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a435c1e0779568d3530e53cbe937e679c">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_j" name="index_j"></a>- j -</h3><ul>
+<li>JE&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a5131e54bfe107431a71c8a826891ba13">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>JEnnz&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a60c7b3ccc2f5af2d3bef12944963ee0b">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>JI&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a74104334570af1c2c52e8e1a74d0c9f9">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>JInnz&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#aa6c646b196f4dbdd5633f6529fc45d21">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_k" name="index_k"></a>- k -</h3><ul>
+<li>kkt&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#addb0b156cea628dafe7ab010d8a5ca8b">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>kkt_&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ad989b5880ca0a453d965ad678f8c0def">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_l" name="index_l"></a>- l -</h3><ul>
+<li>l3&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a028d2636fe3b46a4c804d3a1fb061e7d">Pipal::Input&lt; Real &gt;</a></li>
+<li>l5&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a20d31200f4a81d218c174f80a0296cc6">Pipal::Input&lt; Real &gt;</a></li>
+<li>l7&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#ad7d2175b73037b61a6d81b9408ccd6e3">Pipal::Input&lt; Real &gt;</a></li>
+<li>l9&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a1a2dafc7f2f408c97c17dfbf005c10db">Pipal::Input&lt; Real &gt;</a></li>
+<li>l_norm&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a1b295298c495d100de2b6fdf3682ce49">Pipal::Direction&lt; Real &gt;</a></li>
+<li>ldlt&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#aa9d301723111be438dade5677c152324">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>lE&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a83ae498fc43d84f711db6e32a620989c">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#a56e3143f044610f4cc20dbdee8ead6c0">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>lI&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a360b99d9ad119838a618eb4e0794c806">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#a2a7edfa1c522afb4a3e5105ecba9734d">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>lred0&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#aca77543363cb7ebf2b6358ec2e8b8b25">Pipal::Direction&lt; Real &gt;</a></li>
+<li>ls_factor&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a25cac1d32b88fddcde60b01571016814">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>ls_frac&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a9e7a0e0033056fd8d4e6c350f9ed369c">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>ls_thresh&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a0853b150f86e41f713aa48be8589b7fe">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>ltred&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a9b957c963af10d7ae5049162d9415989">Pipal::Direction&lt; Real &gt;</a></li>
+<li>ltred0&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a2e945d54d746458e2e3beef8b74a5375">Pipal::Direction&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_m" name="index_m"></a>- m -</h3><ul>
+<li>m&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a49e825e66297c44fc4139de4324524c9">Pipal::Direction&lt; Real &gt;</a></li>
+<li>mu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a1a48a3d39f76bc6adc1d8a38721f9507">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>mu_factor&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ae513aea70cb5e3895df1d88f7c313eb5">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_factor_exp&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a739363d15362653975328a5e715314d8">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_init&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a908565d1e671b5027ad6f243f0e61479">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_max&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a7f6d40e1212215e714cf2581e3f19d3d">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_max_exp&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a5a0e0f1203ad9b090615cff78176ef9d">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_max_exp0&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a05a6ae82c2700a88765b69eb14a86c07">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_min&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a35f1a39e28806a35b188536ab1064a20">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>mu_trials&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a1dcc27758b8f8f22a0ca21cdf6ee6a0e">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_n" name="index_n"></a>- n -</h3><ul>
+<li>n0&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a8dd7b2077e000a3882f2baa3a8aacb6a">Pipal::Input&lt; Real &gt;</a></li>
+<li>n1&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a4bd57a92933792ab5a781955eb675c16">Pipal::Input&lt; Real &gt;</a></li>
+<li>n2&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#ae3691ae4b8d3a9e0479929b9f5c419e9">Pipal::Input&lt; Real &gt;</a></li>
+<li>n3&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a2be28ec34e865c019b275dd69cadc92e">Pipal::Input&lt; Real &gt;</a></li>
+<li>n4&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a2d4ab1383bbdb87b2e8785209c399765">Pipal::Input&lt; Real &gt;</a></li>
+<li>n5&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a4bc7f3369c59cf46b46fe26db94ac07e">Pipal::Input&lt; Real &gt;</a></li>
+<li>n6&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a5907032afb288542490a4da0f26afdcd">Pipal::Input&lt; Real &gt;</a></li>
+<li>n7&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#aab576de6b7412407a4683f864de9c208">Pipal::Input&lt; Real &gt;</a></li>
+<li>n8&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#ab187737887aa2cce15f6263014f25946">Pipal::Input&lt; Real &gt;</a></li>
+<li>n9&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a6a6286d9558114a694a2c84e025cde2b">Pipal::Input&lt; Real &gt;</a></li>
+<li>nA&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a8863aeb45ff43e55f73b7f8db4dd5a1f">Pipal::Input&lt; Real &gt;</a></li>
+<li>name&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a2a4d9bca4d77f58ebce077ac3b8525b5">Pipal::Input&lt; Real &gt;</a></li>
+<li>nE&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#ae8f971b5c3633e030381ee382a8088c2">Pipal::Input&lt; Real &gt;</a></li>
+<li>nI&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#acaa757bcc631e3f79a47071d9f789c86">Pipal::Input&lt; Real &gt;</a></li>
+<li>nnz_max&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a2a907dda1714d8a3b281650232229dd8">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>nV&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a228dc970b45c89954480856b4a6b8234">Pipal::Input&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_o" name="index_o"></a>- o -</h3><ul>
+<li>opt_err_mem&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a8c9e7b9c7f0866b21e069c792d7eba80">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>opt_err_tol&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#adef54a2a4d69f6070f77dee82ea5d471">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_p" name="index_p"></a>- p -</h3><ul>
+<li>p&#160;:&#160;<a class="el" href="struct_pipal_1_1_acceptance.html#a96f40a3ebfbfa767541ef59b98bd3c61">Pipal::Acceptance&lt; Real &gt;</a></li>
+<li>p0&#160;:&#160;<a class="el" href="struct_pipal_1_1_acceptance.html#ac3d688b87b5cdf2969e4edaa1d2ff241">Pipal::Acceptance&lt; Real &gt;</a></li>
+<li>phi&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#aff0f46c909dfbd0ac7912fb21b286002">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_q" name="index_q"></a>- q -</h3><ul>
+<li>qtred&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a2b085064c4b6f1d7970856f6788d0421">Pipal::Direction&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_r" name="index_r"></a>- r -</h3><ul>
+<li>r1&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a64de2b649c1d9b230f2edd88a1cb312f">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#a38aa83bf796837a049683139c8a69802">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>r2&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a51ddcb269e00b16db8cef4dc2d9f3d9a">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#aebdd41a9857717e50128ae4a25d2b7e5">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>RANGE_ANGLES_MAX&#160;:&#160;<a class="el" href="class_g2lib_1_1_dubins3p.html#ae693f35b166465ece6cabcf4a082411d">G2lib::Dubins3p</a>, <a class="el" href="class_g2lib_1_1_dubins.html#a41de7a8a7f9aab2be2d4ff8d8c9d7e24">G2lib::Dubins</a></li>
+<li>rho&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a0ad6c63d68e7dfedee7b077bc3b62fe5">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>rho_&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a37b249e815ebccf12756c4b47cbd56e8">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>rho_factor&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a0a98c7be5fc714c6a158ed22b7c5b426">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>rho_init&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a609a0ef72143948a6e804557266e231a">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>rho_min&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a070db3f153465a5cc8521571c99aec46">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>rho_trials&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ad80d4acaa947366a117718bbd2e5f12a">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>rhs_bnd&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ab3ce5d9073b8e922608026940439553d">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>s&#160;:&#160;<a class="el" href="struct_pipal_1_1_acceptance.html#a15fa3f80ce3728c9465ae3ac252e39cc">Pipal::Acceptance&lt; Real &gt;</a></li>
+<li>s1&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#acf601a46c3110e5251a915fc272fc532">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#ae3c6f9ee55ed9cff015b23d6324ae52f">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>s2&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a208e3ffdf36b39ef308eb55b4aa6faf0">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#a5301353b4a7d9ceed9147108ef1e2e19">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>shift&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a1616b4fd489d305832c38ef61067e724">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>shift22&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a436453ea1370696df9a8f4e676b2a999">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>shift_factor1&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ac73fa42efb447a4ca650bfeb454ccdf8">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>shift_factor2&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a15a7082d4bbc814bac17ec301193a82f">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>shift_max&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a431160334b8e523e214025cbd143d263">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>shift_min&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a7dda0b3e83df12147ce1f41eebbc3db3">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>slack_min&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#a65a9987646dc7966238aed7d9f274021">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_u" name="index_u"></a>- u -</h3><ul>
+<li>u4&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#af31c0a356666eacb09164e4f40df4cdf">Pipal::Input&lt; Real &gt;</a></li>
+<li>u5&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a8bf534e9a24513bd42f0254b12b237e8">Pipal::Input&lt; Real &gt;</a></li>
+<li>u8&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#afc17038338bd7627f2655d8e27b98612">Pipal::Input&lt; Real &gt;</a></li>
+<li>u9&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#a704ea886d40780932d675ec1fe4bb881">Pipal::Input&lt; Real &gt;</a></li>
+<li>update_con_1&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ab342bfa1b305bdbec7542794b7fc2dd3">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>update_con_2&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ace93dfa7cd13dd18ece0468a665e9cb5">Pipal::Parameter&lt; Real &gt;</a></li>
+<li>update_con_3&#160;:&#160;<a class="el" href="struct_pipal_1_1_parameter.html#ae44d8b932544462656b802702215d3dc">Pipal::Parameter&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_v" name="index_v"></a>- v -</h3><ul>
+<li>v&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a0cc8cf7783644b3c2c1b207fc22dd86b">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>v0&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a668ef992fcdcc568f6aa086221aaf52a">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>v_&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#ac0668210288977bb8800155937bb8a95">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>vi&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#af1ff3f7f60b18b06382157ccc2e57d9d">Pipal::Input&lt; Real &gt;</a></li>
+<li>vu&#160;:&#160;<a class="el" href="struct_pipal_1_1_iterate.html#a83dd634671bde06cb1dfe835c9ef3eb5">Pipal::Iterate&lt; Real &gt;</a></li>
+</ul>
+
+
+<h3 class="doxsection"><a id="index_x" name="index_x"></a>- x -</h3><ul>
+<li>x&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#ac65158a6b518552967cf3bd9a5e818bc">Pipal::Direction&lt; Real &gt;</a>, <a class="el" href="struct_pipal_1_1_iterate.html#a3c4831e605b997955f835b6c286b73ed">Pipal::Iterate&lt; Real &gt;</a></li>
+<li>x0&#160;:&#160;<a class="el" href="struct_pipal_1_1_input.html#ad352cdcb90fbb931c6501b08b21e28e0">Pipal::Input&lt; Real &gt;</a></li>
+<li>x_norm&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a35121b9b277a006eb1264050d813213f">Pipal::Direction&lt; Real &gt;</a></li>
+<li>x_norm_&#160;:&#160;<a class="el" href="struct_pipal_1_1_direction.html#a9fc3d1ce941d40d63f9125c731edf625">Pipal::Direction&lt; Real &gt;</a></li>
+</ul>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+Generated by&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
+</div>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.0.
+    <br/>
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
