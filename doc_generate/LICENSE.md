@@ -1,5 +1,5 @@
 ```{title} License
 ```
 
-```{include} ../LICENSE.txt
+```{include} ../license.txt
 ```

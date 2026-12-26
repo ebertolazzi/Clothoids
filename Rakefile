@@ -237,3 +237,71 @@ task :cpack do
 end
 
 CLOBBER.include []
+
+# ----------------------------------------------------------------------------
+# Documentation (doc_generate/: Doxygen -> doxysphinx -> Sphinx, see
+# doc_generate/README-DOC.md). The tools come from the conda environment
+# `doxygen-doc` (doc_generate/doxygen-doc-env.yml); DOC_CONDA_ENV overrides its
+# name. If doxysphinx is already on PATH (environment active) it is used
+# directly.
+# ----------------------------------------------------------------------------
+DOC_DIR       = File.join(project_root, 'doc_generate')
+DOC_BUILD_DIR = File.join(DOC_DIR, 'build')
+DOC_HTML_DIR  = File.join(DOC_BUILD_DIR, 'html')
+DOC_SITE_DIR  = File.join(project_root, 'docs')
+
+def tool_on_path?(name)
+  ENV.fetch('PATH', '').split(File::PATH_SEPARATOR).any? do |dir|
+    exe = File.join(dir, name)
+    File.file?(exe) && File.executable?(exe)
+  end
+end
+
+def doc_make_command
+  make = ['make', 'html', "BUILD_DIR=#{DOC_BUILD_DIR}"]
+  return make if tool_on_path?('doxysphinx')
+
+  conda = ENV['CONDA_EXE']
+  conda = 'conda' if conda.nil? || conda.empty?
+  env   = ENV.fetch('DOC_CONDA_ENV', 'doxygen-doc')
+  [conda, 'run', '--no-capture-output', '-n', env, *make]
+end
+
+def doc_warning_count(log)
+  return 0 unless File.exist?(log)
+
+  File.readlines(log).count { |l| l.include?('warning:') }
+end
+
+desc 'build the documentation (Doxygen + doxysphinx + Sphinx) in doc_generate/build/html'
+task :doc do
+  abort 'doxygen not found: install it (e.g. brew install doxygen) and retry' unless tool_on_path?('doxygen')
+  Dir.chdir(DOC_DIR) { sh(*doc_make_command) }
+  index = File.join(DOC_HTML_DIR, 'index.html')
+  abort "Sphinx produced no #{index}" unless File.exist?(index)
+  %w[doxygen_warnings.log doxygen2_warnings.log].each do |name|
+    n = doc_warning_count(File.join(DOC_DIR, name))
+    puts "#{name}: #{n} warning(s)".send(n.zero? ? :green : :yellow)
+  end
+  puts "Documentation: #{index}".green
+end
+
+desc 'build the documentation and copy it into docs/ (published web pages)'
+task doc_install: :doc do
+  FileUtils.mkdir_p(DOC_SITE_DIR)
+  # replace the old site, keeping .nojekyll (needed by GitHub Pages)
+  Dir.children(DOC_SITE_DIR).each do |entry|
+    next if entry == '.nojekyll'
+
+    FileUtils.rm_rf(File.join(DOC_SITE_DIR, entry))
+  end
+  FileUtils.cp_r(File.join(DOC_HTML_DIR, '.'), DOC_SITE_DIR)
+  FileUtils.touch(File.join(DOC_SITE_DIR, '.nojekyll'))
+  puts "Documentation updated in #{DOC_SITE_DIR}".green
+end
+
+desc 'remove the generated documentation in doc_generate/ (docs/ is left alone)'
+task :doc_clean do
+  %w[build doxygen doxygen2].each { |d| FileUtils.rm_rf(File.join(DOC_DIR, d)) }
+end
+

@@ -22,6 +22,7 @@ dependencies:
   - pip:
     - poetry               #==1.8.*
     - doxysphinx           # ==3.3.*
+    - pydata-sphinx-theme  # ==0.20.* (theme used by conf.py)
     - sphinx-book-theme    # ==1.1.*
     - sphinx-rtd-theme     # ==3.*.*
     - sphinx_design        # ==0.6.*

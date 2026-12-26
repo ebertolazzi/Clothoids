@@ -18,7 +18,9 @@ SEARCHENGINE           = NO   # deactivate search engine (as sphinx has it's own
 SOURCE_BROWSER         = NO
 INLINE_SOURCES         = NO
 REFERENCES_LINK_SOURCE = NO
-NUM_PROC_THREADS       = 0
+# doxygen 1.18 crashes randomly (bus error) with parallel threads; one
+# thread is reliable
+NUM_PROC_THREADS       = 1
 
 OUTPUT_DIRECTORY       = doxygen
 GENERATE_TAGFILE       = doxygen/html/tagfile.xml  # generate a tag file
@@ -31,9 +33,9 @@ GENERATE_TAGFILE       = doxygen/html/tagfile.xml  # generate a tag file
 
 PREDEFINED = DOXYGEN_SHOULD_SKIP_THIS
 
-#DOT_IMAGE_FORMAT       = svg  # generates nicer svg images
-#DOT_TRANSPARENT        = YES  # generate transparent images
-#INTERACTIVE_SVG        = YES  # to be able to scroll and zoom into big images
+# doxysphinx refuses to run unless these two are set (do not comment them out)
+DOT_IMAGE_FORMAT       = svg  # generates nicer svg images
+INTERACTIVE_SVG        = YES  # to be able to scroll and zoom into big images
 
 # if you want to use aliases instead of markdown fences for commenting (see syntax guide) you have to add
 # something like this (which doesn't hurt either):
@@ -41,6 +43,10 @@ PREDEFINED = DOXYGEN_SHOULD_SKIP_THIS
 ALIASES               = html_image{2}="\image html \1' \2"
 HTML_EXTRA_STYLESHEET = doxygen-awesome.css
 HTML_OUTPUT           = html
+# AUTO_LIGHT keeps the colors in CSS variables; doxysphinx scopes the
+# stylesheet so its own dark block never applies, and the dark palette is bound
+# to the Sphinx theme switch in _static/doxygen-dark.css
+HTML_COLORSTYLE       = AUTO_LIGHT
 
 # Undocumented-symbol warnings are otherwise only printed to stderr during
 # `make doxygen` and easy to miss; keep a log so they can be reviewed/tracked.
